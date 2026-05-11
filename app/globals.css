@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --bordercolor: #DBDBDB;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Heavy.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'asilum';
+  src: url('/fonts/asilum.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'dmsans';
+  src: url('/fonts/dmsans.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Bold.otf') format('opentype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IvyPresto Headline";
+  src: url("/fonts/IvyPrestoHeadline-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica Now Text";
+  src: url("/fonts/helveticanowtext.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@theme {
+  --font-Gilroy: 'Gilroy', ui-sans-serif, system-ui, sans-serif;
+  --font-ClashDisplay: 'ClashDisplay', ui-sans-serif, system-ui, sans-serif;
+  --font-asilum: 'asilum', ui-sans-serif, system-ui, sans-serif;
+  --font-dmsans: 'dmsans', ui-sans-serif, system-ui, sans-serif;
+  --font-Montserrat: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-Gotham: 'Gotham', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'IvyPresto Headline', serif;
+  --font-HelveticaNowText: 'Helvetica Now Text', serif;
+  --font-Inter: 'Inter', sans-serif;
+
+  --color-bordercolor: var(--bordercolor);
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-primary: #B6F65B;
+  --color-primary-2: #7E3BED;
+  --color-number: #995AFF;
+  --color-secondary: #000000;
+  --color-accent: #000000;
+  --color-muted-foreground: #A0A0A0;
+}
+
+@layer utilities {
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+  .stroke-text {
+    -webkit-text-stroke: 1px theme(--color-primary-2);
+    opacity: 0.46;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.swiper-scrollbar {
+  height: 4px;
+  background: rgba(0,0,0,0.1);
+}
+
+.swiper-scrollbar-drag {
+  background: #000;
+}
+
+.swiper,
+.swiper-wrapper {
+  overflow: visible !important;
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        #B6F65B4D 0,
+        #B6F65B4D 1px,
+        transparent 1px,
+        transparent 40px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        #B6F65B4D 0,
+        #B6F65B4D 1px,
+        transparent 1px,
+        transparent 40px
+      );
+
+    background-size: 40px 40px;
+  }
+}
+/* Phone card */
+.phone-card {
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: scale(0.9);
+  transition: transform 0.4s ease;
+}
+.swiper-pagination-bullet-active {
+  background-color: var(--color-primary-2) !important;
+}
+
+.swiper-pagination {
+  bottom: -30px !important;
+}
+/* Center slide */
+.giva-swiper .swiper-slide-active .phone-card {
+  transform: scale(1);
+}
+
+/* Pagination dots */
+.giva-pagination .swiper-pagination-bullet {
+  background: var(--color-primary-2); /* lime-300 */
+  opacity: 0.4;
+}
+
+.giva-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* Floating arrows (same look) */
+.giva-swiper .swiper-button-next,
+.giva-swiper .swiper-button-prev {
+  color: #111;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.giva-swiper .swiper-button-next::after,
+.giva-swiper .swiper-button-prev::after {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.giva-swiper .swiper-slide {
+  transition: filter 0.4s ease, opacity 0.4s ease;
+  opacity: 0.8;
+  filter: blur(2px);
+}
+
+.giva-swiper .swiper-slide-active {
+  opacity: 1;
+  filter: blur(0);
+}
+
+
+.swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+.swiper-slide {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
