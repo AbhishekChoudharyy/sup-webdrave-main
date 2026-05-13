@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { TeamMember } from "@/models/TeamMember";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -21,6 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await TeamMember.countDocuments();
         const item = await TeamMember.create({ ...body, order: count });
+        revalidateTag("team");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         return Response.json({ error: e.message }, { status: 500 });

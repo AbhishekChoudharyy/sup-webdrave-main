@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { ContactContent } from "@/models/ContactContent";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -21,6 +22,7 @@ export async function PUT(req: NextRequest) {
         await connectDB();
         const body = await req.json();
         const doc = await ContactContent.findOneAndUpdate({}, body, { upsert: true, new: true });
+        revalidateTag("contact");
         return Response.json(doc);
     } catch {
         return unauthorized();

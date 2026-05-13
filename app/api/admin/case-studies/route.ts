@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { CaseStudy } from "@/models/CaseStudy";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -21,6 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await CaseStudy.countDocuments();
         const item = await CaseStudy.create({ ...body, order: count });
+        revalidateTag("case-studies");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         if (e.code === 11000) return Response.json({ error: "Slug already exists" }, { status: 409 });

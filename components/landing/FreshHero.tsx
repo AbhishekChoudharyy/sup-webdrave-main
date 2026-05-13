@@ -304,8 +304,8 @@ export default function FreshHero({
             {/* 2. CENTER CONTENT (60%) */}
             <div className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
               <WipeLeft delay={0.2}>
-                <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
-                  <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
+                <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 sm:gap-4 w-full px-4 lg:px-4 py-2">
+                  <h3 className="font-Gilroy font-medium text-xs sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
                     {globalBadgeText || data?.badge || "Experts in"}
                   </h3>
                   {(globalBadges && globalBadges.length > 0
@@ -335,21 +335,25 @@ export default function FreshHero({
 
 
               <SwipeUp delay={0.2}>
-                <h1 className="font-Gilroy font-bold leading-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
-                  {displayTitle1}{" "}
-                  <TextWithCross
-                    text={displayCrossWord}
-                    top={12}
-                    left={-2}
-                    className="font-normal"
-                  />
-                  <br />
-                  <span className="flex items-center justify-center gap-3 flex-wrap">
+                <h1 className="font-Gilroy font-bold leading-[1.1] text-[2.5rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
+                  <span className="inline-block">
+                    {displayTitle1}{" "}
+                    <TextWithCross
+                      text={displayCrossWord}
+                      top={12}
+                      left={-2}
+                      className="font-normal"
+                    />
+                  </span>
+                  <br className="hidden sm:block" />
+                  <span className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
                     <span className="whitespace-nowrap">{displayTitle2Parts[0]}</span>
                     <OverlappingImages items={overlappingImages || data?.overlappingImages} />
-                    <span className="whitespace-nowrap">{displayTitle2Parts[1]}</span>
+                    {displayTitle2Parts[1] && <span className="whitespace-nowrap">{displayTitle2Parts[1]}</span>}
                   </span>
-                  <span className="whitespace-nowrap">{displayTitle2Parts[2]}</span>
+                  {displayTitle2Parts[2] && (
+                    <span className="block sm:inline whitespace-nowrap">{displayTitle2Parts[2]}</span>
+                  )}
                 </h1>
               </SwipeUp>
 
@@ -388,7 +392,7 @@ export default function FreshHero({
               </WipeLeft>
 
               {/* MOBILE ONLY MEDIA ROW (Side-by-side Videos) - PLACED AFTER BUTTONS */}
-              <div className="flex lg:hidden justify-center items-center gap-6 mt-6 mb-10">
+              <div className="flex lg:hidden justify-center items-center gap-4 sm:gap-6 mt-6 mb-10">
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   whileInView={{ scale: 0.95, opacity: 1, rotate: -8 }}

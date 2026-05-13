@@ -32,9 +32,9 @@ const easing = cubicBezier(0.16, 1, 0.3, 1);
 
 const sizes = {
   mobile: {
-    item: 50,
-    overlap: 28,
-    border: 3,
+    item: 40,
+    overlap: 22,
+    border: 2,
   },
   desktop: {
     item: 72,

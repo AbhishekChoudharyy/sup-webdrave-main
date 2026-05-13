@@ -37,7 +37,6 @@ export default function AdminMarqueeLogos() {
     setSaving(true);
     const payload = ordered.map((item, i) => ({ _id: item._id, order: i }));
     await fetch("/api/admin/marquee", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    await fetch("/api/revalidate?tag=marquee", { method: "POST" });
     setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
   }
 

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { LandingPage } from "@/models/LandingPage";
 
@@ -31,5 +32,6 @@ export async function PUT(req: any, props: { params: Promise<{ slug: string }> }
   data.slug = slug;
   
   const doc = await LandingPage.findOneAndUpdate({ slug }, data, { upsert: true, new: true });
+  revalidateTag("landing-pages");
   return NextResponse.json(doc);
 }

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { Blog } from "@/models/Blog";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -20,6 +21,7 @@ export async function POST(req: NextRequest) {
         await connectDB();
         const body = await req.json();
         const item = await Blog.create({ ...body });
+        revalidateTag("blogs");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         if (e.code === 11000) return Response.json({ error: "Slug already exists" }, { status: 409 });

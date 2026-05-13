@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { Testimonial } from "@/models/Testimonial";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -21,6 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await Testimonial.countDocuments();
         const item = await Testimonial.create({ ...body, order: count });
+        revalidateTag("testimonials");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         return Response.json({ error: e.message }, { status: 500 });

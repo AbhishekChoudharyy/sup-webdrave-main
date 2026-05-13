@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB } from "@/lib/mongodb";
 import { HomepageContent } from "@/models/HomepageContent";
 import { requireAdmin, unauthorized } from "@/lib/auth";
@@ -49,6 +50,7 @@ export async function PUT(req: NextRequest) {
         delete body._id;
 
         const doc = await HomepageContent.findOneAndUpdate({}, body, { upsert: true, new: true });
+        revalidateTag("homepage");
         return Response.json(doc);
     } catch (e: any) {
         console.error("Error updating homepage:", e);
