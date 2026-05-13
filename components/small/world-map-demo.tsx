@@ -34,7 +34,7 @@ export function WorldMapDemo() {
             </SwipeUp>
                  <SwipeUp delay={0.4}>
                             <p className="text-sm sm:text-base font-Gilroy mt-4 mb-6 max-w-md">
-                              Break free from traditional boundaries. Whether you are expanding to new markets or growing locally, we help your brand connect globally.
+                              Social Up Marketing isn’t just limited to India. We actively work with clients across the world because creativity knows no bounds!
                             </p>
                           </SwipeUp>
             </div>
