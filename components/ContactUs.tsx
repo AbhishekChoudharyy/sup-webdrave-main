@@ -84,7 +84,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
   }
 
   return (
-    <section id="contact-section" className="relative px-4 sm:px-8 lg:px-16 py-20 lg:py-24">
+    <section id="contact-section" className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-20 sm:pt-20 lg:py-24">
       {/* Section Label */}
       <div className="flex gap-1 items-center">
         <SwipeUp delay={0.2}>

@@ -7,7 +7,7 @@ import TextWithCross from "./TextWithCross";
 
 export function WorldMapDemo() {
     return (
-        <div className="py-20 w-full">
+        <div className="pt-20 pb-8 sm:pb-20 w-full">
 
             <div className="relative mx-auto max-w-7xl px-6 justify-center flex flex-col items-center text-center mb-4">
                 <div className="flex gap-1 items-center">
