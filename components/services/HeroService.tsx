@@ -302,7 +302,7 @@ const HeroService = ({ service }: { service?: any }) => {
 
 
       {/* Animated Looping Headings */}
-      <div className="relative w-full h-44 flex items-center justify-center">
+      <div className="relative w-full h-32 lg:h-44 flex items-center justify-center">
         {headings.map((item: any, index: number) => (
           <h3
             key={index}
@@ -329,9 +329,9 @@ const HeroService = ({ service }: { service?: any }) => {
 
      
 
-      <div>
+      <div className="flex flex-col items-center w-full">
         <SwipeUp delay={0.2}>
-          <p className="font-Gilroy pt-10 lg:pt-5 max-w-2xl px-6 text-center lg:text-left">
+          <p className="font-Gilroy pt-4 lg:pt-5 max-w-2xl px-6 text-center mx-auto">
             {service?.description || "We create authentic, creator-led content that connects with audiences and drives action. Our UGC blends storytelling with strategy, delivering relatable visuals that build credibility and boost engagement across platforms."}
           </p>
         </SwipeUp>
@@ -367,7 +367,7 @@ const HeroService = ({ service }: { service?: any }) => {
         </div>
 
         <WipeLeft delay={0.2}>
-          <div className="flex group w-full justify-center lg:justify-start my-10">
+          <div className="flex group justify-center my-10">
             <Link href={service?.callButtonLink || "/contact-us"} className="p-3 group-hover:text-foreground group-hover:bg-primary px-6 capitalize font-Gilroy tracking-wide text-xs rounded-full bg-foreground text-background transform transition duration-500 ease-in-out ">
               {service?.callButtonText || "Schedule a call"}
             </Link>

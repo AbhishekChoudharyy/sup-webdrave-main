@@ -34,7 +34,7 @@ export default function SMMPageClient({
   return (
     <LandingLayout>
       {/* 1. HERO */}
-      <div id="hero-section">
+      <div id="hero-section" className="mb-10">
         <FreshHero
           data={hero}
           titleLine1={hero?.titleLine1 || "We Build"}
@@ -84,22 +84,7 @@ export default function SMMPageClient({
         <InfiniteLogos logosList={marqueeLogos} />
       </div>
 
-      {/* 4. WHY US */}
-      <div id="why-us-section">
-        <FreshWhyUs
-          sectionNumber="01"
-          sectionLabel={whyUs?.label || "Why Us"}
-          heading={whyUs?.heading || "Why Brands Choose Us"}
-          subtext={whyUs?.subtext || "We focus on building social media that not only looks good — but actually performs."}
-          stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
-            { value: "1B+", label: "Organic Views Achieved" },
-            { value: "100+", label: "Trusted by Brands" },
-            { value: "18%+", label: "Engagement Rate Achieved" },
-          ]}
-        />
-      </div>
-
-      {/* 5. CONTACT FORM */}
+      {/* 4. CONTACT FORM */}
       <LandingContactForm 
         source="smm_landing" 
         service="smm" 
@@ -112,9 +97,24 @@ export default function SMMPageClient({
         calendlyLink={contactForm?.calendlyLink}
       />
 
+      {/* 5. WHY US */}
+      <div id="why-us-section">
+        <FreshWhyUs
+          sectionNumber="03"
+          sectionLabel={whyUs?.label || "Why Us"}
+          heading={whyUs?.heading || "Why Brands Choose Us"}
+          subtext={whyUs?.subtext || "We focus on building social media that not only looks good — but actually performs."}
+          stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
+            { value: "1B+", label: "Organic Views Achieved" },
+            { value: "100+", label: "Trusted by Brands" },
+            { value: "18%+", label: "Engagement Rate Achieved" },
+          ]}
+        />
+      </div>
+
       {/* 6. FRESH CASE STUDIES */}
       <FreshCaseStudies
-        sectionNumber="03"
+        sectionNumber="04"
         sectionLabel={cmsCaseStudies?.label || "Success Stories"}
         heading={cmsCaseStudies?.heading || "Success <span class='font-heading font-normal'>Stories</span> <span class='text-primary-2'>Worth Checking.</span>"}
         subtext={cmsCaseStudies?.subtext || "Take a look at how we've helped diverse brands scale through powerful content and data-driven strategies."}
@@ -125,7 +125,7 @@ export default function SMMPageClient({
       {/* 7. TESTIMONIALS */}
       <FreshTestimonials
         testimonialsList={testimonials}
-        sectionNumber="04"
+        sectionNumber="05"
         sectionLabel={landingPage?.testimonials?.label || "Testimonials"}
         heading={landingPage?.testimonials?.heading || "Client <span class='font-heading font-light'>Voices.</span>"}
         subtext={landingPage?.testimonials?.subtext || "Real feedback from brands that trusted us with their growth."}

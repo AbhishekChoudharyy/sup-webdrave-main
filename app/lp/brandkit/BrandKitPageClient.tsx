@@ -30,7 +30,7 @@ export default function BrandKitPageClient({
   return (
     <LandingLayout>
       {/* 1. HERO */}
-      <div id="hero-section">
+      <div id="hero-section" className="mb-10">
         <FreshHero
           data={hero}
           titleLine1={hero?.titleLine1}
@@ -82,10 +82,23 @@ export default function BrandKitPageClient({
         <InfiniteLogos logosList={marqueeLogos} />
       </div>
 
-      {/* 4. WHY US */}
+      {/* 4. CONTACT FORM */}
+      <LandingContactForm 
+        source="brandkit_landing" 
+        service="brandkit" 
+        sectionNumber="01"
+        headingLine1={contactForm?.heading?.split(" ")[0] || "Start"}
+        headingAccent={contactForm?.heading?.split(" ")[1] || "the"}
+        headingLine2={contactForm?.heading?.split(" ").slice(2).join(" ") || "Conversation"}
+        subtext={contactForm?.subtext || "Ready to grow your brand with content that performs? Share your details and tell us about your goals."}
+        buttonText={contactForm?.buttonText || "Send Message"}
+        calendlyLink={contactForm?.calendlyLink}
+      />
+
+      {/* 5. WHY US */}
       <div id="why-us-section">
         <FreshWhyUs
-          sectionNumber="01"
+          sectionNumber="02"
           sectionLabel={whyUs?.label || "Why Us"}
           heading={whyUs?.heading || "Why Founders Choose Our BrandKit"}
           subtext={whyUs?.subtext || "We don’t just design assets — we help shape how your brand is introduced to the world."}
@@ -96,19 +109,6 @@ export default function BrandKitPageClient({
           ]}
         />
       </div>
-
-      {/* 5. CONTACT FORM */}
-      <LandingContactForm 
-        source="brandkit_landing" 
-        service="brandkit" 
-        sectionNumber="02"
-        headingLine1={contactForm?.heading?.split(" ")[0] || "Start"}
-        headingAccent={contactForm?.heading?.split(" ")[1] || "the"}
-        headingLine2={contactForm?.heading?.split(" ").slice(2).join(" ") || "Conversation"}
-        subtext={contactForm?.subtext || "Ready to grow your brand with content that performs? Share your details and tell us about your goals."}
-        buttonText={contactForm?.buttonText || "Send Message"}
-        calendlyLink={contactForm?.calendlyLink}
-      />
 
       {/* 6. TESTIMONIALS */}
       <FreshTestimonials

@@ -35,7 +35,7 @@ export default function UGCPageClient({
   return (
     <LandingLayout>
       {/* 1. HERO */}
-      <div id="hero-section">
+      <div id="hero-section" className="mb-10">
         <FreshHero
           data={hero}
           titleLine1={hero?.titleLine1 || "Get Better"}
@@ -84,22 +84,7 @@ export default function UGCPageClient({
         <InfiniteLogos logosList={marqueeLogos} />
       </div>
 
-      {/* 4. WHY US */}
-      <div id="why-us-section">
-        <FreshWhyUs
-          sectionNumber="01"
-          sectionLabel={whyUs?.label || "Why Us"}
-          heading={whyUs?.heading || "Why Brands Choose Our UGC"}
-          subtext={whyUs?.subtext || "From creators to creatives, everything is built to help your brand look more real, relatable, and ad-ready."}
-          stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
-            { value: "800+", label: "UGC Delivered" },
-            { value: "100+", label: "Trusted by Brands" },
-            { value: "3000+", label: "Creator Community" },
-          ]}
-        />
-      </div>
-
-      {/* 5. CONTACT FORM */}
+      {/* 4. CONTACT FORM */}
       <LandingContactForm 
         source="ugc_landing" 
         service="ugc" 
@@ -112,9 +97,24 @@ export default function UGCPageClient({
         calendlyLink={contactForm?.calendlyLink}
       />
 
+      {/* 5. WHY US */}
+      <div id="why-us-section">
+        <FreshWhyUs
+          sectionNumber="03"
+          sectionLabel={whyUs?.label || "Why Us"}
+          heading={whyUs?.heading || "Why Brands Choose Our UGC"}
+          subtext={whyUs?.subtext || "From creators to creatives, everything is built to help your brand look more real, relatable, and ad-ready."}
+          stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
+            { value: "800+", label: "UGC Delivered" },
+            { value: "100+", label: "Trusted by Brands" },
+            { value: "3000+", label: "Creator Community" },
+          ]}
+        />
+      </div>
+
       {/* 6. FRESH CASE STUDIES */}
       <FreshCaseStudies
-        sectionNumber="03"
+        sectionNumber="04"
         sectionLabel={cmsCaseStudies?.label || "Success Stories"}
         heading={cmsCaseStudies?.heading || "Success <span class='font-heading font-normal'>Stories</span> <span class='text-primary-2'>Worth Checking.</span>"}
         subtext={cmsCaseStudies?.subtext || "Take a look at how we've helped diverse brands scale through powerful UGC, SMM, and Identity work."}
@@ -125,7 +125,7 @@ export default function UGCPageClient({
       {/* 7. TESTIMONIALS */}
       <FreshTestimonials
         testimonialsList={testimonials?.length > 0 ? testimonials : []}
-        sectionNumber="04"
+        sectionNumber="05"
         sectionLabel={landingPage?.testimonials?.label || "Testimonials"}
         heading={landingPage?.testimonials?.heading || "What Brands Say About Our UGC Work"}
         subtext={landingPage?.testimonials?.subtext || "Feedback from brands that used our creator network and content systems to scale their campaigns better."}
