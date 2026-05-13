@@ -16,7 +16,7 @@ async function page() {
       getCaseStudies(),
     ]);
   return (
-    <div className='w-screen overflow-hidden'>
+    <div className='w-full overflow-hidden'>
         
         <Navbar activePage='case-studies' />
 

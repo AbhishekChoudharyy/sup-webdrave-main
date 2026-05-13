@@ -33,7 +33,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
           At Our <span className=" text-background px-2 bg-primary">Work</span>
         </h3>
       </SwipeUp>
-      <div className="relative pt-10 w-screen">
+      <div className="relative pt-10 w-full overflow-hidden">
         <div className="absolute inset-x-0 mt-10">
           <svg
             width="100%"

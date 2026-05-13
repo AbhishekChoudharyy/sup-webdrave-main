@@ -53,6 +53,9 @@ export default function WorkedWithOrbit({
   const [outerRotation, setOuterRotation] = useState(-7);
   const [innerRotation, setInnerRotation] = useState(7);
 
+  const [outerRadius, setOuterRadius] = useState(300);
+  const [innerRadius, setInnerRadius] = useState(240);
+
   const outerOrbit =
     testimonialsList
       ?.filter((t: any) => t.orbitRing === "outer")
@@ -74,6 +77,21 @@ export default function WorkedWithOrbit({
         width: 48,
         height: 48,
       })) || [];
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setOuterRadius(160);
+        setInnerRadius(120);
+      } else {
+        setOuterRadius(300);
+        setInnerRadius(240);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -140,23 +158,23 @@ export default function WorkedWithOrbit({
 
       {/* OUTER ORBIT */}
       <div
-        className="absolute h-150 w-150 rounded-full border border-[#985AFF33]"
+        className="absolute h-80 w-80 md:h-150 md:w-150 rounded-full border border-[#985AFF33]"
         style={{
           transform: `rotate(${outerRotation}deg)`,
         }}>
         {outerOrbit.map((logo, i) => (
-          <OrbitLogo key={i} {...logo} radius={OUTER_RADIUS} />
+          <OrbitLogo key={i} {...logo} radius={outerRadius} />
         ))}
       </div>
 
       {/* INNER ORBIT */}
       <div
-        className="absolute top-15 h-120 w-120 rounded-full border border-[#985AFF33]"
+        className="absolute top-15 h-60 w-60 md:h-120 md:w-120 rounded-full border border-[#985AFF33]"
         style={{
           transform: `rotate(${innerRotation}deg)`,
         }}>
         {innerOrbit.map((logo, i) => (
-          <OrbitLogo key={i} {...logo} radius={INNER_RADIUS} />
+          <OrbitLogo key={i} {...logo} radius={innerRadius} />
         ))}
       </div>
 
