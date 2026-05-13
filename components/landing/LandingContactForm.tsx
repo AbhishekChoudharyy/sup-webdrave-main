@@ -132,7 +132,7 @@ export default function LandingContactForm({
   }
 
   return (
-    <section id="contact-section" className="relative px-6 lg:px-20 py-24 sm:py-32 overflow-hidden w-full">
+    <section id="contact-section" className="relative px-6 lg:px-20 pt-12 pb-24 sm:pt-16 sm:pb-32 overflow-hidden w-full">
       {/* Section Label */}
       <div className="flex gap-1 items-center mb-12">
         <SwipeUp delay={0.2}>

@@ -78,7 +78,7 @@ export default function BrandKitPageClient({
       </div>
 
       {/* 3. LOGOS */}
-      <div className="py-8 sm:py-12 border-b border-slate-100 overflow-hidden bg-white px-6 lg:px-20 -mt-1">
+      <div className="pt-8 pb-0 sm:pt-12 sm:pb-0 border-b border-slate-100 overflow-hidden bg-white px-6 lg:px-20 -mt-1">
         <InfiniteLogos logosList={marqueeLogos} />
       </div>
 
