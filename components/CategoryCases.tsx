@@ -133,7 +133,7 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
                     <img
                       src={item.logoSrc}
                       alt={item.brandName}
-                      className="w-full h-full object-contain"
+                      className="h-12 md:h-16 w-auto object-contain"
                     />
                   </Link>
                 </SwiperSlide>
