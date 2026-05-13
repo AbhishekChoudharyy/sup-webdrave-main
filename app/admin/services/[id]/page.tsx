@@ -31,6 +31,14 @@ const EMPTY = {
   description: "",
   callButtonText: "Schedule a call",
   callButtonLink: "",
+  media1: [],
+  imageLayout: "vertical",
+  media2: [],
+  image2Layout: "vertical",
+  media3: [],
+  image3Layout: "rectangle",
+  media4: [],
+  image4Layout: "vertical",
   imageSrc: "",
   imageAlt: "",
   image2Src: "",
@@ -128,6 +136,81 @@ export default function ServiceEditor() {
   const labelClass = "text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 block";
   const inputClass = "w-full px-5 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-black text-sm font-semibold focus:outline-none focus:border-black focus:bg-white transition-all placeholder:text-gray-300";
   const sectionClass = "bg-white border border-gray-100 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-all duration-500 relative overflow-hidden";
+
+  const MediaCarouselEditor = ({ title, field, layoutField, defaultLayout = "vertical" }: { title: string, field: string, layoutField: string, defaultLayout?: string }) => {
+    const media = Array.isArray(doc[field]) ? doc[field] : (doc[field] ? [doc[field]] : []);
+    return (
+      <div className="space-y-4 bg-gray-50 p-6 rounded-[2rem] border border-gray-100 col-span-1 md:col-span-2">
+        <div className="flex justify-between items-center border-b border-gray-200 pb-3">
+          <h3 className="text-xs font-black text-black uppercase tracking-widest">{title}</h3>
+          <select className="text-[10px] font-bold border-none bg-white rounded-lg px-2 py-1 focus:ring-0 shadow-sm" value={doc[layoutField] ?? defaultLayout} onChange={(e) => setField(layoutField, e.target.value)}>
+            <option value="vertical">9:16 Vertical</option>
+            <option value="rectangle">4:4 Rectangle</option>
+          </select>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {media.map((m: any, idx: number) => (
+            <div key={`${field}-${idx}`} className="p-4 bg-white border border-gray-100 rounded-2xl relative shadow-sm">
+              <button type="button" onClick={() => {
+                const nm = [...media]; nm.splice(idx, 1); setField(field, nm);
+              }} className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center shadow-sm z-10 transition-all border border-red-100">
+                <Trash2 size={14} />
+              </button>
+              <div className="space-y-4">
+                <div>
+                  <label className={labelClass}>Type</label>
+                  <select className={inputClass} value={m?.type ?? "image"} onChange={(e) => {
+                    const nm = [...media]; nm[idx] = { ...nm[idx], type: e.target.value }; setField(field, nm);
+                  }}>
+                    <option value="image">Image</option>
+                    <option value="video">Video</option>
+                  </select>
+                </div>
+                <div>
+                  <label className={labelClass}>Source URL</label>
+                  <div className="flex gap-2">
+                    <input className={inputClass} value={m?.src ?? ""} onChange={(e) => {
+                      const nm = [...media]; nm[idx] = { ...nm[idx], src: e.target.value }; setField(field, nm);
+                    }} />
+                    <button type="button" onClick={() => setUploadField(`${field}.${idx}.src`)} className="shrink-0 p-3 bg-gray-50 rounded-xl border hover:bg-black hover:text-white transition-all"><Upload size={14} /></button>
+                  </div>
+                  {m?.type === "video" && (
+                    <div className="mt-3">
+                      <label className={labelClass}>Manual Thumbnail</label>
+                      <div className="flex gap-2">
+                        <input className={inputClass} placeholder="Thumbnail URL..." value={m?.thumbnail || ""} onChange={(e) => {
+                          const nm = [...media]; nm[idx] = { ...nm[idx], thumbnail: e.target.value }; setField(field, nm);
+                        }} />
+                        <button type="button" onClick={() => setUploadField(`${field}.${idx}.thumbnail`)} className="px-3 bg-gray-50 rounded-xl border hover:bg-black hover:text-white transition-all shrink-0"><Upload size={14} /></button>
+                      </div>
+                    </div>
+                  )}
+                  {m?.src && (
+                    <div className="mt-3 w-full h-24 rounded-xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center">
+                      {m?.type === "video" ? (
+                        <CustomVideo key={m?.src + (m?.thumbnail || "")} src={m?.src} poster={m?.thumbnail} className="max-w-full max-h-full object-contain" hideControls autoPlay={false} />
+                      ) : (
+                        <img src={m?.src} className="max-w-full max-h-full object-contain" alt="Preview" />
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <label className={labelClass}>Alt Text</label>
+                  <input className={inputClass} value={m?.alt ?? ""} onChange={(e) => {
+                    const nm = [...media]; nm[idx] = { ...nm[idx], alt: e.target.value }; setField(field, nm);
+                  }} />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button type="button" onClick={() => setField(field, [...media, { src: "", alt: "", type: "image" }])} className="w-full font-Gilroy text-[10px] font-black text-black border border-dashed border-gray-300 rounded-2xl px-6 py-4 hover:bg-white hover:border-black transition-all flex justify-center items-center gap-2 uppercase tracking-widest">
+          <Plus size={16} /> Add Media to Carousel
+        </button>
+      </div>
+    );
+  };
 
   return (
     <div className="p-6 lg:p-12 max-w-4xl mx-auto font-Inter pb-24">
@@ -378,152 +461,10 @@ export default function ServiceEditor() {
             
             <div className="col-span-1 md:col-span-2 h-px bg-gray-100 my-2" />
 
-            <div>
-              <label className={labelClass}>Visual Asset 01 Type</label>
-              <div className="flex gap-2">
-                <select className={`${inputClass} flex-1`} value={doc.imageType ?? "image"} onChange={e => setField("imageType", e.target.value)}>
-                  <option value="image">Image</option>
-                  <option value="video">Video</option>
-                </select>
-                <select className={`${inputClass} w-32`} value={doc.imageLayout ?? "vertical"} onChange={e => setField("imageLayout", e.target.value)}>
-                  <option value="vertical">9:16 Vertical</option>
-                  <option value="rectangle">4:4 Rectangle</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 01 (Src)</label>
-              <div className="flex gap-3 items-center">
-                <input className={inputClass} placeholder="Media URL" value={doc.imageSrc} onChange={e => setField("imageSrc", e.target.value)} />
-                <button type="button" onClick={() => setUploadField("imageSrc")} className="flex-shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-gray-50 hover:bg-black hover:text-white border border-gray-100 text-black text-xs font-bold transition-all">
-                  <Upload size={14} strokeWidth={2.5} />Upload
-                </button>
-              </div>
-              {doc.imageSrc && (
-                <div className="mt-2 w-20 h-16 rounded-xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center">
-                  {doc.imageType === "video" ? (
-                    <CustomVideo src={doc.imageSrc} className="max-w-full max-h-full object-contain pointer-events-none" hideControls autoPlay={false} />
-                  ) : (
-                    <img src={doc.imageSrc} className="max-w-full max-h-full object-contain" alt="Preview" />
-                  )}
-                </div>
-              )}
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 01 (Alt)</label>
-              <input className={inputClass} value={doc.imageAlt} onChange={e => setField("imageAlt", e.target.value)} />
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 02 Type</label>
-              <div className="flex gap-2">
-                <select className={`${inputClass} flex-1`} value={doc.image2Type ?? "image"} onChange={e => setField("image2Type", e.target.value)}>
-                  <option value="image">Image</option>
-                  <option value="video">Video</option>
-                </select>
-                <select className={`${inputClass} w-32`} value={doc.image2Layout ?? "vertical"} onChange={e => setField("image2Layout", e.target.value)}>
-                  <option value="vertical">9:16 Vertical</option>
-                  <option value="rectangle">4:4 Rectangle</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 02 (Src)</label>
-              <div className="flex gap-3 items-center">
-                <input className={inputClass} placeholder="Media URL" value={doc.image2Src} onChange={e => setField("image2Src", e.target.value)} />
-                <button type="button" onClick={() => setUploadField("image2Src")} className="flex-shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-gray-50 hover:bg-black hover:text-white border border-gray-100 text-black text-xs font-bold transition-all">
-                  <Upload size={14} strokeWidth={2.5} />Upload
-                </button>
-              </div>
-              {doc.image2Src && (
-                <div className="mt-2 w-20 h-16 rounded-xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center">
-                  {doc.image2Type === "video" ? (
-                    <CustomVideo src={doc.image2Src} className="max-w-full max-h-full object-contain pointer-events-none" hideControls autoPlay={false} />
-                  ) : (
-                    <img src={doc.image2Src} className="max-w-full max-h-full object-contain" alt="Preview" />
-                  )}
-                </div>
-              )}
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 02 (Alt)</label>
-              <input className={inputClass} value={doc.image2Alt} onChange={e => setField("image2Alt", e.target.value)} />
-            </div>
-
-            <div className="col-span-1 md:col-span-2 h-px bg-gray-100 my-2" />
-
-            <div>
-              <label className={labelClass}>Visual Asset 03 Type</label>
-              <div className="flex gap-2">
-                <select className={`${inputClass} flex-1`} value={doc.image3Type ?? "image"} onChange={e => setField("image3Type", e.target.value)}>
-                  <option value="image">Image</option>
-                  <option value="video">Video</option>
-                </select>
-                <select className={`${inputClass} w-32`} value={doc.image3Layout ?? "rectangle"} onChange={e => setField("image3Layout", e.target.value)}>
-                  <option value="vertical">9:16 Vertical</option>
-                  <option value="rectangle">4:4 Rectangle</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 03 (Src)</label>
-              <div className="flex gap-3 items-center">
-                <input className={inputClass} placeholder="Media URL" value={doc.image3Src} onChange={e => setField("image3Src", e.target.value)} />
-                <button type="button" onClick={() => setUploadField("image3Src")} className="flex-shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-gray-50 hover:bg-black hover:text-white border border-gray-100 text-black text-xs font-bold transition-all">
-                  <Upload size={14} strokeWidth={2.5} />Upload
-                </button>
-              </div>
-              {doc.image3Src && (
-                <div className="mt-2 w-20 h-16 rounded-xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center">
-                  {doc.image3Type === "video" ? (
-                    <CustomVideo src={doc.image3Src} className="max-w-full max-h-full object-contain pointer-events-none" hideControls autoPlay={false} />
-                  ) : (
-                    <img src={doc.image3Src} className="max-w-full max-h-full object-contain" alt="Preview" />
-                  )}
-                </div>
-              )}
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 03 (Alt)</label>
-              <input className={inputClass} value={doc.image3Alt} onChange={e => setField("image3Alt", e.target.value)} />
-            </div>
-
-            <div className="col-span-1 md:col-span-2 h-px bg-gray-100 my-2" />
-
-            <div>
-              <label className={labelClass}>Visual Asset 04 Type</label>
-              <div className="flex gap-2">
-                <select className={`${inputClass} flex-1`} value={doc.image4Type ?? "image"} onChange={e => setField("image4Type", e.target.value)}>
-                  <option value="image">Image</option>
-                  <option value="video">Video</option>
-                </select>
-                <select className={`${inputClass} w-32`} value={doc.image4Layout ?? "vertical"} onChange={e => setField("image4Layout", e.target.value)}>
-                  <option value="vertical">9:16 Vertical</option>
-                  <option value="rectangle">4:4 Rectangle</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 04 (Src)</label>
-              <div className="flex gap-3 items-center">
-                <input className={inputClass} placeholder="Media URL" value={doc.image4Src} onChange={e => setField("image4Src", e.target.value)} />
-                <button type="button" onClick={() => setUploadField("image4Src")} className="flex-shrink-0 flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-gray-50 hover:bg-black hover:text-white border border-gray-100 text-black text-xs font-bold transition-all">
-                  <Upload size={14} strokeWidth={2.5} />Upload
-                </button>
-              </div>
-              {doc.image4Src && (
-                <div className="mt-2 w-20 h-16 rounded-xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center">
-                  {doc.image4Type === "video" ? (
-                    <CustomVideo src={doc.image4Src} className="max-w-full max-h-full object-contain pointer-events-none" hideControls autoPlay={false} />
-                  ) : (
-                    <img src={doc.image4Src} className="max-w-full max-h-full object-contain" alt="Preview" />
-                  )}
-                </div>
-              )}
-            </div>
-            <div>
-              <label className={labelClass}>Visual Asset 04 (Alt)</label>
-              <input className={inputClass} value={doc.image4Alt} onChange={e => setField("image4Alt", e.target.value)} />
-            </div>
+            <MediaCarouselEditor title="Visual Asset 01 Carousel (Left Primary)" field="media1" layoutField="imageLayout" defaultLayout="vertical" />
+            <MediaCarouselEditor title="Visual Asset 02 Carousel (Right Primary)" field="media2" layoutField="image2Layout" defaultLayout="vertical" />
+            <MediaCarouselEditor title="Visual Asset 03 Carousel (Left Secondary)" field="media3" layoutField="image3Layout" defaultLayout="rectangle" />
+            <MediaCarouselEditor title="Visual Asset 04 Carousel (Right Secondary)" field="media4" layoutField="image4Layout" defaultLayout="vertical" />
           </div>
         </div>
 
@@ -646,6 +587,12 @@ export default function ServiceEditor() {
                 const arr = [...(doc.reelGrid ?? [])];
                 arr[index] = { ...arr[index], src: url };
                 setField("reelGrid", arr);
+              } else if (uploadField.includes(".")) {
+                // Handle nested paths like media1.0.src
+                const [field, index, sub] = uploadField.split(".");
+                const arr = [...(doc[field] ?? [])];
+                arr[Number(index)] = { ...arr[Number(index)], [sub]: url };
+                setField(field, arr);
               } else {
                 setField(uploadField, url);
               }
@@ -670,6 +617,11 @@ export default function ServiceEditor() {
                 const idx = Number(uploadField.split("_")[1]);
                 const item = doc.reelGrid?.[idx];
                 return (typeof item === 'object' && item?.type === "video") ? "video/*" : "image/*";
+              }
+              if (uploadField.includes(".")) {
+                const [field, index, sub] = uploadField.split(".");
+                const item = doc[field]?.[Number(index)];
+                return (item?.type === "video") ? "video/*" : "image/*";
               }
               if (uploadField === "imageSrc" && doc.imageType === "video") return "video/*";
               if (uploadField === "image2Src" && doc.image2Type === "video") return "video/*";

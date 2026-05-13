@@ -44,22 +44,63 @@ const ServiceSchema = new Schema({
     callButtonText: { type: String, default: "Schedule a call" },
     callButtonLink: { type: String, default: "" },
 
+    media1: {
+        type: [new Schema({
+            src: { type: String, default: "" },
+            alt: { type: String, default: "" },
+            thumbnail: { type: String, default: "" },
+            type: { type: String, enum: ["image", "video"], default: "image" },
+        }, { _id: false })],
+        default: []
+    },
+    imageLayout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
+
+    media2: {
+        type: [new Schema({
+            src: { type: String, default: "" },
+            alt: { type: String, default: "" },
+            thumbnail: { type: String, default: "" },
+            type: { type: String, enum: ["image", "video"], default: "image" },
+        }, { _id: false })],
+        default: []
+    },
+    image2Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
+
+    media3: {
+        type: [new Schema({
+            src: { type: String, default: "" },
+            alt: { type: String, default: "" },
+            thumbnail: { type: String, default: "" },
+            type: { type: String, enum: ["image", "video"], default: "image" },
+        }, { _id: false })],
+        default: []
+    },
+    image3Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
+
+    media4: {
+        type: [new Schema({
+            src: { type: String, default: "" },
+            alt: { type: String, default: "" },
+            thumbnail: { type: String, default: "" },
+            type: { type: String, enum: ["image", "video"], default: "image" },
+        }, { _id: false })],
+        default: []
+    },
+    image4Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
+
+    // Old fields for backward compatibility
     imageSrc: { type: String, default: "" },
     imageAlt: { type: String, default: "" },
     imageType: { type: String, enum: ["image", "video"], default: "image" },
-    imageLayout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
     image2Src: { type: String, default: "" },
     image2Alt: { type: String, default: "" },
     image2Type: { type: String, enum: ["image", "video"], default: "image" },
-    image2Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
     image3Src: { type: String, default: "" },
     image3Alt: { type: String, default: "" },
     image3Type: { type: String, enum: ["image", "video"], default: "image" },
-    image3Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
     image4Src: { type: String, default: "" },
     image4Alt: { type: String, default: "" },
     image4Type: { type: String, enum: ["image", "video"], default: "image" },
-    image4Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
 
     // Reel Grid Media
     reelGridLabel: { type: String, default: "Results" },

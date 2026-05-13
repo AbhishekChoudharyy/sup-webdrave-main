@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
+import MediaCarousel from "../small/MediaCarousel";
 
 gsap.registerPlugin(SplitText);
 
@@ -86,11 +87,7 @@ const HeroService = ({ service }: { service?: any }) => {
     }
   }, { scope: containerRef });
 
-  const isVid = (src?: string, type?: string) => {
-    if (type === "video") return true;
-    if (src && (src.includes("vimeo.com") || src.includes("youtube.com") || src.includes("youtu.be"))) return true;
-    return false;
-  };
+
 
   return (
     <div ref={containerRef} className="h-screen relative flex flex-col pt-10 justify-center items-center">
@@ -98,21 +95,13 @@ const HeroService = ({ service }: { service?: any }) => {
       <div className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-35 left-30 z-20">
         <Magnetic>
           <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl ">
-            {isVid(service?.imageSrc, service?.imageType) ? (
-              <CustomVideo
-                src={service?.imageSrc}
-                className={`rounded-2xl shadow-lg ${service?.imageLayout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
-                aspectRatio="aspect-auto"
-              />
-            ) : (
-              <Image
-                src={service?.imageSrc || "/images/homepage/first.png"}
-                alt={service?.imageAlt || "Phone analytics"}
-                width={service?.imageLayout === 'rectangle' ? 208 : 120}
-                height={208}
-                className={`rounded-2xl object-cover shadow-lg ${service?.imageLayout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
-              />
-            )}
+            <MediaCarousel
+              mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
+              defaultImg="/images/homepage/first.png"
+              defaultAlt="Left Media"
+              layout={service?.imageLayout || "vertical"}
+              className={service?.imageLayout === 'rectangle' ? 'w-52' : 'w-32'}
+            />
             <div className="absolute top-10 -left-4">
               <svg
                 width="35"
@@ -158,21 +147,13 @@ const HeroService = ({ service }: { service?: any }) => {
       <div className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-100 left-30 z-20">
         <Magnetic>
           <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl ">
-            {isVid(service?.image3Src, service?.image3Type) ? (
-              <CustomVideo
-                src={service?.image3Src}
-                className={`rounded-2xl shadow-lg ${service?.image3Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
-                aspectRatio="aspect-auto"
-              />
-            ) : (
-              <Image
-                src={service?.image3Src || "/images/homepage/third.png"}
-                alt={service?.image3Alt || "Phone analytics"}
-                width={service?.image3Layout === 'vertical' ? 120 : 208}
-                height={208}
-                className={`rounded-2xl object-cover shadow-lg ${service?.image3Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
-              />
-            )}
+            <MediaCarousel
+              mediaArray={service?.media3 && service.media3.length > 0 ? service.media3 : [{ src: service?.image3Src, alt: service?.image3Alt, type: service?.image3Type }]}
+              defaultImg="/images/homepage/third.png"
+              defaultAlt="Left Media"
+              layout={service?.image3Layout || "rectangle"}
+              className={service?.image3Layout === 'rectangle' ? 'w-52' : 'w-32'}
+            />
             <div className="absolute top-10 -left-4">
               <svg
                 width="35"
@@ -219,21 +200,13 @@ const HeroService = ({ service }: { service?: any }) => {
       <div className="hidden lg:flex absolute translate-x-10 top-35 rotate-6 right-30 z-10">
         <Magnetic>
           <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl ">
-            {isVid(service?.image2Src, service?.image2Type) ? (
-              <CustomVideo
-                src={service?.image2Src}
-                className={`rounded-2xl shadow-lg ${service?.image2Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
-                aspectRatio="aspect-auto"
-              />
-            ) : (
-              <Image
-                src={service?.image2Src || "/images/homepage/second.png"}
-                alt={service?.image2Alt || "Phone analytics"}
-                width={service?.image2Layout === 'vertical' ? 120 : 208}
-                height={208}
-                className={`rounded-2xl object-cover shadow-lg ${service?.image2Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
-              />
-            )}
+            <MediaCarousel
+              mediaArray={service?.media2 && service.media2.length > 0 ? service.media2 : [{ src: service?.image2Src, alt: service?.image2Alt, type: service?.image2Type }]}
+              defaultImg="/images/homepage/second.png"
+              defaultAlt="Right Media"
+              layout={service?.image2Layout || "vertical"}
+              className={service?.image2Layout === 'rectangle' ? 'w-52' : 'w-32'}
+            />
             <div className="absolute top-10 -left-4">
               <svg
                 width="35"
@@ -279,21 +252,13 @@ const HeroService = ({ service }: { service?: any }) => {
       <div className="hidden lg:flex absolute -translate-x-2 top-100 rotate-6 right-30 z-10">
         <Magnetic>
           <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl ">
-            {isVid(service?.image4Src, service?.image4Type) ? (
-              <CustomVideo
-                src={service?.image4Src}
-                className={`rounded-2xl shadow-lg ${service?.image4Layout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
-                aspectRatio="aspect-auto"
-              />
-            ) : (
-              <Image
-                src={service?.image4Src || "/images/homepage/fourth.png"}
-                alt={service?.image4Alt || "Phone analytics"}
-                width={service?.image4Layout === 'rectangle' ? 208 : 120}
-                height={208}
-                className={`rounded-2xl object-cover shadow-lg ${service?.image4Layout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
-              />
-            )}
+            <MediaCarousel
+              mediaArray={service?.media4 && service.media4.length > 0 ? service.media4 : [{ src: service?.image4Src, alt: service?.image4Alt, type: service?.image4Type }]}
+              defaultImg="/images/homepage/fourth.png"
+              defaultAlt="Right Media"
+              layout={service?.image4Layout || "vertical"}
+              className={service?.image4Layout === 'rectangle' ? 'w-52' : 'w-32'}
+            />
             <div className="absolute top-10 -left-4">
               <svg
                 width="35"
@@ -379,21 +344,12 @@ const HeroService = ({ service }: { service?: any }) => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex-shrink-0"
             >
-              <div className="p-1 border border-primary border-opacity-70 rounded-2xl bg-background">
-                {service?.imageSrc ? (
-                    isVid(service?.imageSrc, service?.imageType) ? (
-                      <CustomVideo
-                        src={service?.imageSrc}
-                        className="rounded-2xl w-24 h-40 shadow-lg"
-                        aspectRatio="aspect-auto"
-                      />
-                    ) : (
-                      <Image src={service.imageSrc} alt="Work" width={96} height={160} className="rounded-2xl w-24 h-40 object-cover" />
-                    )
-                ) : (
-                    <div className="w-24 h-40 bg-gray-200 rounded-2xl animate-pulse" />
-                )}
-              </div>
+              <MediaCarousel
+                mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
+                defaultImg="/images/homepage/first.png"
+                defaultAlt="Mobile Work"
+                layout={service?.imageLayout || "vertical"}
+              />
             </motion.div>
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
@@ -401,21 +357,12 @@ const HeroService = ({ service }: { service?: any }) => {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="flex-shrink-0"
             >
-              <div className="p-1 border border-primary-2 border-opacity-70 rounded-2xl bg-background">
-                {service?.image2Src ? (
-                    isVid(service?.image2Src, service?.image2Type) ? (
-                      <CustomVideo
-                        src={service?.image2Src}
-                        className="rounded-2xl w-24 h-40 shadow-lg"
-                        aspectRatio="aspect-auto"
-                      />
-                    ) : (
-                      <Image src={service.image2Src} alt="Work" width={96} height={160} className="rounded-2xl w-24 h-40 object-cover" />
-                    )
-                ) : (
-                    <div className="w-24 h-40 bg-gray-200 rounded-2xl animate-pulse" />
-                )}
-              </div>
+              <MediaCarousel
+                mediaArray={service?.media2 && service.media2.length > 0 ? service.media2 : [{ src: service?.image2Src, alt: service?.image2Alt, type: service?.image2Type }]}
+                defaultImg="/images/homepage/second.png"
+                defaultAlt="Mobile Work"
+                layout={service?.image2Layout || "vertical"}
+              />
             </motion.div>
         </div>
 
