@@ -12,7 +12,7 @@ export function WorldMapDemo() {
             <div className="relative mx-auto max-w-7xl px-6 justify-center flex flex-col items-center text-center mb-4">
                 <div className="flex gap-1 items-center">
                         <SwipeUp delay={0.2}>
-                          <span className="font-HelveticaNowText text-xs text-number">02</span>
+                          <span className="font-HelveticaNowText text-xs text-number">05</span>
                         </SwipeUp>
                 
                         <SwipeUp delay={0.2}>
@@ -23,7 +23,7 @@ export function WorldMapDemo() {
                       </div>
                 <SwipeUp delay={0.3}>
               <h3 className="text-foreground font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mt-2">
-                Reach the{" "}
+                Across the{" "}
                 <TextWithCross
                   text="World"
                   top={32}
