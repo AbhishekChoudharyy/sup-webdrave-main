@@ -281,7 +281,7 @@ export default function AdminAbout() {
 
                   {doc.hero?.[`media${idx}`] && (
                     <div className={`relative rounded-2xl border border-gray-100 overflow-hidden bg-white shadow-sm flex items-center justify-center ${doc.hero?.[`media${idx}Layout`] === 'rectangle' ? 'aspect-square max-h-32' : 'aspect-9/16 max-h-48'}`}>
-                      {doc.hero?.[`media${idx}Type`] === "video" ? (
+                      {doc.hero?.[`media${idx}Type`] === "video" || doc.hero?.[`media${idx}`].toLowerCase().endsWith(".mp4") || doc.hero?.[`media${idx}`].toLowerCase().includes("video") ? (
                         <CustomVideo 
                           src={doc.hero?.[`media${idx}`]} 
                           poster={doc.hero?.[`media${idx}Thumbnail`]}
@@ -310,7 +310,7 @@ export default function AdminAbout() {
                 setUploadHeroIdx(null);
               }}
               label={`Upload Hero Asset ${uploadHeroIdx}`}
-              accept={doc.hero?.[`media${uploadHeroIdx}Type`] === "video" ? "video/*" : "image/*"}
+              accept="image/*,video/*"
             />
           )}
 

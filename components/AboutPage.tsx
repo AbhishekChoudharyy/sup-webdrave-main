@@ -14,10 +14,22 @@ export const AboutPage = ({ data }: { data?: any }) => {
   const hero = data?.hero || {};
   
   // Dynamic media slots
-  const media1 = [{ src: hero.media1 || "/images/khushi.png", alt: "Founder", type: hero.media1Type || "image", thumbnail: hero.media1Thumbnail || "" }];
-  const media2 = [{ src: hero.media2 || "/images/aman.png", alt: "Co-Founder", type: hero.media2Type || "image", thumbnail: hero.media2Thumbnail || "" }];
-  const media3 = [{ src: hero.media3 || "/images/homepage/first.png", alt: "Work", type: hero.media3Type || "image", thumbnail: hero.media3Thumbnail || "" }];
-  const media4 = [{ src: hero.media4 || "/images/homepage/second.png", alt: "Work", type: hero.media4Type || "image", thumbnail: hero.media4Thumbnail || "" }];
+  // Dynamic media slots - support both arrays (new) and single fields (legacy)
+  const media1 = Array.isArray(hero.media1) && hero.media1.length > 0
+    ? hero.media1
+    : [{ src: typeof hero.media1 === "string" ? hero.media1 : "/images/khushi.png", alt: "Founder", type: hero.media1Type || "image", thumbnail: hero.media1Thumbnail || "" }];
+    
+  const media2 = Array.isArray(hero.media2) && hero.media2.length > 0
+    ? hero.media2
+    : [{ src: typeof hero.media2 === "string" ? hero.media2 : "/images/aman.png", alt: "Co-Founder", type: hero.media2Type || "image", thumbnail: hero.media2Thumbnail || "" }];
+    
+  const media3 = Array.isArray(hero.media3) && hero.media3.length > 0
+    ? hero.media3
+    : [{ src: typeof hero.media3 === "string" ? hero.media3 : "/images/homepage/first.png", alt: "Work", type: hero.media3Type || "image", thumbnail: hero.media3Thumbnail || "" }];
+    
+  const media4 = Array.isArray(hero.media4) && hero.media4.length > 0
+    ? hero.media4
+    : [{ src: typeof hero.media4 === "string" ? hero.media4 : "/images/homepage/second.png", alt: "Work", type: hero.media4Type || "image", thumbnail: hero.media4Thumbnail || "" }];
 
   return (
     <section className="min-h-[90vh] w-full overflow-hidden flex items-center justify-center relative">

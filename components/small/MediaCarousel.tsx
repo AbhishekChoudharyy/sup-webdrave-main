@@ -58,7 +58,14 @@ const MediaCarousel = ({
         normalized.src.includes("youtu.be")
       );
 
-      if (isExternalVideo) {
+      const isDirectVideo = normalized.src && (
+        normalized.src.toLowerCase().endsWith(".mp4") || 
+        normalized.src.toLowerCase().endsWith(".webm") || 
+        normalized.src.toLowerCase().endsWith(".ogg") ||
+        normalized.src.toLowerCase().includes("video")
+      );
+
+      if (isExternalVideo || isDirectVideo) {
         normalized.type = "video";
       }
       
