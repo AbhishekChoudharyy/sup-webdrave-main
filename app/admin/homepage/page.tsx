@@ -206,7 +206,13 @@ export default function AdminHomepage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Media 1 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Left Primary Media Carousel (1)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Left Primary Media Carousel (1)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media1Layout ?? "vertical"} onChange={(e) => setField("hero.media1Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media1) ? doc.hero.media1 : (doc.hero?.media1 ? [doc.hero.media1] : [])).map((m: any, idx: number) => (
                 <div key={`m1-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {
@@ -269,7 +275,13 @@ export default function AdminHomepage() {
 
             {/* Media 3 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Left Secondary Media Carousel (3)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Left Secondary Media Carousel (3)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media3Layout ?? "rectangle"} onChange={(e) => setField("hero.media3Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media3) ? doc.hero.media3 : (doc.hero?.media3 ? [doc.hero.media3] : [])).map((m: any, idx: number) => (
                 <div key={`m3-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {
@@ -332,7 +344,13 @@ export default function AdminHomepage() {
 
             {/* Media 2 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Right Primary Media Carousel (2)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Right Primary Media Carousel (2)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media2Layout ?? "vertical"} onChange={(e) => setField("hero.media2Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media2) ? doc.hero.media2 : (doc.hero?.media2 ? [doc.hero.media2] : [])).map((m: any, idx: number) => (
                 <div key={`m2-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {
@@ -395,7 +413,13 @@ export default function AdminHomepage() {
 
             {/* Media 4 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Right Secondary Media Carousel (4)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Right Secondary Media Carousel (4)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media4Layout ?? "rectangle"} onChange={(e) => setField("hero.media4Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media4) ? doc.hero.media4 : (doc.hero?.media4 ? [doc.hero.media4] : [])).map((m: any, idx: number) => (
                 <div key={`m4-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {
@@ -458,7 +482,13 @@ export default function AdminHomepage() {
 
             {/* Media 5 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Left Secondary Media Carousel (5)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Left Secondary Media Carousel (5)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media5Layout ?? "rectangle"} onChange={(e) => setField("hero.media5Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media5) ? doc.hero.media5 : (doc.hero?.media5 ? [doc.hero.media5] : [])).map((m: any, idx: number) => (
                 <div key={`m5-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {
@@ -521,7 +551,13 @@ export default function AdminHomepage() {
 
             {/* Media 6 (Carousel) */}
             <div className="space-y-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
-              <h3 className="text-sm font-bold text-black border-b border-gray-200 pb-2">Right Secondary Media Carousel (6)</h3>
+              <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                <h3 className="text-sm font-bold text-black">Right Secondary Media Carousel (6)</h3>
+                <select className="text-[10px] font-bold border-none bg-transparent focus:ring-0" value={doc.hero?.media6Layout ?? "rectangle"} onChange={(e) => setField("hero.media6Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
               {(Array.isArray(doc.hero?.media6) ? doc.hero.media6 : (doc.hero?.media6 ? [doc.hero.media6] : [])).map((m: any, idx: number) => (
                 <div key={`m6-${idx}`} className="p-4 bg-white border border-gray-100 rounded-xl relative mt-3">
                   <button type="button" onClick={() => {

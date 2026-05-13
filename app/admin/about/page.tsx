@@ -222,14 +222,24 @@ export default function AdminAbout() {
                   
                   <div className="mb-4">
                     <label className="text-[9px] font-black uppercase tracking-widest text-gray-400 mb-1 block">Type</label>
-                    <select
-                      className={`${inputClass} !py-2`}
-                      value={doc.hero?.[`media${idx}Type`] ?? "image"}
-                      onChange={(e) => setField(`hero.media${idx}Type`, e.target.value)}
-                    >
-                      <option value="image">Image</option>
-                      <option value="video">Video</option>
-                    </select>
+                    <div className="flex gap-2">
+                      <select
+                        className={`${inputClass} flex-1 !py-2`}
+                        value={doc.hero?.[`media${idx}Type`] ?? "image"}
+                        onChange={(e) => setField(`hero.media${idx}Type`, e.target.value)}
+                      >
+                        <option value="image">Image</option>
+                        <option value="video">Video</option>
+                      </select>
+                      <select
+                        className={`${inputClass} w-32 !py-2`}
+                        value={doc.hero?.[`media${idx}Layout`] ?? (idx <= 2 ? "vertical" : "rectangle")}
+                        onChange={(e) => setField(`hero.media${idx}Layout`, e.target.value)}
+                      >
+                        <option value="vertical">Vertical (9:16)</option>
+                        <option value="rectangle">Rectangle (4:4)</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div className="flex gap-3 items-center mb-4">
@@ -270,7 +280,7 @@ export default function AdminAbout() {
                   )}
 
                   {doc.hero?.[`media${idx}`] && (
-                    <div className={`relative rounded-2xl border border-gray-100 overflow-hidden bg-white shadow-sm flex items-center justify-center ${idx <= 2 ? 'aspect-9/16 max-h-48' : 'aspect-square max-h-32'}`}>
+                    <div className={`relative rounded-2xl border border-gray-100 overflow-hidden bg-white shadow-sm flex items-center justify-center ${doc.hero?.[`media${idx}Layout`] === 'rectangle' ? 'aspect-square max-h-32' : 'aspect-9/16 max-h-48'}`}>
                       {doc.hero?.[`media${idx}Type`] === "video" ? (
                         <CustomVideo 
                           src={doc.hero?.[`media${idx}`]} 

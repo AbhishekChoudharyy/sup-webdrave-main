@@ -39,26 +39,32 @@ const HomepageContentSchema = new Schema({
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/first.png", alt: "Phone analytics", type: "image" }]
         },
+        media1Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
         media2: {
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/second.png", alt: "Phone analytics", type: "image" }]
         },
+        media2Layout: { type: String, enum: ["vertical", "rectangle"], default: "vertical" },
         media3: {
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/third.png", alt: "Phone analytics", type: "image" }]
         },
+        media3Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
         media4: {
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/fourth.png", alt: "Phone analytics", type: "image" }]
         },
+        media4Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
         media5: {
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/fifth.png", alt: "Phone analytics", type: "image" }]
         },
+        media5Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
         media6: {
             type: [MediaItemSchema],
             default: [{ src: "/images/homepage/sixth.png", alt: "Phone analytics", type: "image" }]
         },
+        media6Layout: { type: String, enum: ["vertical", "rectangle"], default: "rectangle" },
         overlappingImages: {
             type: [OverlappingImageSchema],
             default: [

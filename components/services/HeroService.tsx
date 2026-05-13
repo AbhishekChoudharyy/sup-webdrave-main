@@ -101,16 +101,16 @@ const HeroService = ({ service }: { service?: any }) => {
             {isVid(service?.imageSrc, service?.imageType) ? (
               <CustomVideo
                 src={service?.imageSrc}
-                className="rounded-2xl w-32 h-52 shadow-lg"
+                className={`rounded-2xl shadow-lg ${service?.imageLayout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
                 aspectRatio="aspect-auto"
               />
             ) : (
               <Image
                 src={service?.imageSrc || "/images/homepage/first.png"}
                 alt={service?.imageAlt || "Phone analytics"}
-                width={120}
-                height={520}
-                className="rounded-2xl w-32 h-52 object-cover shadow-lg"
+                width={service?.imageLayout === 'rectangle' ? 208 : 120}
+                height={208}
+                className={`rounded-2xl object-cover shadow-lg ${service?.imageLayout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
               />
             )}
             <div className="absolute top-10 -left-4">
@@ -161,16 +161,16 @@ const HeroService = ({ service }: { service?: any }) => {
             {isVid(service?.image3Src, service?.image3Type) ? (
               <CustomVideo
                 src={service?.image3Src}
-                className="rounded-2xl w-52 h-52 shadow-lg"
+                className={`rounded-2xl shadow-lg ${service?.image3Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
                 aspectRatio="aspect-auto"
               />
             ) : (
               <Image
                 src={service?.image3Src || "/images/homepage/third.png"}
                 alt={service?.image3Alt || "Phone analytics"}
-                width={120}
-                height={520}
-                className="rounded-2xl w-52 h-52 object-cover shadow-lg"
+                width={service?.image3Layout === 'vertical' ? 120 : 208}
+                height={208}
+                className={`rounded-2xl object-cover shadow-lg ${service?.image3Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
               />
             )}
             <div className="absolute top-10 -left-4">
@@ -222,16 +222,16 @@ const HeroService = ({ service }: { service?: any }) => {
             {isVid(service?.image2Src, service?.image2Type) ? (
               <CustomVideo
                 src={service?.image2Src}
-                className="rounded-2xl w-52 h-52 shadow-lg"
+                className={`rounded-2xl shadow-lg ${service?.image2Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
                 aspectRatio="aspect-auto"
               />
             ) : (
               <Image
                 src={service?.image2Src || "/images/homepage/second.png"}
                 alt={service?.image2Alt || "Phone analytics"}
-                width={120}
-                height={520}
-                className="rounded-2xl w-52 h-52 object-cover shadow-lg"
+                width={service?.image2Layout === 'vertical' ? 120 : 208}
+                height={208}
+                className={`rounded-2xl object-cover shadow-lg ${service?.image2Layout === 'vertical' ? 'w-32 h-52' : 'w-52 h-52'}`}
               />
             )}
             <div className="absolute top-10 -left-4">
@@ -282,16 +282,16 @@ const HeroService = ({ service }: { service?: any }) => {
             {isVid(service?.image4Src, service?.image4Type) ? (
               <CustomVideo
                 src={service?.image4Src}
-                className="rounded-2xl w-24 h-40 lg:w-32 lg:h-52 shadow-lg"
+                className={`rounded-2xl shadow-lg ${service?.image4Layout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
                 aspectRatio="aspect-auto"
               />
             ) : (
               <Image
                 src={service?.image4Src || "/images/homepage/fourth.png"}
                 alt={service?.image4Alt || "Phone analytics"}
-                width={120}
-                height={520}
-                className="rounded-2xl w-24 h-40 lg:w-32 lg:h-52 object-cover shadow-lg"
+                width={service?.image4Layout === 'rectangle' ? 208 : 120}
+                height={208}
+                className={`rounded-2xl object-cover shadow-lg ${service?.image4Layout === 'rectangle' ? 'w-52 h-52' : 'w-32 h-52'}`}
               />
             )}
             <div className="absolute top-10 -left-4">

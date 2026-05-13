@@ -380,10 +380,16 @@ export default function ServiceEditor() {
 
             <div>
               <label className={labelClass}>Visual Asset 01 Type</label>
-              <select className={inputClass} value={doc.imageType ?? "image"} onChange={e => setField("imageType", e.target.value)}>
-                <option value="image">Image</option>
-                <option value="video">Video</option>
-              </select>
+              <div className="flex gap-2">
+                <select className={`${inputClass} flex-1`} value={doc.imageType ?? "image"} onChange={e => setField("imageType", e.target.value)}>
+                  <option value="image">Image</option>
+                  <option value="video">Video</option>
+                </select>
+                <select className={`${inputClass} w-32`} value={doc.imageLayout ?? "vertical"} onChange={e => setField("imageLayout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
             </div>
             <div>
               <label className={labelClass}>Visual Asset 01 (Src)</label>
@@ -409,10 +415,16 @@ export default function ServiceEditor() {
             </div>
             <div>
               <label className={labelClass}>Visual Asset 02 Type</label>
-              <select className={inputClass} value={doc.image2Type ?? "image"} onChange={e => setField("image2Type", e.target.value)}>
-                <option value="image">Image</option>
-                <option value="video">Video</option>
-              </select>
+              <div className="flex gap-2">
+                <select className={`${inputClass} flex-1`} value={doc.image2Type ?? "image"} onChange={e => setField("image2Type", e.target.value)}>
+                  <option value="image">Image</option>
+                  <option value="video">Video</option>
+                </select>
+                <select className={`${inputClass} w-32`} value={doc.image2Layout ?? "vertical"} onChange={e => setField("image2Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
             </div>
             <div>
               <label className={labelClass}>Visual Asset 02 (Src)</label>
@@ -441,10 +453,16 @@ export default function ServiceEditor() {
 
             <div>
               <label className={labelClass}>Visual Asset 03 Type</label>
-              <select className={inputClass} value={doc.image3Type ?? "image"} onChange={e => setField("image3Type", e.target.value)}>
-                <option value="image">Image</option>
-                <option value="video">Video</option>
-              </select>
+              <div className="flex gap-2">
+                <select className={`${inputClass} flex-1`} value={doc.image3Type ?? "image"} onChange={e => setField("image3Type", e.target.value)}>
+                  <option value="image">Image</option>
+                  <option value="video">Video</option>
+                </select>
+                <select className={`${inputClass} w-32`} value={doc.image3Layout ?? "rectangle"} onChange={e => setField("image3Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
             </div>
             <div>
               <label className={labelClass}>Visual Asset 03 (Src)</label>
@@ -473,10 +491,16 @@ export default function ServiceEditor() {
 
             <div>
               <label className={labelClass}>Visual Asset 04 Type</label>
-              <select className={inputClass} value={doc.image4Type ?? "image"} onChange={e => setField("image4Type", e.target.value)}>
-                <option value="image">Image</option>
-                <option value="video">Video</option>
-              </select>
+              <div className="flex gap-2">
+                <select className={`${inputClass} flex-1`} value={doc.image4Type ?? "image"} onChange={e => setField("image4Type", e.target.value)}>
+                  <option value="image">Image</option>
+                  <option value="video">Video</option>
+                </select>
+                <select className={`${inputClass} w-32`} value={doc.image4Layout ?? "vertical"} onChange={e => setField("image4Layout", e.target.value)}>
+                  <option value="vertical">9:16 Vertical</option>
+                  <option value="rectangle">4:4 Rectangle</option>
+                </select>
+              </div>
             </div>
             <div>
               <label className={labelClass}>Visual Asset 04 (Src)</label>

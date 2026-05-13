@@ -44,12 +44,12 @@ const MediaCarousel = ({
   mediaArray,
   defaultImg,
   defaultAlt,
-  square=false,
+  layout,
 }: {
   mediaArray: any[];
   defaultImg: string;
   defaultAlt: string;
-  square?: boolean;
+  layout?: "vertical" | "rectangle";
 }) => {
   const [[page, direction], setPage] = useState([0, 0]);
   const [isHovered, setIsHovered] = useState(false);
@@ -96,7 +96,7 @@ const MediaCarousel = ({
 
   return (
     <div
-      className={`w-32 relative overflow-hidden rounded-2xl bg-gray-50 mix-blend-normal group` + (square ? " aspect-square" : " aspect-9/16")}
+      className={`w-32 relative overflow-hidden rounded-2xl bg-gray-50 mix-blend-normal group` + (layout === "rectangle" ? " aspect-square" : " aspect-[9/16]")}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}>
       <AnimatePresence initial={false} custom={direction}>
@@ -122,7 +122,7 @@ const MediaCarousel = ({
               paginate(-1);
             }
           }}
-          className={`absolute rounded-2xl overflow-hidden inset-0 cursor-grab active:cursor-grabbing` + (square ? " aspect-square" : " aspect-9/16")}>
+          className={`absolute rounded-2xl overflow-hidden inset-0 cursor-grab active:cursor-grabbing` + (layout === "rectangle" ? " aspect-square" : " aspect-[9/16]")}>
           {current.type === "video" ? (
             <CustomVideo
               src={current.src}
@@ -211,7 +211,7 @@ const HomePage = ({
                     mediaArray={data.media1}
                     defaultImg="/images/homepage/first.png"
                     defaultAlt="Left Media"
-                    
+                    layout={data.media1Layout || "vertical"}
                   />
                   {/* Decorative SVG */}
                   <div className="absolute top-10 -left-6">
@@ -256,7 +256,7 @@ const HomePage = ({
                     mediaArray={data.media3}
                     defaultImg="/images/homepage/first.png"
                     defaultAlt="Left Media"
-                    square={true}
+                    layout={data.media3Layout || "rectangle"}
                   />
                   {/* Decorative SVG */}
                   <div className="absolute top-10 -left-6">
@@ -300,7 +300,7 @@ const HomePage = ({
                     mediaArray={data.media5}
                     defaultImg="/images/homepage/second.png"
                     defaultAlt="Left Media"
-                    square={true}
+                    layout={data.media5Layout || "rectangle"}
                   />
                   {/* Decorative SVG */}
                   <div className="absolute top-10 -left-6">
@@ -399,6 +399,7 @@ const HomePage = ({
                 mediaArray={data.media1}
                 defaultImg="/images/homepage/first.png"
                 defaultAlt="Mobile Work"
+                layout={data.media1Layout || "vertical"}
               />
             </motion.div>
             <motion.div
@@ -410,6 +411,7 @@ const HomePage = ({
                 mediaArray={data.media2}
                 defaultImg="/images/homepage/second.png"
                 defaultAlt="Mobile Work"
+                layout={data.media2Layout || "vertical"}
               />
             </motion.div>
           </div>
@@ -470,6 +472,7 @@ const HomePage = ({
                   mediaArray={data.media2}
                   defaultImg="/images/homepage/second.png"
                   defaultAlt="Right Media"
+                  layout={data.media2Layout || "vertical"}
                 />
                 {/* Decorative SVG */}
                 <div className="absolute top-10 -right-6 scale-x-[-1]">
@@ -516,7 +519,7 @@ const HomePage = ({
                   mediaArray={data.media4}
                   defaultImg="/images/homepage/fourth.png"
                   defaultAlt="Right Media"
-                  square
+                  layout={data.media4Layout || "rectangle"}
                 />
                 {/* Decorative SVG */}
                 <div className="absolute top-10 -right-6 scale-x-[-1]">
@@ -560,7 +563,7 @@ const HomePage = ({
                   mediaArray={data.media6}
                   defaultImg="/images/homepage/fourth.png"
                   defaultAlt="Right Media"
-                  square
+                  layout={data.media6Layout || "rectangle"}
                 />
                 {/* Decorative SVG */}
                 <div className="absolute top-10 -right-6 scale-x-[-1]">

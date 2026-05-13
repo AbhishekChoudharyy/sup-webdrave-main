@@ -33,12 +33,12 @@ const MediaCarousel = ({
   mediaArray,
   defaultImg,
   defaultAlt,
-  square = false,
+  layout,
 }: {
   mediaArray: any[];
   defaultImg: string;
   defaultAlt: string;
-  square?: boolean;
+  layout?: "vertical" | "rectangle";
 }) => {
   const [[page, direction], setPage] = useState([0, 0]);
   const [isHovered, setIsHovered] = useState(false);
@@ -77,7 +77,7 @@ const MediaCarousel = ({
 
   return (
     <div
-      className={`w-32 relative overflow-hidden rounded-2xl bg-gray-50 mix-blend-normal group` + (square ? " aspect-square" : " aspect-9/16")}
+      className={`w-32 relative overflow-hidden rounded-2xl bg-gray-50 mix-blend-normal group` + (layout === "rectangle" ? " aspect-square" : " aspect-[9/16]")}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -101,7 +101,7 @@ const MediaCarousel = ({
             if (swipe < -swipeConfidenceThreshold) paginate(1);
             else if (swipe > swipeConfidenceThreshold) paginate(-1);
           }}
-          className={`absolute rounded-2xl overflow-hidden inset-0 cursor-grab active:cursor-grabbing` + (square ? " aspect-square" : " aspect-9/16")}
+          className={`absolute rounded-2xl overflow-hidden inset-0 cursor-grab active:cursor-grabbing` + (layout === "rectangle" ? " aspect-square" : " aspect-[9/16]")}
         >
           {current.type === "video" ? (
             <CustomVideo src={current.src} poster={current.thumbnail} className="w-full h-full" aspectRatio="aspect-auto" autoPlay={false} hideControls={true} />
@@ -138,7 +138,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
             >
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                  <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Founder" />
+                  <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Founder" layout={hero.media1Layout || "vertical"} />
                 </div>
               </Magnetic>
             </motion.div>
@@ -153,7 +153,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
               >
                 <Magnetic>
                   <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                    <MediaCarousel mediaArray={media3} defaultImg="/images/homepage/first.png" defaultAlt="Work" square />
+                    <MediaCarousel mediaArray={media3} defaultImg="/images/homepage/first.png" defaultAlt="Work" layout={hero.media3Layout || "rectangle"} />
                   </div>
                 </Magnetic>
               </motion.div>
@@ -199,14 +199,14 @@ export const AboutPage = ({ data }: { data?: any }) => {
               animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Mobile Founder" />
+              <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Mobile Founder" layout={hero.media1Layout || "vertical"} />
             </motion.div>
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 0.95, opacity: 1, rotate: 8 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Mobile Founder" />
+              <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Mobile Founder" layout={hero.media2Layout || "vertical"} />
             </motion.div>
           </div>
 
@@ -239,7 +239,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
             >
               <Magnetic strength={0.12}>
                 <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                  <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Founder" />
+                  <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Founder" layout={hero.media2Layout || "vertical"} />
                 </div>
               </Magnetic>
             </motion.div>
@@ -254,7 +254,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
               >
                 <Magnetic strength={0.12}>
                   <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                    <MediaCarousel mediaArray={media4} defaultImg="/images/homepage/second.png" defaultAlt="Work" square />
+                    <MediaCarousel mediaArray={media4} defaultImg="/images/homepage/second.png" defaultAlt="Work" layout={hero.media4Layout || "rectangle"} />
                   </div>
                 </Magnetic>
               </motion.div>
