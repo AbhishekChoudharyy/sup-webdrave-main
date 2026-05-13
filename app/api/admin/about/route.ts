@@ -22,7 +22,7 @@ export async function PUT(req: NextRequest) {
         await connectDB();
         const body = await req.json();
         const doc = await AboutContent.findOneAndUpdate({}, body, { upsert: true, new: true });
-        revalidateTag("about");
+        revalidateTag("about", "default");
         return Response.json(doc);
     } catch {
         return unauthorized();

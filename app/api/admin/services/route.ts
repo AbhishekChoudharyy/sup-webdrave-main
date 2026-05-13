@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await Service.countDocuments();
         const service = await Service.create({ ...body, order: count });
-        revalidateTag("services");
+        revalidateTag("services", "default");
         return Response.json(service, { status: 201 });
     } catch (e: any) {
         if (e.code === 11000) return Response.json({ error: "Slug already exists" }, { status: 409 });

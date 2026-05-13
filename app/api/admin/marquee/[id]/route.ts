@@ -10,7 +10,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
         await connectDB();
         const { id } = await params;
         await MarqueeLogo.findByIdAndDelete(id);
-        revalidateTag("marquee");
+        revalidateTag("marquee", "default");
         return Response.json({ ok: true });
     } catch {
         return unauthorized();

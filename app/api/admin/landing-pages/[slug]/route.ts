@@ -32,6 +32,6 @@ export async function PUT(req: any, props: { params: Promise<{ slug: string }> }
   data.slug = slug;
   
   const doc = await LandingPage.findOneAndUpdate({ slug }, data, { upsert: true, new: true });
-  revalidateTag("landing-pages");
+  revalidateTag("landing-pages", "default");
   return NextResponse.json(doc);
 }

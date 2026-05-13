@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
         await connectDB();
         const body = await req.json();
         const item = await Blog.create({ ...body });
-        revalidateTag("blogs");
+        revalidateTag("blogs", "default");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         if (e.code === 11000) return Response.json({ error: "Slug already exists" }, { status: 409 });

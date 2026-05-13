@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await CaseStudy.countDocuments();
         const item = await CaseStudy.create({ ...body, order: count });
-        revalidateTag("case-studies");
+        revalidateTag("case-studies", "default");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         if (e.code === 11000) return Response.json({ error: "Slug already exists" }, { status: 409 });

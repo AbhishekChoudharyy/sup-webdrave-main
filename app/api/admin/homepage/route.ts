@@ -50,7 +50,7 @@ export async function PUT(req: NextRequest) {
         delete body._id;
 
         const doc = await HomepageContent.findOneAndUpdate({}, body, { upsert: true, new: true });
-        revalidateTag("homepage");
+        revalidateTag("homepage", "default");
         return Response.json(doc);
     } catch (e: any) {
         console.error("Error updating homepage:", e);

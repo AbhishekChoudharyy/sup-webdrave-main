@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await Testimonial.countDocuments();
         const item = await Testimonial.create({ ...body, order: count });
-        revalidateTag("testimonials");
+        revalidateTag("testimonials", "default");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         return Response.json({ error: e.message }, { status: 500 });

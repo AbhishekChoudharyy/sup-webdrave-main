@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const count = await Showcase.countDocuments();
         const item = await Showcase.create({ ...body, order: count });
-        revalidateTag("showcase");
+        revalidateTag("showcase", "default");
         return Response.json(item, { status: 201 });
     } catch (e: any) {
         return Response.json({ error: e.message }, { status: 500 });

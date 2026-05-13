@@ -25,7 +25,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         const body = await req.json();
         const item = await Showcase.findByIdAndUpdate(id, body, { new: true });
         if (!item) return Response.json({ error: "Not found" }, { status: 404 });
-        revalidateTag("showcase");
+        revalidateTag("showcase", "default");
         return Response.json(item);
     } catch (e: any) {
         return Response.json({ error: e.message }, { status: 500 });
@@ -39,7 +39,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
         await connectDB();
         const item = await Showcase.findByIdAndDelete(id);
         if (!item) return Response.json({ error: "Not found" }, { status: 404 });
-        revalidateTag("showcase");
+        revalidateTag("showcase", "default");
         return Response.json({ success: true });
     } catch {
         return unauthorized();
