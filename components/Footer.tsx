@@ -25,22 +25,24 @@ export function Footer({ data, globalBadgeText, hideBlogs = false, isLP = false 
 
             <hr className="my-3 max-w-xs border-[#CCCCCC]" />
 
-            <div className="flex flex-wrap h-10 items-center gap-2 font-Gilroy text-xs">
-              <span className="whitespace-nowrap">{globalBadgeText || "Experts in"}</span>
-              {(data && data.length > 0 ? data : [
-                { imageSrc: "/images/metaLogo.png", imageAlt: "meta" }
-              ]).map((b: any, i: number) => (
-                b.imageSrc && (
-                  <Image
-                    key={i}
-                    src={b.imageSrc}
-                    alt={b.imageAlt || "badge"}
-                    width={60}
-                    height={40}
-                    className="h-full object-contain"
-                  />
-                )
-              ))}
+            <div className="flex flex-nowrap items-center gap-3 font-Gilroy text-xs mt-4">
+              <span className="whitespace-nowrap shrink-0">{globalBadgeText || "Experts in"}</span>
+              <div className="flex items-center gap-3">
+                {(data && data.length > 0 ? data : [
+                  { imageSrc: "/images/metaLogo.png", imageAlt: "meta" }
+                ]).map((b: any, i: number) => (
+                  b.imageSrc && (
+                    <Image
+                      key={i}
+                      src={b.imageSrc}
+                      alt={b.imageAlt || "badge"}
+                      width={60}
+                      height={30}
+                      className="h-6 w-auto object-contain"
+                    />
+                  )
+                ))}
+              </div>
             </div>
 
             <div className="mt-4">
