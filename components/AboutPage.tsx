@@ -95,7 +95,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
           </SwipeUp>
 
           <SwipeUp delay={0.3}>
-            <p className="text-sm md:text-base lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D]">
+            <p className="text-sm sm:text-base lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D]">
               {hero.subtitle || "Helping brands grow through authentic storytelling and performance-driven strategies defined for today's digital audience."}
             </p>
           </SwipeUp>

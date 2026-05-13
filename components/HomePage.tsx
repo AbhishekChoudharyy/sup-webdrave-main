@@ -217,7 +217,7 @@ const HomePage = ({
           </SwipeUp>
 
           <SwipeUp delay={0.2}>
-            <p className="mt-6 text-xs sm:text-sm tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
+            <p className="mt-6 text-sm sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
               {data.subtitle}
             </p>
           </SwipeUp>

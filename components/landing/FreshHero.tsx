@@ -359,7 +359,7 @@ export default function FreshHero({
 
 
               <SwipeUp delay={0.4}>
-                <p className="mt-6 text-xs sm:text-sm tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
+                <p className="mt-6 text-sm sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
                   {displaySubtitle}
                 </p>
               </SwipeUp>

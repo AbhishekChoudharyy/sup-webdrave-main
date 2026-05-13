@@ -331,7 +331,7 @@ const HeroService = ({ service }: { service?: any }) => {
 
       <div className="flex flex-col items-center w-full">
         <SwipeUp delay={0.2}>
-          <p className="font-Gilroy pt-4 lg:pt-5 max-w-2xl px-6 text-center mx-auto">
+          <p className={`font-Gilroy text-sm sm:text-base lg:text-lg opacity-80 leading-relaxed max-w-xl text-center lg:text-left pt-4 lg:pt-5`}>
             {service?.description || "We create authentic, creator-led content that connects with audiences and drives action. Our UGC blends storytelling with strategy, delivering relatable visuals that build credibility and boost engagement across platforms."}
           </p>
         </SwipeUp>
