@@ -38,8 +38,8 @@ export async function POST(req: NextRequest) {
         if (process.env.RESEND_API_KEY) {
             try {
                 await resend.emails.send({
-                    from: "SUP Website <onboarding@resend.dev>", // Default Resend domain
-                    to: process.env.NOTIFICATION_EMAIL || "ayookumar@gmail.com",
+                    from: "SUP Website <aman@socialupmarketing.in>",
+                    to: process.env.NOTIFICATION_EMAIL || "aman@socialupmarketing.in",
                     subject: `New Lead: ${name} from ${brandName || "Website"}`,
                     html: `
                         <div style="font-family: sans-serif; padding: 20px; color: #333;">
