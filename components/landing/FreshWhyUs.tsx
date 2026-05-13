@@ -30,12 +30,12 @@ export default function FreshWhyUs({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Content Left — Filling the gap */}
           <div className="lg:col-span-6 flex flex-col items-start pr-0 lg:pr-10">
-            <div className="flex gap-2 items-center mb-6">
+            <div className="flex gap-2 items-start flex-wrap sm:flex-nowrap mb-6">
               <SwipeUp delay={0.2}>
-                <span className="font-HelveticaNowText text-xs text-number">{sectionNumber}</span>
+                <span className="font-HelveticaNowText text-xs text-number shrink-0 mt-1.5 sm:mt-2.5">{sectionNumber}</span>
               </SwipeUp>
               <SwipeUp delay={0.2}>
-                <p className="font-Gilroy font-medium text-xl sm:text-2xl text-foreground">
+                <p className="font-Gilroy font-medium text-lg sm:text-2xl text-foreground leading-snug">
                   {sectionLabel}
                 </p>
               </SwipeUp>

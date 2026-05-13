@@ -68,14 +68,14 @@ export default function FreshCaseStudies({
 
       <div className="relative z-10 px-6 lg:px-20">
         <div className="flex flex-col items-start text-left gap-3 mb-16 sm:mb-24">
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-2 items-start flex-wrap sm:flex-nowrap">
             <SwipeUp delay={0.2}>
-              <span className="font-HelveticaNowText text-xs text-number">
+              <span className="font-HelveticaNowText text-xs text-number shrink-0 mt-1 sm:mt-2">
                 {sectionNumber}
               </span>
             </SwipeUp>
             <SwipeUp delay={0.2}>
-              <p className="font-Gilroy font-medium text-lg sm:text-2xl text-foreground">
+              <p className="font-Gilroy font-medium text-base sm:text-2xl text-foreground leading-snug">
                 {sectionLabel}
               </p>
             </SwipeUp>
