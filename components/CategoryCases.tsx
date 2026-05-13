@@ -69,7 +69,7 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
   }, [availableCategories, activeCategory]);
 
   return (
-    <section className="mt-20 md:mt-24 flex flex-col items-center px-4 md:px-6">
+    <section className="mt-20 md:mt-24 mb-12 md:mb-20 flex flex-col items-center px-4 md:px-6">
       {/* Header */}
       <div className="flex gap-1">
         <span className="font-HelveticaNowText text-xs text-primary">{sectionNumber}</span>

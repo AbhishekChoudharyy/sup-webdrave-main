@@ -111,7 +111,7 @@ export default function WorkedWithOrbit({
   return (
     <div
       ref={sectionRef}
-      className="relative flex flex-col w-full gap-8 items-center">
+      className="relative flex flex-col w-full gap-8 items-center mt-16 md:mt-24">
       {/* CENTER TEXT */}
       <div className="z-10 w-full mt-46 text-center">
         <div className=" justify-center gap-1">
