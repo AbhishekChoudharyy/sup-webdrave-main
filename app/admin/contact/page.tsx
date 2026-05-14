@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save, RefreshCw, Mail, Phone, MessageSquare, ShieldCheck, Sparkles, Send } from "lucide-react";
+import { Save, RefreshCw, Mail, Phone, MessageSquare, ShieldCheck, Sparkles, Send, Link } from "lucide-react";
 
 export default function AdminContact() {
   const [doc, setDoc] = useState<any>(null);
@@ -98,6 +98,13 @@ export default function AdminContact() {
               <div className="relative">
                 <Send className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" size={16} />
                 <input className={`${I} pl-12`} placeholder="e.g. GET IN TOUCH" value={doc.ctaText ?? ""} onChange={(e) => setField("ctaText", e.target.value)} />
+              </div>
+            </div>
+            <div>
+              <label className={L}>Interaction Destination (URL)</label>
+              <div className="relative">
+                <Link className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" size={16} />
+                <input className={`${I} pl-12`} placeholder="e.g. /contact-us or Calendly link" value={doc.ctaLink ?? ""} onChange={(e) => setField("ctaLink", e.target.value)} />
               </div>
             </div>
             <div className="md:col-span-2">

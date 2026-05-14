@@ -104,6 +104,7 @@ const DEFAULT_CONTACT = {
     headingLine3: "That Performs",
     description: "Have a project in mind or want to grow your brand on social? We'd love to hear from you. Tell us about your goals, and we'll help you turn them into high-performing content and strategies that deliver real results.",
     ctaText: "Get in Touch",
+    ctaLink: "/contact-us",
     brandsPartneredLabel: "Brands Partnered",
     brandsPartneredSubtext: "Trusted by fast-growing and established brands",
     ugcDeliveredLabel: "UGC Delivered",

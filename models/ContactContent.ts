@@ -7,6 +7,7 @@ const ContactContentSchema = new Schema({
     headingLine3: { type: String, default: "That Performs" },
     description: { type: String, default: "Have a project in mind or want to grow your brand on social? We'd love to hear from you. Tell us about your goals, and we'll help you turn them into high-performing content and strategies that deliver real results." },
     ctaText: { type: String, default: "Get in Touch" },
+    ctaLink: { type: String, default: "/contact-us" },
     brandsPartneredLabel: { type: String, default: "Brands Partnered" },
     brandsPartneredSubtext: { type: String, default: "Trusted by fast-growing and established brands across industries" },
     ugcDeliveredLabel: { type: String, default: "UGC Delivered" },
