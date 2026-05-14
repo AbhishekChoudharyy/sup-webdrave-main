@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Dot, Menu, X, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import Button from "./Animation/Button";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const getNavLinks = (services: any[]) => [
   { label: "Home", href: "/", key: "home" },
@@ -62,89 +62,114 @@ export default function NavbarClient({
   };
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const }}
-      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-300 ${
+    <header
+      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-500 ease-[0.22,1,0.36,1] ${
         atTop ? "mx-5" : "mx-0"
       }`}
     >
       <nav className="mx-auto flex items-center justify-between px-6 py-4">
         {/* LOGO */}
-        <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
-          SUP
-        </Link>
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
+        >
+          <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
+            SUP
+          </Link>
+        </motion.div>
 
         {/* DESKTOP NAV */}
         <ul className="hidden lg:flex items-center gap-8 xl:gap-12 font-Gilroy">
-          {navLinks.map((link) =>
-            !link.dropdown ? (
-              <li key={link.key}>
+          {navLinks.map((link, i) => (
+            <motion.li 
+              key={link.key}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 + (i * 0.1), duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
+            >
+              {!link.dropdown ? (
                 <Link
                   href={link.href!}
-                  className={`text-sm flex items-center ${
+                  className={`text-sm flex items-center transition-colors duration-300 ${
                     activePage === link.key
                       ? "font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {activePage === link.key && <Dot className="mr-1" />}
+                  {activePage === link.key && (
+                    <motion.div layoutId="activeDot">
+                      <Dot className="mr-1 text-primary" />
+                    </motion.div>
+                  )}
                   {link.label}
                 </Link>
-              </li>
-            ) : (
-              <li
-                key={link.key}
-                className="relative"
-                onMouseEnter={() => openMenu(link.key)}
-                onMouseLeave={closeMenuWithDelay}
-              >
-                {/* Trigger */}
+              ) : (
                 <div
-                  className={`flex items-center gap-1 cursor-pointer text-sm hover:text-foreground ${
-                    activePage === link.key
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  } `}
+                  className="relative"
+                  onMouseEnter={() => openMenu(link.key)}
+                  onMouseLeave={closeMenuWithDelay}
                 >
-                  {activePage === link.key && <Dot className="" />}
-                  {link.label}
-                </div>
-
-                {/* DROPDOWN */}
-                {openDropdown === link.key && (
+                  {/* Trigger */}
                   <div
-                    onMouseEnter={() => openMenu(link.key)}
-                    onMouseLeave={closeMenuWithDelay}
-                    className="absolute left-1/2 top-7 z-50 mt-4 w-72 -translate-x-1/2
-                    border border-bordercolor bg-background/95 backdrop-blur
-                    shadow-[0_10px_30px_rgba(0,0,0,0.12)]
-                    animate-in fade-in slide-in-from-top-2"
+                    className={`flex items-center gap-1 cursor-pointer text-sm transition-colors duration-300 ${
+                      activePage === link.key
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    } `}
                   >
-                    <div className="flex flex-col py-2">
-                      {link.dropdown.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="px-5 py-3 text-sm text-muted-foreground
-                          hover:bg-muted hover:text-foreground transition-colors"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
+                    {activePage === link.key && (
+                      <motion.div layoutId="activeDot">
+                        <Dot className="text-primary" />
+                      </motion.div>
+                    )}
+                    {link.label}
                   </div>
-                )}
-              </li>
-            )
-          )}
+
+                  {/* DROPDOWN */}
+                  <AnimatePresence>
+                    {openDropdown === link.key && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 5, scale: 0.95 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
+                        onMouseEnter={() => openMenu(link.key)}
+                        onMouseLeave={closeMenuWithDelay}
+                        className="absolute left-1/2 top-7 z-50 mt-4 w-72 -translate-x-1/2
+                        border border-bordercolor bg-background/95 backdrop-blur
+                        shadow-[0_10px_30px_rgba(0,0,0,0.12)] rounded-xl overflow-hidden"
+                      >
+                        <div className="flex flex-col py-2">
+                          {link.dropdown.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              className="px-5 py-3 text-sm text-muted-foreground
+                              hover:bg-muted hover:text-foreground transition-all duration-300"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
+            </motion.li>
+          ))}
         </ul>
 
         {/* DESKTOP CTA */}
-        <div className="hidden lg:flex">
+        <motion.div 
+          className="hidden lg:flex"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const, delay: 0.2 }}
+        >
           <Button text="Contact Us" href="/contact-us" className="" />
-        </div>
+        </motion.div>
 
         {/* MOBILE TOGGLE */}
         <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
@@ -153,52 +178,82 @@ export default function NavbarClient({
       </nav>
 
       {/* MOBILE MENU */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-background px-6 py-6">
-          <ul className="flex flex-col gap-5 font-Gilroy">
-            {navLinks.map((link) =>
-              !link.dropdown ? (
-                <li key={link.key}>
-                  <Link href={link.href!} onClick={() => setMobileOpen(false)}>
-                    {link.label}
-                  </Link>
-                </li>
-              ) : (
-                <li key={link.key}>
-                  <button
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="flex w-full items-center justify-between"
-                  >
-                    Services
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        mobileServicesOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div 
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
+            className="lg:hidden border-t border-border bg-background px-6 overflow-hidden"
+          >
+            <ul className="flex flex-col gap-5 font-Gilroy py-8">
+              {navLinks.map((link, i) => (
+                <motion.li 
+                  key={link.key}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                >
+                  {!link.dropdown ? (
+                    <Link 
+                      href={link.href!} 
+                      onClick={() => setMobileOpen(false)}
+                      className={`text-lg transition-colors ${activePage === link.key ? "text-primary font-bold" : "text-foreground"}`}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <div>
+                      <button
+                        onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                        className={`flex w-full items-center justify-between text-lg transition-colors ${activePage === link.key ? "text-primary font-bold" : "text-foreground"}`}
+                      >
+                        {link.label}
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-300 ${
+                            mobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
 
-                  {mobileServicesOpen && (
-                    <ul className="mt-3 ml-4 flex flex-col gap-3">
-                      {link.dropdown.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </ul>
+                      <AnimatePresence>
+                        {mobileServicesOpen && (
+                          <motion.ul 
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="mt-4 ml-4 flex flex-col gap-4 border-l-2 border-primary/20 pl-4"
+                          >
+                            {link.dropdown.map((item) => (
+                              <li key={item.href}>
+                                <Link
+                                  href={item.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="text-muted-foreground hover:text-primary transition-colors block"
+                                >
+                                  {item.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   )}
-                </li>
-              )
-            )}
-            <li>
-              <Button text="Contact Us" href="/contact-us" className="w-min!" onClick={() => setMobileOpen(false)} />
-            </li>
-          </ul>
-        </div>
-      )}
-    </motion.header>
+                </motion.li>
+              ))}
+              <motion.li
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.1 }}
+              >
+                <Button text="Contact Us" href="/contact-us" className="w-full justify-center" onClick={() => setMobileOpen(false)} />
+              </motion.li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
