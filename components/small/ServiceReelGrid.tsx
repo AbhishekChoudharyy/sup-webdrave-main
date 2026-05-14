@@ -43,8 +43,11 @@ const ServiceReelGrid = ({
   const [swiper, setSwiper] = React.useState<any>(null);
   const [playingVideos, setPlayingVideos] = React.useState<Set<number>>(new Set());
 
-  const handlePlayingChange = (index: number, isPlaying: boolean) => {
+  const handlePlayingChange = React.useCallback((index: number, isPlaying: boolean) => {
     setPlayingVideos(prev => {
+      if (isPlaying && prev.has(index)) return prev;
+      if (!isPlaying && !prev.has(index)) return prev;
+      
       const next = new Set(prev);
       if (isPlaying) {
         next.add(index);
@@ -53,7 +56,7 @@ const ServiceReelGrid = ({
       }
       return next;
     });
-  };
+  }, []);
 
   const isAnyVideoPlaying = playingVideos.size > 0;
 

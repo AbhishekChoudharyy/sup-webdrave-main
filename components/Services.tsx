@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 export default function Services({ data, services, sectionNumber = "02" }: { data: any, services: any[], sectionNumber?: string }) {
 
   return (
-    <section className="px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-10 lg:gap-16">
+    <section id="services" className="px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row gap-10 lg:gap-16">
       {/* LEFT */}
       <div className="flex flex-col lg:w-[70%] gap-6">
         <div className="flex flex-col gap-4">

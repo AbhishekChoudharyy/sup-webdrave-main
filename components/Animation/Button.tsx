@@ -3,13 +3,14 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-export default function Button({text, href="/contact-us", className}: {text: string, href: string, className?: string}) {
+export default function Button({text, href="/contact-us", className, onClick}: {text: string, href: string, className?: string, onClick?: () => void}) {
   return (
     <div className="group items-center w-min">
       <motion.div whileHover="hover" initial="rest">
         <Link
           href={href}
-          className={`relative flex items-center gap-4 overflow-hidden border group-hover:border border-black rounded-full bg-foreground pl-4 pr-1.5 py-1.5 text-sm text-background font-Gilroy` + className}
+          onClick={onClick}
+          className={`relative flex items-center gap-4 overflow-hidden border group-hover:border border-black rounded-full bg-foreground pl-4 pr-1.5 py-1.5 text-sm text-background font-Gilroy ` + className}
         >
           {/* Expanding background */}
           <motion.span

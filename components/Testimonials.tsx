@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-
-import "swiper/css";
 import { useEffect, useRef, useState } from "react";
 import SwipeUp from "./Animation/SwipeUp";
 import { CountUpNumber } from "./Animation/CountUpNumber";

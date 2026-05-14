@@ -54,6 +54,7 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
                   src={founder.image}
                   alt={founder.name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority
                 />

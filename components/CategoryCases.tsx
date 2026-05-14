@@ -7,9 +7,6 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Scrollbar } from "swiper/modules";
 
-import "swiper/css";
-import "swiper/css/scrollbar";
-
 type Category =
   | "Products Based"
   | "Food & Beverages"

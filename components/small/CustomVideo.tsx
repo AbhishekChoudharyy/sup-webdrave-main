@@ -57,14 +57,19 @@ export default function CustomVideo({
 
   const isExternal = videoInfo.type !== "direct";
 
+  const onPlayingChangeRef = useRef(onPlayingChange);
   useEffect(() => {
-    onPlayingChange?.(isPlaying);
+    onPlayingChangeRef.current = onPlayingChange;
+  }, [onPlayingChange]);
+
+  useEffect(() => {
+    onPlayingChangeRef.current?.(isPlaying);
     return () => {
       if (isPlaying) {
-        onPlayingChange?.(false);
+        onPlayingChangeRef.current?.(false);
       }
     };
-  }, [isPlaying, onPlayingChange]);
+  }, [isPlaying]);
 
   // Handle Autoplay for Direct Video
   useEffect(() => {
@@ -259,6 +264,7 @@ export default function CustomVideo({
               src={poster} 
               alt="Thumbnail" 
               fill
+              sizes="(max-width: 1200px) 100vw, 800px"
               className="object-cover"
             />
           </motion.div>

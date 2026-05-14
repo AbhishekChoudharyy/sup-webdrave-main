@@ -140,6 +140,7 @@ const MediaCarousel = ({
               src={current.src || defaultImg}
               alt={current.alt || defaultAlt}
               fill
+              sizes="(max-width: 768px) 150px, 200px"
               className="object-cover pointer-events-none"
               draggable="false"
             />

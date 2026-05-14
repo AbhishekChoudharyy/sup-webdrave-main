@@ -68,7 +68,7 @@ export default function NavbarClient({
     >
       <nav className="mx-auto flex items-center justify-between px-6 py-4">
         {/* LOGO */}
-        <Link href="/" className="text-3xl font-ClashDisplay font-semibold">
+        <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
           SUP
         </Link>
 
@@ -97,7 +97,8 @@ export default function NavbarClient({
                 onMouseLeave={closeMenuWithDelay}
               >
                 {/* Trigger */}
-                <div
+                <Link
+                  href="/#services"
                   className={`flex items-center gap-1 cursor-pointer text-sm hover:text-foreground ${
                     activePage === link.key
                       ? "font-medium text-foreground"
@@ -106,7 +107,7 @@ export default function NavbarClient({
                 >
                   {activePage === link.key && <Dot className="" />}
                   {link.label}
-                </div>
+                </Link>
 
                 {/* DROPDOWN */}
                 {openDropdown === link.key && (
@@ -190,7 +191,7 @@ export default function NavbarClient({
               )
             )}
             <li>
-              <Button text="Contact Us" href="/contact-us" className="w-min!" />
+              <Button text="Contact Us" href="/contact-us" className="w-min!" onClick={() => setMobileOpen(false)} />
             </li>
           </ul>
         </div>

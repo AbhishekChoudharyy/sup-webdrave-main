@@ -126,6 +126,7 @@ export default function FreshCaseStudies({
               src={mainCase.imageSrc}
               alt={mainCase.brandName}
               fill
+              sizes="(max-width: 1024px) 66vw, 33vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </a>

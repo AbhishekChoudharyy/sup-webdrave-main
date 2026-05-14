@@ -83,6 +83,7 @@ export default function FreshWhyUs({
                       src={image || "/images/landing/stat-icon.png"} 
                       alt="Stat Icon"
                       fill
+                      sizes="(max-width: 640px) 80px, (max-width: 1024px) 128px, 160px"
                       className="object-contain drop-shadow-2xl"
                     />
                   </div>

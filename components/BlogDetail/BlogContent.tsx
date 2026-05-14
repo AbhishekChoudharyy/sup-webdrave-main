@@ -67,6 +67,7 @@ const BlogContent = ({
                                 src={media1Src}
                                 alt="Blog illustration 1"
                                 fill
+                                sizes="(max-width: 768px) 100vw, 45vw"
                                 className="object-cover"
                             />
                         </div>
@@ -100,6 +101,7 @@ const BlogContent = ({
                                 src={media2Src}
                                 alt="Blog illustration 2"
                                 fill
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 400px, 480px"
                                 className="object-cover"
                             />
                         </div>

@@ -5,12 +5,6 @@ import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Scrollbar, Navigation } from "swiper/modules";
 
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-
-import "swiper/css/scrollbar";
-import "swiper/css/navigation";
-
 import Buttondot from "./Animation/ButtonDot";
 import SwipeUp from "./Animation/SwipeUp";
 import WipeRight from "./Animation/WipeRight";
@@ -83,7 +77,7 @@ const CaseStudies = ({
     return () => window.removeEventListener("resize", check);
   }, []);
   return (
-    <section className="mt-16 sm:mt-24">
+    <section id="case-studies" className="mt-16 sm:mt-24">
       {/* Header */}
       <div className="flex flex-col items-center text-center gap-3">
         <div className="flex gap-2 items-center">
