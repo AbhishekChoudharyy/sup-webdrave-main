@@ -33,7 +33,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
 
   return (
     <section className="min-h-[90vh] w-full overflow-hidden flex items-center justify-center relative">
-      <div className="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 w-full max-w-[94vw] mx-auto min-h-[80vh]">
+      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between px-6 lg:px-12 w-full max-w-[94vw] mx-auto min-h-[80vh]">
         
         {/* LEFT MEDIA - HIDDEN ON MOBILE */}
         <div className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
@@ -71,14 +71,14 @@ export const AboutPage = ({ data }: { data?: any }) => {
 
 
         {/* CENTER CONTENT */}
-        <div className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-24 justify-center items-center text-center">
-          <WipeLeft delay={0.2}>
-            <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
-              <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
+        <div className="w-full lg:w-[60%] px-4 sm:px-10 lg:px-0 flex flex-col justify-center items-center text-center mx-auto">
+          <SwipeUp delay={0.2}>
+            <div className="flex items-center justify-center w-full mb-4">
+              <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
                 {hero.badge || "About Us"}
               </h3>
             </div>
-          </WipeLeft>
+          </SwipeUp>
 
           <SwipeUp delay={0.2}>
             <h1 className="font-Gilroy font-bold leading-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
@@ -100,7 +100,6 @@ export const AboutPage = ({ data }: { data?: any }) => {
             </p>
           </SwipeUp>
 
-          </SwipeUp>
         </div>
 
         {/* RIGHT MEDIA */}
