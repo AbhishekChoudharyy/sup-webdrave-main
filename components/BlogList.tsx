@@ -40,12 +40,11 @@ const BlogCard = ({ card }: BlogCardProps) => {
   return (
     <Link
       href={`/blogs/${slug}`}
-      className="group flex flex-col bg-[#F7F7F799] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-500 max-w-full h-full"
-      style={{ minHeight: 420 }}
+      className="group flex flex-col bg-[#F7F7F799] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-500 max-w-full h-full min-h-[400px] sm:min-h-[420px]"
     >
       {/* Image Container */}
       <div className="p-5 sm:p-6 pb-0 w-full overflow-hidden bg-transparent">
-        <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-sm">
+        <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-sm relative">
           {coverImage ? (
             <img
               src={coverImage}
@@ -58,11 +57,6 @@ const BlogCard = ({ card }: BlogCardProps) => {
               <span className="text-foreground/50 font-medium uppercase tracking-wide text-xs">No Image</span>
             </div>
           )}
-        </div>
-        <div className="absolute top-3 left-3 z-10">
-          <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-black uppercase tracking-widest shadow-sm">
-            {category || "Insights"}
-          </span>
         </div>
       </div>
 
@@ -119,23 +113,23 @@ const BlogList = ({ blogs }: { blogs: any[] }) => {
         </div>
 
         {/* RIGHT: Swiper or grid */}
-        <div className="w-full lg:w-[60%]">
+        <div className="w-full lg:w-[60%] overflow-hidden">
           {blogs && blogs.length > 0 ? (
-            <div className="w-full">
+            <div className="w-full relative">
               {/* Swiper for all screens, grid fallback for large screens if needed */}
-              <div className="block">
+              <div className="block [&_.swiper-button-next]:hidden sm:[&_.swiper-button-next]:flex [&_.swiper-button-prev]:hidden sm:[&_.swiper-button-prev]:flex [&_.swiper-button-next]:text-primary [&_.swiper-button-prev]:text-primary [&_.swiper-pagination-bullet-active]:bg-primary">
                 <Swiper
                   modules={[Navigation, Pagination]}
-                  spaceBetween={24}
+                  spaceBetween={16}
                   slidesPerView={1}
                   breakpoints={{
-                    640: { slidesPerView: 1 },
-                    768: { slidesPerView: 2 },
-                    1200: { slidesPerView: 2 },
+                    640: { slidesPerView: 1.2, spaceBetween: 20 },
+                    768: { slidesPerView: 2, spaceBetween: 24 },
+                    1200: { slidesPerView: 2, spaceBetween: 24 },
                   }}
                   pagination={{ clickable: true }}
                   navigation
-                  style={{ paddingBottom: 32 }}
+                  style={{ paddingBottom: 48 }}
                 >
                   {blogs.map((blog, index) => (
                     <SwiperSlide key={blog._id}>

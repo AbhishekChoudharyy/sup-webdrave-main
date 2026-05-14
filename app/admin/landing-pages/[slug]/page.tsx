@@ -284,6 +284,19 @@ export default function LandingPageEditor() {
             </div>
           </div>
 
+          <div className="mb-10">
+            <label className={labelClass}>Bento Box Icon Image (1:1)</label>
+            <div className="flex gap-2">
+              <input className={inputClass} value={doc.whyUs?.image ?? ""} onChange={(e) => setField("whyUs.image", e.target.value)} placeholder="/images/landing/stat-icon.png" />
+              <button onClick={() => setUploadField("whyUs.image")} className="px-4 bg-gray-50 rounded-xl border hover:bg-black hover:text-white transition-all"><Upload size={18} /></button>
+            </div>
+            {doc.whyUs?.image && (
+              <div className="mt-4 h-32 w-32 rounded-2xl border border-gray-100 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                <img src={doc.whyUs.image} className="w-full h-full object-contain" alt="Preview" />
+              </div>
+            )}
+          </div>
+
           <div className="space-y-4 p-6 bg-gray-50 rounded-3xl border border-gray-100">
             <div className="flex justify-between items-center mb-2">
               <h3 className="text-[10px] font-black text-black uppercase tracking-widest">Performance Statistics</h3>

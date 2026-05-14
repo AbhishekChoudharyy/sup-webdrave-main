@@ -104,6 +104,7 @@ export default function UGCPageClient({
           sectionLabel={whyUs?.label || "Why Us"}
           heading={whyUs?.heading || "Why Brands Choose Our UGC"}
           subtext={whyUs?.subtext || "From creators to creatives, everything is built to help your brand look more real, relatable, and ad-ready."}
+          image={whyUs?.image}
           stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
             { value: "800+", label: "UGC Delivered" },
             { value: "100+", label: "Trusted by Brands" },

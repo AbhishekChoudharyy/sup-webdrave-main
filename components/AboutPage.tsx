@@ -100,40 +100,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
             </p>
           </SwipeUp>
 
-          {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
-          <div className="lg:hidden flex justify-center items-center gap-6 mt-8">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Mobile Founder" layout={hero.media1Layout || "vertical"} />
-            </motion.div>
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: 8 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Mobile Founder" layout={hero.media2Layout || "vertical"} />
-            </motion.div>
-          </div>
-
-          <WipeLeft delay={0.4}>
-            <div
-              className="flex justify-center items-center cursor-pointer group my-10"
-              onClick={() => document.getElementById("founder-section")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              <button className="p-3 group-hover:text-foreground group-hover:bg-primary px-8 capitalize font-Gilroy tracking-wide text-xs rounded-full bg-foreground text-background transform transition duration-500 ease-in-out">
-                Our Founders
-              </button>
-              <div className="bg-primary group-hover:bg-foreground group-hover:stroke-white group-hover:rotate-45 rounded-full flex justify-center items-center h-10 w-10 transform transition duration-500 ease-in-out z-10">
-                <svg width="35" height="34" viewBox="0 0 35 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.4277 10.9598L23.0305 10.9598L23.0305 19.5441" className="stroke-black group-hover:stroke-white" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M10.9839 22.9813L22.9101 11.0807" className="stroke-black group-hover:stroke-white" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            </div>
-          </WipeLeft>
+          </SwipeUp>
         </div>
 
         {/* RIGHT MEDIA */}

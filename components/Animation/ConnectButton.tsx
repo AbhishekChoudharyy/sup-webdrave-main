@@ -19,7 +19,7 @@ const socialIcons: Record<string, React.ReactNode> = {
   "github": <GithubIcon />
 }
 
-function ConnectButton({ socials }: { socials: SocialLink[] }) {
+function ConnectButton({ socials, href = "/contact-us" }: { socials: SocialLink[], href?: string }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
   const socialsRef = useRef<HTMLDivElement>(null);
@@ -101,7 +101,7 @@ function ConnectButton({ socials }: { socials: SocialLink[] }) {
       <div ref={buttonRef} className="relative z-10 w-full">
         <Buttondot
           text="Connect With me"
-          href="/contact-us"
+          href={href}
           className="bg-white border border-black rounded-full! w-full"
           textblack
         />

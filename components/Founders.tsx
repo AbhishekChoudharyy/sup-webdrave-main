@@ -83,7 +83,7 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
               </p>
 
               <div className="mt-auto">
-                <ConnectButton socials={founder.socials} />
+                <ConnectButton socials={founder.socials} href={founder.connectLink || "/contact-us"} />
               </div>
             </div>
           </div>

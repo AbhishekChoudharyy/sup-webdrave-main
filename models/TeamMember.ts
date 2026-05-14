@@ -6,6 +6,7 @@ const TeamMemberSchema = new Schema({
     subtitle: { type: String, default: "" },
     description: { type: String, default: "" },
     image: { type: String, default: "" },
+    connectLink: { type: String, default: "" },
     socials: {
         type: [{
             platform: { type: String, enum: ["instagram", "linkedin", "x", "github"], default: "instagram" },

@@ -42,7 +42,8 @@ const LandingPageSchema = new Schema({
         label: { type: String },
         heading: { type: String },
         subtext: { type: String },
-        stats: { type: [StatItemSchema] }
+        stats: { type: [StatItemSchema] },
+        image: { type: String }
     },
     caseStudies: {
         label: { type: String },

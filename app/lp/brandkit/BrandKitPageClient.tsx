@@ -101,7 +101,8 @@ export default function BrandKitPageClient({
           sectionNumber="02"
           sectionLabel={whyUs?.label || "Why Us"}
           heading={whyUs?.heading || "Why Founders Choose Our BrandKit"}
-          subtext={whyUs?.subtext || "We don’t just design assets — we help shape how your brand is introduced to the world."}
+          subtext={whyUs?.subtext || "Complete brand identity solutions that make your business unforgettable and set you apart from the competition."}
+          image={whyUs?.image}
           stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
             { value: "50+", label: "Brands Launched" },
             { value: "100+", label: "Trusted by Businesses" },

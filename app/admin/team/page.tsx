@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Save, RefreshCw, Trash2, Plus, Users, ShieldCheck, Sparkles, Image as ImageIcon, ExternalLink, Linkedin, Instagram, Twitter, Github, Upload } from "lucide-react";
 import UploadPopup from "@/components/admin/UploadPopup";
 
-const EMPTY = { name: "", role: "", subtitle: "", description: "", image: "", socials: [], order: 0 };
+const EMPTY = { name: "", role: "", subtitle: "", description: "", image: "", connectLink: "", socials: [], order: 0 };
 
 export default function AdminTeam() {
   const [items, setItems] = useState<any[]>([]);
@@ -116,6 +116,13 @@ export default function AdminTeam() {
             <div className="md:col-span-2">
               <label className={labelClass}>Professional Brief (Description)</label>
               <textarea rows={3} className={I} placeholder="Brief history and core expertise..." value={form.description} onChange={(e) => setForm((p: any) => ({ ...p, description: e.target.value }))} />
+            </div>
+            <div className="md:col-span-2">
+              <label className={labelClass}>Interaction Destination (Connect Link URL)</label>
+              <div className="relative">
+                <ExternalLink className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" size={18} />
+                <input className={`${I} pl-12`} placeholder="e.g. https://calendly.com/your-profile" value={form.connectLink || ""} onChange={(e) => setForm((p: any) => ({ ...p, connectLink: e.target.value }))} />
+              </div>
             </div>
           </div>
 

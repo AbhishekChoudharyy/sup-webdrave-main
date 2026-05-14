@@ -103,7 +103,8 @@ export default function SMMPageClient({
           sectionNumber="03"
           sectionLabel={whyUs?.label || "Why Us"}
           heading={whyUs?.heading || "Why Brands Choose Us"}
-          subtext={whyUs?.subtext || "We focus on building social media that not only looks good — but actually performs."}
+          subtext={whyUs?.subtext || "Expert social media management that builds authority, engages your audience, and converts followers into loyal customers."}
+          image={whyUs?.image}
           stats={whyUs?.stats?.length > 0 ? whyUs.stats : [
             { value: "1B+", label: "Organic Views Achieved" },
             { value: "100+", label: "Trusted by Brands" },
