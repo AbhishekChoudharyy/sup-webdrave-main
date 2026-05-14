@@ -183,7 +183,7 @@ const HomePage = ({
                   ]
               ).map(
                 (b: any, i: number) =>
-                  b.imageSrc && (
+                  b.imageSrc && b.imageSrc !== "" && (
                     <Image
                       key={i}
                       src={b.imageSrc}

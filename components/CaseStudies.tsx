@@ -406,22 +406,30 @@ export function CaseStudyCard(card: CaseStudyCardProps) {
         <div className="flex flex-col justify-center w-[40%] lg:w-[30%]">
           <div className="overflow-hidden border-4 sm:border-10 border-white relative rounded-2xl sm:rounded-3xl bg-white shadow-lg aspect-[3/4.5] sm:aspect-auto h-full">
             {mediaType === "video" ? (
-              <CustomVideo 
-                src={imageSrc} 
-                poster={thumbnail} 
-                className="w-full h-full" 
-                aspectRatio="aspect-auto"
-                autoPlay={false}
-                hideControls={true}
-              />
+              imageSrc ? (
+                <CustomVideo 
+                  src={imageSrc} 
+                  poster={thumbnail} 
+                  className="w-full h-full" 
+                  aspectRatio="aspect-auto"
+                  autoPlay={false}
+                  hideControls={true}
+                />
+              ) : null
             ) : (
-              <Image
-                src={imageSrc}
-                alt={brandName}
-                width={300}
-                height={320}
-                className="w-full h-full object-cover"
-              />
+              imageSrc ? (
+                <Image
+                  src={imageSrc}
+                  alt={brandName}
+                  width={300}
+                  height={320}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-gray-100 flex items-center justify-center text-4xl font-bold text-gray-200">
+                  {brandName?.charAt(0)}
+                </div>
+              )
             )}
             <div className="absolute bottom-2 sm:bottom-6 p-1 sm:p-2 inset-x-1 sm:inset-x-2 font-Gilroy font-medium text-[8px] sm:text-sm bg-background/60 backdrop-blur-lg rounded-md sm:rounded-lg flex justify-center items-center text-center z-10">
               {imageCaption}

@@ -24,13 +24,15 @@ export default function InfiniteLogos({ logosList }: { logosList?: any[] }) {
             key={index}
             className="flex h-14 items-center justify-center gap-8 sm:gap-12 min-w-24 sm:min-w-32 lg:min-w-40"
           >
-            <Image
-              src={logo.src || logo}
-              alt={logo.alt || "Brand logo"}
-              width={64}
-              height={32}
-              className="w-full h-full object-contain"
-            />
+            {(logo.src || logo) ? (
+              <Image
+                src={logo.src || logo}
+                alt={logo.alt || "Brand logo"}
+                width={64}
+                height={32}
+                className="w-full h-full object-contain"
+              />
+            ) : null}
 
             {/* Divider */}
             <svg

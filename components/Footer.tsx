@@ -40,7 +40,7 @@ export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, i
                 {(data && data.length > 0 ? data : [
                   { imageSrc: "/images/metaLogo.png", imageAlt: "meta" }
                 ]).map((b: any, i: number) => (
-                  b.imageSrc && (
+                  b.imageSrc && b.imageSrc !== "" && (
                     <Image
                       key={i}
                       src={b.imageSrc}

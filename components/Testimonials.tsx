@@ -238,13 +238,17 @@ function OrbitLogo({
           height,
           transform: `rotate(-${angle}deg)`,
         }}>
-        <Image
-          src={src}
-          alt={alt}
-          width={200}
-          height={200}
-          className=" object-cover rounded-full"
-        />
+        {src ? (
+          <Image
+            src={src}
+            alt={alt}
+            width={200}
+            height={200}
+            className=" object-cover rounded-full"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-100 rounded-full" />
+        )}
       </div>
     </div>
   );

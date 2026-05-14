@@ -49,13 +49,19 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
         {displayFounders.map((founder, i) => (
           <div key={founder.name} className="flex flex-col lg:flex-row lg:gap-8 items-start">
             <div className="relative w-full lg:w-1/2 aspect-square overflow-hidden rounded-[2rem] bg-gray-100 mb-6 lg:mb-0 border-violet-100 shadow-sm transition-all duration-700 hover:shadow-xl group flex-shrink-0">
-              <Image
-                src={founder.image}
-                alt={founder.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
-              />
+              {founder.image ? (
+                <Image
+                  src={founder.image}
+                  alt={founder.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-200 uppercase">
+                  {founder.name?.charAt(0)}
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col w-full">

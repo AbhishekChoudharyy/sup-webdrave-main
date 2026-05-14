@@ -130,12 +130,17 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
                   className="w-auto! flex justify-center"
                 >
                   <Link href={`/case-studies/${item.slug}`} className="block w-24 h-24 md:w-36 md:h-36 rounded-full bg-white flex items-center justify-center border border-gray-50 hover:border-primary transition-colors overflow-hidden p-4 relative">
-                    <Image
-                      src={item.logoSrc}
-                      alt={item.brandName}
-                      fill
-                      className="object-contain p-4"
-                    />
+                    {item.logoSrc ? (
+                      <Image
+                        src={item.logoSrc}
+                        alt={item.brandName}
+                        fill
+                        sizes="(max-width: 768px) 100px, 150px"
+                        className="object-contain p-4"
+                      />
+                    ) : (
+                      <span className="text-[10px] font-bold text-gray-300 uppercase">{item.brandName?.charAt(0)}</span>
+                    )}
                   </Link>
                 </SwiperSlide>
               ))}
