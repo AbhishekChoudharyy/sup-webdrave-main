@@ -81,7 +81,7 @@ const BlogCard = ({ card }: BlogCardProps) => {
             </div>
             <span className="text-xs font-bold text-foreground uppercase tracking-wide">{author || "SUP Team"}</span>
           </div>
-          <div className="w-9 h-9 rounded-full bg-background group-hover:bg-primary group-hover:text-background text-foreground flex items-center justify-center transition-all -rotate-45 group-hover:rotate-0">
+          <div className="hidden sm:flex w-9 h-9 rounded-full bg-background group-hover:bg-primary group-hover:text-background text-foreground items-center justify-center transition-all -rotate-45 group-hover:rotate-0">
             <MoveRight size={16} strokeWidth={2.5} />
           </div>
         </div>
@@ -92,7 +92,7 @@ const BlogCard = ({ card }: BlogCardProps) => {
 
 const BlogList = ({ blogs }: { blogs: any[] }) => {
   return (
-    <section className="mt-16 sm:mt-32 px-2 sm:px-4 mx-auto w-full pb-24">
+    <section className="mt-24 sm:mt-44 px-2 sm:px-4 mx-auto w-full pb-24">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start w-full">
         {/* LEFT: Heading and description */}
         <div className="flex flex-col gap-4 lg:w-[40%] w-full mb-8 lg:mb-0">
@@ -115,15 +115,16 @@ const BlogList = ({ blogs }: { blogs: any[] }) => {
           {blogs && blogs.length > 0 ? (
             <div className="w-full relative">
               {/* Swiper for all screens, grid fallback for large screens if needed */}
-              <div className="block [&_.swiper-button-next]:hidden sm:[&_.swiper-button-next]:flex [&_.swiper-button-prev]:hidden sm:[&_.swiper-button-prev]:flex [&_.swiper-button-next]:text-primary [&_.swiper-button-prev]:text-primary [&_.swiper-pagination-bullet-active]:bg-primary">
+              <div className="block [&_.swiper-button-next]:hidden sm:[&_.swiper-button-next]:flex [&_.swiper-button-prev]:hidden sm:[&_.swiper-button-prev]:flex [&_.swiper-button-next]:text-primary [&_.swiper-button-prev]:text-primary [&_.swiper-pagination-bullet]:bg-foreground/20 [&_.swiper-pagination-bullet-active]:bg-primary [&_.swiper-pagination-bullet-active]:w-6 [&_.swiper-pagination-bullet-active]:rounded-full transition-all">
                 <Swiper
                   modules={[Navigation, Pagination]}
                   spaceBetween={16}
                   slidesPerView={1}
+                  slidesPerGroup={1}
                   breakpoints={{
-                    640: { slidesPerView: 1.2, spaceBetween: 20 },
-                    768: { slidesPerView: 2, spaceBetween: 24 },
-                    1200: { slidesPerView: 2, spaceBetween: 24 },
+                    640: { slidesPerView: 1.2, slidesPerGroup: 1, spaceBetween: 20 },
+                    768: { slidesPerView: 2, slidesPerGroup: 1, spaceBetween: 24 },
+                    1200: { slidesPerView: 2, slidesPerGroup: 1, spaceBetween: 24 },
                   }}
                   pagination={{ clickable: true }}
                   navigation

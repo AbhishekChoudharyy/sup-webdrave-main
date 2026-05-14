@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Dot, Menu, X, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Button from "./Animation/Button";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -33,6 +34,7 @@ export default function NavbarClient({
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [atTop, setAtTop] = useState(true);
+  const router = useRouter();
 
   const closeTimeout = useRef<NodeJS.Timeout | null>(null);
 
@@ -227,13 +229,15 @@ export default function NavbarClient({
                           >
                             {link.dropdown.map((item) => (
                               <li key={item.href}>
-                                <Link
-                                  href={item.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  className="text-muted-foreground hover:text-primary transition-colors block"
+                                <button
+                                  onClick={() => {
+                                    setMobileOpen(false);
+                                    router.push(item.href);
+                                  }}
+                                  className="text-muted-foreground hover:text-primary transition-colors block w-full text-left py-2"
                                 >
                                   {item.label}
-                                </Link>
+                                </button>
                               </li>
                             ))}
                           </motion.ul>

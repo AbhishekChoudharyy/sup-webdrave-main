@@ -37,10 +37,20 @@ const HomePage = ({
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0 },
     visible: { 
       opacity: 1, 
-      y: 0,
+      transition: {
+        duration: 1.5,
+        ease: [0.22, 1, 0.36, 1] as const
+      }
+    }
+  };
+
+  const mediaVariants = {
+    hidden: { opacity: 0 },
+    visible: { 
+      opacity: 1, 
       transition: {
         duration: 1.2,
         ease: [0.22, 1, 0.36, 1] as const
@@ -59,11 +69,11 @@ const HomePage = ({
         
         {/* LEFT MEDIA - HIDDEN ON MOBILE */}
         <motion.div 
-          variants={itemVariants}
+          variants={mediaVariants}
           className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
           <div className=" -translate-x-10">
             <motion.div
-              variants={itemVariants}>
+              variants={mediaVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -102,7 +112,7 @@ const HomePage = ({
           <div className="flex gap-10">
   <div className="translate-x-5">
             <motion.div
-              variants={itemVariants}>
+              variants={mediaVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -139,7 +149,7 @@ const HomePage = ({
           </div>
           <div className="translate-x-5">
             <motion.div
-              variants={itemVariants}>
+              variants={mediaVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -180,7 +190,7 @@ const HomePage = ({
 
         {/* CENTER CONTENT */}
         <motion.div 
-          variants={itemVariants}
+          variants={mediaVariants}
           className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-24 justify-center items-center text-center">
           <WipeLeft delay={0.2}>
             <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
@@ -304,11 +314,11 @@ const HomePage = ({
 
         {/* RIGHT MEDIA - HIDDEN ON MOBILE */}
           <motion.div 
-            variants={itemVariants}
+            variants={mediaVariants}
             className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
         <div className=" translate-x-10">
           <motion.div
-            variants={itemVariants}>
+            variants={mediaVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel
@@ -349,7 +359,7 @@ const HomePage = ({
         
         <div className=" ">
           <motion.div
-            variants={itemVariants}>
+            variants={mediaVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel
@@ -386,7 +396,7 @@ const HomePage = ({
         </div>
          <div className=" ">
           <motion.div
-            variants={itemVariants}>
+            variants={mediaVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel

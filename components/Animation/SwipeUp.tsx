@@ -63,13 +63,14 @@ export default function SwipeUp({
             }
           });
 
-          gsap.set(linesRef.current, { y: "100%" });
+          gsap.set(linesRef.current, { y: "100%", opacity: 0 });
 
           const animationProps: gsap.TweenVars = {
             y: "0%",
-            duration: 1,
+            opacity: 1,
+            duration: 1.6,
             stagger: 0.1,
-            ease: "power4.out",
+            ease: "power3.out",
             delay,
           };
 

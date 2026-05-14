@@ -1,13 +1,9 @@
 import BackgroundLines from "@/components/small/BackgroundLines";
 import HomePage from "@/components/HomePage";
 import Navbar from "@/components/navbar";
-import { Stats } from "@/components/stats";
-import InfiniteLogos from "@/components/small/InfiniteLogos";
-import Services from "@/components/Services";
-import CaseStudies from "@/components/CaseStudies";
-import Testimonials from "@/components/Testimonials";
-import StackCards from "@/components/Animation/StackCards";
 import JsonLd from "@/components/SEO/JsonLd";
+import WorldMapWrapper from "@/components/small/WorldMapWrapper";
+
 
 import { 
   getHomepageContent, 
@@ -17,8 +13,40 @@ import {
   getMarqueeLogos 
 } from "@/lib/content";
 import { Metadata } from "next";
-import ShowcaseGrid from "@/components/ShowcaseGrid";
-import { WorldMapDemo } from "@/components/small/world-map-demo";
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
+import SectionSkeleton from "@/components/skeletons/SectionSkeleton";
+
+// Dynamic imports for heavy components
+const ShowcaseGrid = dynamic(() => import("@/components/ShowcaseGrid"), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
+const Stats = dynamic(() => import("@/components/stats").then(mod => mod.Stats), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
+const InfiniteLogos = dynamic(() => import("@/components/small/InfiniteLogos"), { 
+  loading: () => <div className="h-20 animate-shimmer bg-white/5 mx-5 rounded-xl" />,
+  ssr: true 
+});
+const Services = dynamic(() => import("@/components/Services"), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
+const CaseStudies = dynamic(() => import("@/components/CaseStudies"), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
+const Testimonials = dynamic(() => import("@/components/Testimonials"), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
+
+const StackCards = dynamic(() => import("@/components/Animation/StackCards"), { 
+  loading: () => <SectionSkeleton />,
+  ssr: true 
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getHomepageContent();
@@ -77,14 +105,36 @@ export default async function Home() {
       <BackgroundLines>
         <HomePage data={homepage?.hero} globalBadgeText={homepage?.globalBadgeText} globalBadges={homepage?.globalBadges} />
       </BackgroundLines>
-      <ShowcaseGrid />
-      <Stats data={homepage?.stats} />
-      <InfiniteLogos logosList={marqueeLogos} />
-      <Services data={homepage?.services} services={services} />
-      <CaseStudies data={homepage?.caseStudies} caseStudies={caseStudies} />
-      <Testimonials data={homepage?.testimonials} testimonialsList={testimonials} />
-      <WorldMapDemo />
-      <StackCards data={homepage} />
+      
+      <Suspense fallback={<SectionSkeleton />}>
+        <ShowcaseGrid />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton />}>
+        <Stats data={homepage?.stats} />
+      </Suspense>
+
+      <Suspense fallback={<div className="h-20 animate-shimmer bg-white/5 mx-5 rounded-xl" />}>
+        <InfiniteLogos logosList={marqueeLogos} />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton />}>
+        <Services data={homepage?.services} services={services} />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton />}>
+        <CaseStudies data={homepage?.caseStudies} caseStudies={caseStudies} />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton />}>
+        <Testimonials data={homepage?.testimonials} testimonialsList={testimonials} />
+      </Suspense>
+
+      <WorldMapWrapper />
+
+      <Suspense fallback={<SectionSkeleton />}>
+        <StackCards data={homepage} />
+      </Suspense>
     </div>
   );
 }
