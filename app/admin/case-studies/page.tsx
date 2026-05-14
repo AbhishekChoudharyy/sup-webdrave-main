@@ -2,11 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Pencil, Trash2, RefreshCw, Briefcase, ExternalLink, ShieldCheck, Home } from "lucide-react";
+import { Plus, Pencil, Trash2, RefreshCw, Briefcase, ExternalLink, ShieldCheck, Home, GripVertical, Upload } from "lucide-react";
+import SortableList from "@/components/admin/SortableList";
+import UploadPopup from "@/components/admin/UploadPopup";
 
 export default function AdminCaseStudies() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   function load() {
     setLoading(true);
@@ -20,6 +27,30 @@ export default function AdminCaseStudies() {
     await fetch(`/api/admin/case-studies/${id}`, { method: "DELETE" });
     await fetch("/api/revalidate?tag=case-studies", { method: "POST" });
     load();
+  }
+
+  async function saveOrder(ordered: any[]) {
+    setSaving(true);
+    const payload = ordered.map((item, i) => ({ _id: item._id, order: i }));
+    await fetch("/api/admin/case-studies", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
+  }
+
+  async function updateThumbnail(id: string, url: string) {
+    setSaving(true);
+    try {
+      await fetch(`/api/admin/case-studies/${id}`, { 
+        method: "PUT", 
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageSrc: url }) 
+      });
+      await fetch("/api/revalidate?tag=case-studies", { method: "POST" });
+      setItems(items.map(item => item._id === id ? { ...item, imageSrc: url } : item));
+      setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error(e);
+      setSaving(false);
+    }
   }
 
   async function toggleHomepage(id: string, current: any) {
@@ -51,10 +82,22 @@ export default function AdminCaseStudies() {
             <div className="px-2 py-0.5 rounded-md bg-amber-50 text-[10px] font-bold text-amber-600 uppercase tracking-widest">
               Impact Gallery
             </div>
+            {saving && (
+               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-100 animate-in fade-in slide-in-from-right-2">
+                 <RefreshCw size={12} className="animate-spin text-gray-400" />
+                 <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Syncing Data</span>
+               </div>
+            )}
+            {saved && (
+               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 animate-in fade-in slide-in-from-right-2">
+                 <ShieldCheck size={12} className="text-emerald-500" />
+                 <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Success</span>
+               </div>
+            )}
           </div>
           <h1 className="text-3xl font-bold text-black font-Gilroy">Portfolio Management</h1>
           <p className="text-muted-foreground text-sm font-medium mt-1">
-            Display your excellence. Manage case studies and success stories.
+            Display your excellence. <span className="text-black font-bold">Drag to reorder or update thumbnails.</span>
           </p>
         </div>
         <Link 
@@ -83,68 +126,103 @@ export default function AdminCaseStudies() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4">
-          {items.map((item) => (
-            <div key={item._id} className="group flex flex-col md:flex-row md:items-center justify-between p-6 bg-white border border-gray-100 rounded-[2rem] hover:border-black/10 hover:shadow-xl hover:shadow-black/5 transition-all duration-300">
-              <div className="flex items-center gap-6">
-                <div className="relative w-24 h-16 rounded-2xl bg-gray-50 overflow-hidden border border-gray-100 flex-shrink-0">
-                  {item.imageSrc ? (
-                    <img src={item.imageSrc} alt="" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-200">
-                      <Briefcase size={20} />
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <p className="text-lg font-bold text-black font-Gilroy">{item.brandName}</p>
-                    <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-tighter ${item.status === 'published' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-amber-50 text-amber-600 border border-amber-100'}`}>
-                      {item.status}
-                    </span>
+        <div className="bg-white border border-gray-100 rounded-[3rem] p-6 shadow-sm">
+          <div className="px-4 py-2 border-b border-gray-50 mb-4 flex items-center justify-between">
+            <h3 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+              <GripVertical size={14} className="text-gray-300" />
+              Custom Order List
+            </h3>
+            <span className="text-[10px] font-black text-black px-2 py-1 bg-gray-50 rounded-lg">{items.length} Entries</span>
+          </div>
+          <SortableList
+            items={items}
+            onChange={(ordered) => { setItems(ordered); saveOrder(ordered); }}
+            renderItem={(item) => (
+              <div key={item._id} className="group flex flex-col md:flex-row md:items-center justify-between p-5 bg-white border border-transparent hover:bg-gray-50/50 hover:border-gray-100 rounded-3xl transition-all duration-300 mb-2 last:mb-0 w-full">
+                <div className="flex items-center gap-6">
+                  <div className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-300 hover:text-black">
+                    <GripVertical size={20} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">/{item.slug}</p>
-                    <span className="w-1 h-1 rounded-full bg-gray-200 hidden md:block" />
-                    <p className="text-xs font-medium text-gray-400">{item.serviceName}</p>
-                    {item.showOnHomepage !== false && (
-                      <>
-                        <span className="w-1 h-1 rounded-full bg-gray-200 hidden md:block" />
-                        <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Home</span>
-                      </>
+                  
+                  {/* Thumbnail Preview with Upload Button */}
+                  <div className="relative group/thumb w-24 h-16 rounded-xl bg-gray-50 overflow-hidden border border-gray-100 flex-shrink-0">
+                    {item.imageSrc ? (
+                      <img src={item.imageSrc} alt="" className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-gray-200">
+                        <Briefcase size={20} />
+                      </div>
                     )}
+                    
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                      <button 
+                        onClick={() => { setActiveId(item._id); setUploadOpen(true); }}
+                        className="p-2 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all border border-white/20"
+                        title="Update Thumbnail"
+                      >
+                        <Upload size={16} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <p className="text-base font-bold text-black font-Gilroy">{item.brandName}</p>
+                      <span className={`text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-tighter ${item.status === 'published' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-amber-50 text-amber-600 border border-amber-100'}`}>
+                        {item.status}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">/{item.slug}</p>
+                      <span className="w-0.5 h-0.5 rounded-full bg-gray-200 hidden md:block" />
+                      <p className="text-[10px] font-medium text-gray-400">{item.serviceName}</p>
+                      {item.showOnHomepage !== false && (
+                        <>
+                          <span className="w-0.5 h-0.5 rounded-full bg-gray-200 hidden md:block" />
+                          <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">Home</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
+                
+                <div className="flex items-center gap-2 mt-4 md:mt-0 opacity-100 md:opacity-0 group-hover:opacity-100 transition-all">
+                  <button
+                    onClick={() => toggleHomepage(item._id, item.showOnHomepage)}
+                    className={`p-2.5 rounded-xl transition-all border ${item.showOnHomepage !== false ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-gray-50 text-gray-400 border-gray-100'}`}
+                    title={item.showOnHomepage !== false ? "Remove from Homepage" : "Show on Homepage"}
+                  >
+                    <Home size={14} fill={item.showOnHomepage !== false ? "currentColor" : "none"} />
+                  </button>
+                  <Link 
+                    href={`/admin/case-studies/${item._id}`} 
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-50 hover:bg-black hover:text-white text-black text-[10px] font-bold transition-all border border-gray-100"
+                  >
+                    <Pencil size={12} />
+                    <span>Edit</span>
+                  </Link>
+                  <button 
+                    onClick={() => deleteItem(item._id)} 
+                    className="p-2.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-500 hover:text-white transition-all border border-red-100"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
               </div>
-              
-              <div className="flex items-center gap-3 mt-6 md:mt-0 opacity-100 md:opacity-0 group-hover:opacity-100 transition-all">
-                <button
-                  onClick={() => toggleHomepage(item._id, item.showOnHomepage)}
-                  className={`p-3 rounded-xl transition-all border ${item.showOnHomepage !== false ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-gray-50 text-gray-400 border-gray-100'}`}
-                  title={item.showOnHomepage !== false ? "Remove from Homepage" : "Show on Homepage"}
-                >
-                  <Home size={16} fill={item.showOnHomepage !== false ? "currentColor" : "none"} />
-                </button>
-                <Link 
-                  href={`/admin/case-studies/${item._id}`} 
-                  className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gray-50 hover:bg-black hover:text-white text-black text-xs font-bold transition-all border border-gray-100"
-                >
-                  <Pencil size={14} />
-                  <span>Configure</span>
-                </Link>
-                <button 
-                  onClick={() => deleteItem(item._id)} 
-                  className="p-3 rounded-xl bg-red-50 hover:bg-red-600 text-red-500 hover:text-white transition-all border border-red-100"
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
-            </div>
-          ))}
+            )}
+          />
         </div>
+      )}
+
+      {uploadOpen && activeId && (
+        <UploadPopup
+          setClose={() => { setUploadOpen(false); setActiveId(null); }}
+          setUrl={(url) => { updateThumbnail(activeId, url); setUploadOpen(false); setActiveId(null); }}
+          label="Update Case Study Thumbnail"
+          accept="image/*"
+        />
       )}
     </div>
   );
 }
-

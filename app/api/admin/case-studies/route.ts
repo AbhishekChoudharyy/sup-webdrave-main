@@ -29,3 +29,16 @@ export async function POST(req: NextRequest) {
         return Response.json({ error: e.message }, { status: 500 });
     }
 }
+// Bulk reorder: PUT body = [{_id, order}]
+export async function PUT(req: NextRequest) {
+    try {
+        await requireAdmin(req);
+        await connectDB();
+        const items: { _id: string; order: number }[] = await req.json();
+        await Promise.all(items.map((i) => CaseStudy.findByIdAndUpdate(i._id, { order: i.order })));
+        revalidateTag("case-studies", "default");
+        return Response.json({ ok: true });
+    } catch {
+        return unauthorized();
+    }
+}
