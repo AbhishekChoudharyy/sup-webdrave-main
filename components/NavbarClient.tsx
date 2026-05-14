@@ -97,8 +97,7 @@ export default function NavbarClient({
                 onMouseLeave={closeMenuWithDelay}
               >
                 {/* Trigger */}
-                <Link
-                  href="/#services"
+                <div
                   className={`flex items-center gap-1 cursor-pointer text-sm hover:text-foreground ${
                     activePage === link.key
                       ? "font-medium text-foreground"
@@ -107,7 +106,7 @@ export default function NavbarClient({
                 >
                   {activePage === link.key && <Dot className="" />}
                   {link.label}
-                </Link>
+                </div>
 
                 {/* DROPDOWN */}
                 {openDropdown === link.key && (
