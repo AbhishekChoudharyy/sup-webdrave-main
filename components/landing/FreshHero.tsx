@@ -47,6 +47,7 @@ const MediaCarousel = ({
   displayMode = "vertical",
   autoPlay = false,
   hideControls = false,
+  priority = false,
 }: { 
   mediaArray: any[], 
   defaultImg: string, 
@@ -54,6 +55,7 @@ const MediaCarousel = ({
   displayMode?: "vertical" | "square",
   autoPlay?: boolean,
   hideControls?: boolean,
+  priority?: boolean;
 }) => {
   const [[page, direction], setPage] = useState([0, 0]);
   const [isHovered, setIsHovered] = useState(false);
@@ -144,6 +146,7 @@ const MediaCarousel = ({
               sizes="(max-width: 1024px) 128px, 160px"
               className="object-cover pointer-events-none"
               draggable="false"
+              priority={priority}
             />
           )}
         </motion.div>

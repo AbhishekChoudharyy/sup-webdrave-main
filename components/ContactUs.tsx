@@ -101,7 +101,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
       y: 0,
       transition: {
         duration: 1.2,
-        ease: [0.22, 1, 0.36, 1]
+        ease: [0.22, 1, 0.36, 1] as const
       }
     }
   };

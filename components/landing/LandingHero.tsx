@@ -4,6 +4,7 @@ import React from "react";
 import SwipeUp from "@/components/Animation/SwipeUp";
 import WipeLeft from "@/components/Animation/WipeLeft";
 import { motion } from "framer-motion";
+import { Link } from "lucide-react";
 
 interface LandingHeroProps {
   headline: string;
@@ -36,7 +37,7 @@ export default function LandingHero({ headline, subtext, ctaPrimary, ctaSecondar
       y: 0,
       transition: {
         duration: 1.2,
-        ease: [0.22, 1, 0.36, 1]
+        ease: [0.22, 1, 0.36, 1] as const
       }
     }
   };
