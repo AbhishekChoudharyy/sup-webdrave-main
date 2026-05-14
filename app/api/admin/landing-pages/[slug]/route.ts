@@ -23,15 +23,20 @@ export async function GET(req: any, props: { params: Promise<{ slug: string }> }
 }
 
 export async function PUT(req: any, props: { params: Promise<{ slug: string }> }) {
-  await connectDB();
-  const params = await props.params;
-  const slug = params.slug;
-  const data = await req.json();
-  
-  // Ensure slug remains consistent
-  data.slug = slug;
-  
-  const doc = await LandingPage.findOneAndUpdate({ slug }, data, { upsert: true, new: true });
-  revalidateTag("landing-pages", "default");
-  return NextResponse.json(doc);
+  try {
+    await connectDB();
+    const params = await props.params;
+    const slug = params.slug;
+    const data = await req.json();
+    
+    // Ensure slug remains consistent
+    data.slug = slug;
+    
+    const doc = await LandingPage.findOneAndUpdate({ slug }, data, { upsert: true, new: true, runValidators: true });
+    revalidateTag("landing-pages", "default");
+    return NextResponse.json(doc);
+  } catch (error: any) {
+    console.error("Landing page save error:", error);
+    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
+  }
 }

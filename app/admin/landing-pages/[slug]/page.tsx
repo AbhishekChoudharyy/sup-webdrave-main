@@ -61,13 +61,19 @@ export default function LandingPageEditor() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(doc),
       });
-      if (!res.ok) throw new Error("Failed to save");
+      const result = await res.json();
+
+      if (!res.ok) {
+        throw new Error(result.error || "Failed to save changes");
+      }
       
       await fetch("/api/revalidate?tag=landing-pages", { method: "POST" });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
-    } catch (err) {
-      setError("Failed to save changes");
+    } catch (err: any) {
+      console.error("Save error:", err);
+      setError(err.message || "Failed to save changes");
+      alert("Error: " + (err.message || "Failed to save changes"));
     } finally {
       setSaving(false);
     }
