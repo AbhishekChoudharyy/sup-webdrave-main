@@ -14,6 +14,7 @@ export default function AdminCaseStudies() {
   
   const [uploadOpen, setUploadOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [filter, setFilter] = useState("All");
 
   function load() {
     setLoading(true);
@@ -127,16 +128,48 @@ export default function AdminCaseStudies() {
         </div>
       ) : (
         <div className="bg-white border border-gray-100 rounded-[3rem] p-6 shadow-sm">
-          <div className="px-4 py-2 border-b border-gray-50 mb-4 flex items-center justify-between">
-            <h3 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
-              <GripVertical size={14} className="text-gray-300" />
-              Custom Order List
-            </h3>
-            <span className="text-[10px] font-black text-black px-2 py-1 bg-gray-50 rounded-lg">{items.length} Entries</span>
+          <div className="px-4 py-3 border-b border-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <h3 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+                <GripVertical size={14} className="text-gray-300" />
+                {filter === "All" ? "Full Portfolio" : `${filter} Collection`}
+              </h3>
+              
+              {/* Category Filter Pills */}
+              <div className="flex items-center bg-gray-50 p-1 rounded-xl border border-gray-100">
+                {["All", "UGC", "SMM"].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setFilter(cat)}
+                    className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${
+                      filter === cat 
+                        ? "bg-white text-black shadow-sm ring-1 ring-black/5" 
+                        : "text-gray-400 hover:text-gray-600"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <span className="text-[10px] font-black text-black px-2 py-1 bg-gray-50 rounded-lg">
+              {items.filter(i => filter === "All" || i.serviceName?.toUpperCase() === filter.toUpperCase()).length} Entries
+            </span>
           </div>
           <SortableList
-            items={items}
-            onChange={(ordered) => { setItems(ordered); saveOrder(ordered); }}
+            items={items.filter(i => filter === "All" || i.serviceName?.toUpperCase() === filter.toUpperCase())}
+            onChange={(ordered) => { 
+              // When filtered, we only update the subset in the main items list
+              const newItems = [...items];
+              ordered.forEach((item, index) => {
+                const globalIndex = items.findIndex(i => i._id === item._id);
+                if (globalIndex !== -1) {
+                  newItems[globalIndex] = item;
+                }
+              });
+              setItems(newItems); 
+              saveOrder(newItems); 
+            }}
             renderItem={(item) => (
               <div key={item._id} className="group flex flex-col md:flex-row md:items-center justify-between p-5 bg-white border border-transparent hover:bg-gray-50/50 hover:border-gray-100 rounded-3xl transition-all duration-300 mb-2 last:mb-0 w-full">
                 <div className="flex items-center gap-6">
