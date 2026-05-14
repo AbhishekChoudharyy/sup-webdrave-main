@@ -114,7 +114,7 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
             modules={[Autoplay, Scrollbar]}
             loop={caseStudies.filter(c => c.category === activeCategory).length > 3}
             slidesPerView="auto"
-            spaceBetween={24}
+            spaceBetween={32}
             autoplay={{
               delay: 0,
               disableOnInteraction: false,
@@ -129,17 +129,22 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
                   key={item._id || index}
                   className="w-auto! flex justify-center"
                 >
-                  <Link href={`/case-studies/${item.slug}`} className="block w-24 h-24 md:w-36 md:h-36 rounded-full bg-white flex items-center justify-center border border-gray-50 hover:border-primary transition-colors overflow-hidden p-4 relative">
+                  <Link 
+                    href={`/case-studies/${item.slug}`} 
+                    className="block w-20 h-10 md:w-32 md:h-16 flex items-center justify-center transition-opacity duration-300 hover:opacity-70 flex-shrink-0"
+                  >
                     {item.logoSrc ? (
-                      <Image
-                        src={item.logoSrc}
-                        alt={item.brandName}
-                        fill
-                        sizes="(max-width: 768px) 100px, 150px"
-                        className="object-contain p-4"
-                      />
+                      <div className="relative w-full h-full p-1">
+                        <Image
+                          src={item.logoSrc}
+                          alt={item.brandName}
+                          fill
+                          sizes="(max-width: 768px) 80px, 120px"
+                          className="object-contain"
+                        />
+                      </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-gray-300 uppercase">{item.brandName?.charAt(0)}</span>
+                      <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">{item.brandName}</span>
                     )}
                   </Link>
                 </SwiperSlide>
