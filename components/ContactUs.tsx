@@ -104,15 +104,21 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           <div className="flex flex-col">
             <SwipeUp delay={0.3}>
               <h3 className="text-foreground font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mt-2">
-                {data?.headingLine1 || "Start"}{" "}
+                {data?.headingLine1 || "Let's"}{" "}
                 <TextWithCross
-                  text={data?.headingItalicWord || "the"}
+                  text={data?.headingCrossWord || "Build"}
                   top={24}
                   left={-10}
                   className="font-normal"
                 />{" "}
                 <br />
-                {data?.headingLine2 || "Conversation"}
+                {data?.headingLine2 || "Something"}
+                {data?.headingLine3 && (
+                  <>
+                    <br />
+                    {data.headingLine3}
+                  </>
+                )}
               </h3>
             </SwipeUp>
           </div>
