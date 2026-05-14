@@ -22,8 +22,11 @@ export async function GET(req: NextRequest) {
         const data = JSON.parse(JSON.stringify(doc));
         clean(data);
         return Response.json(data);
-    } catch {
-        return unauthorized();
+    } catch (e: any) {
+        console.error("Error in homepage API GET:", e);
+        const msg = e instanceof Error ? e.message : String(e);
+        if (msg === "Unauthorized") return unauthorized();
+        return Response.json({ error: msg }, { status: 500 });
     }
 }
 
@@ -53,7 +56,9 @@ export async function PUT(req: NextRequest) {
         revalidateTag("homepage", "default");
         return Response.json(doc);
     } catch (e: any) {
-        console.error("Error updating homepage:", e);
-        return unauthorized();
+        console.error("Error in homepage API PUT:", e);
+        const msg = e instanceof Error ? e.message : String(e);
+        if (msg === "Unauthorized") return unauthorized();
+        return Response.json({ error: msg }, { status: 500 });
     }
 }

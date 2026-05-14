@@ -163,7 +163,7 @@ export default async function Page({
 
       <ContactUs sectionNumber="01" data={homepage?.contactUs} />
 
-      <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} />
+      <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} footerData={homepage?.footer} />
     </div>
   );
 }

@@ -5,7 +5,16 @@ import { LinkedinIcon, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export function Footer({ data, globalBadgeText, hideBlogs = false, isLP = false }: { data?: any[], globalBadgeText?: string, hideBlogs?: boolean, isLP?: boolean }) {
+export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, isLP = false }: { data?: any[], globalBadgeText?: string, footerData?: any, hideBlogs?: boolean, isLP?: boolean }) {
+  const socials = footerData || {
+    instagram: "https://instagram.com",
+    linkedin: "https://linkedin.com",
+    facebook: "https://facebook.com",
+    twitter: "https://twitter.com",
+    youtube: "https://youtube.com",
+    followUsText: "Follow Us On",
+  };
+
   return (
     <footer className="bg-white border-t border-primary text-black relative bg-grid mt-16">
       <div className="px-6 sm:px-10 lg:px-16 pt-8">
@@ -47,13 +56,15 @@ export function Footer({ data, globalBadgeText, hideBlogs = false, isLP = false 
 
             <div className="mt-4">
               <p className="font-Gilroy font-medium text-[10px] text-[#6E6E6E]">
-                Follow Us On
+                {socials.followUsText || "Follow Us On"}
               </p>
 
               <div className="mt-3 flex flex-wrap gap-3">
-                <Link href="#"><Social>{InstagramIcon}</Social></Link>
-                <Link href="#"><Social>{<LinkedinIcon color="white" className="w-5" />}</Social></Link>
-                <Link href="#"><Social>{FacebookIcon}</Social></Link>
+                {socials.instagram && <Link href={socials.instagram} target="_blank"><Social>{InstagramIcon}</Social></Link>}
+                {socials.linkedin && <Link href={socials.linkedin} target="_blank"><Social>{<LinkedinIcon color="white" className="w-5" />}</Social></Link>}
+                {socials.facebook && <Link href={socials.facebook} target="_blank"><Social>{FacebookIcon}</Social></Link>}
+                {socials.twitter && <Link href={socials.twitter} target="_blank"><Social>{XIcon}</Social></Link>}
+                {socials.youtube && <Link href={socials.youtube} target="_blank"><Social>{YoutubeIcon}</Social></Link>}
               </div>
             </div>
           </div>

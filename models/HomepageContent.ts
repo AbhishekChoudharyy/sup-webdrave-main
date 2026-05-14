@@ -155,6 +155,14 @@ const HomepageContentSchema = new Schema({
             { imageSrc: "/images/metaLogo.png", imageAlt: "Meta" }
         ]
     },
+    footer: {
+        instagram: { type: String, default: "https://instagram.com" },
+        linkedin: { type: String, default: "https://linkedin.com" },
+        twitter: { type: String, default: "https://twitter.com" },
+        facebook: { type: String, default: "https://facebook.com" },
+        youtube: { type: String, default: "https://youtube.com" },
+        followUsText: { type: String, default: "Follow Us On" },
+    },
 }, { timestamps: true });
 
 export const HomepageContent = models.HomepageContent || model("HomepageContent", HomepageContentSchema);

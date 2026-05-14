@@ -132,7 +132,7 @@ export default function UGCPageClient({
       />
 
       {/* 8. FOOTER */}
-      <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} hideBlogs={true} isLP={true} />
+      <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} footerData={homepage?.footer} hideBlogs={true} isLP={true} />
     </LandingLayout>
   );
 }

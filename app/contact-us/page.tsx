@@ -67,7 +67,7 @@ export default async function Page() {
 
         <Faqs faqsList={faqsData} />
 
-        <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} />
+        <Footer data={homepage?.globalBadges} globalBadgeText={homepage?.globalBadgeText} footerData={homepage?.footer} />
     </div>
   )
 }

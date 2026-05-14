@@ -68,6 +68,14 @@ const DEFAULT_HOMEPAGE = {
         metaTitle: "SUP Webdrave | Social Media Marketing Agency",
         metaDescription: "We help brands grow through authentic UGC and social media strategies.",
     },
+    footer: {
+        instagram: "https://instagram.com",
+        linkedin: "https://linkedin.com",
+        twitter: "https://twitter.com",
+        facebook: "https://facebook.com",
+        youtube: "https://youtube.com",
+        followUsText: "Follow Us On",
+    },
 };
 
 const DEFAULT_ABOUT = {

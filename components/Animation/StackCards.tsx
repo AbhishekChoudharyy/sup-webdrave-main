@@ -57,7 +57,7 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
         ref={footerRef}
         className="stack-section absolute inset-x-0 bottom-0 z-30"
       >
-        <Footer data={data?.globalBadges} globalBadgeText={data?.globalBadgeText} />
+        <Footer data={data?.globalBadges} globalBadgeText={data?.globalBadgeText} footerData={data?.footer} />
       </section>
     </div>
   );

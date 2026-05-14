@@ -36,11 +36,27 @@ export default function AdminHomepage() {
 
   async function handleSave() {
     setSaving(true);
-    await fetch("/api/admin/homepage", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(doc) });
-    await fetch("/api/revalidate?tag=homepage", { method: "POST" });
-    setSaving(false);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    try {
+      const res = await fetch("/api/admin/homepage", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(doc),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Failed to save");
+      }
+
+      await fetch("/api/revalidate?tag=homepage", { method: "POST" });
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    } catch (err: any) {
+      console.error("Save error:", err);
+      alert("Error saving: " + err.message);
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (loading) return (
@@ -1005,6 +1021,42 @@ export default function AdminHomepage() {
             <div>
               <label className={labelClass}>CTA Link (URL)</label>
               <input className={inputClass} value={doc.ctaSection?.ctaLink ?? ""} onChange={(e) => setField("ctaSection.ctaLink", e.target.value)} />
+            </div>
+          </div>
+        </div>
+        {/* Footer Configuration */}
+        <div className={sectionClass}>
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-100">
+              <Layout size={18} />
+            </div>
+            <h2 className="text-xl font-bold text-black font-Gilroy">Footer Configuration</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="md:col-span-2">
+              <label className={labelClass}>Follow Us Prefix Text</label>
+              <input className={inputClass} value={doc.footer?.followUsText ?? ""} onChange={(e) => setField("footer.followUsText", e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass}>Instagram URL</label>
+              <input className={inputClass} value={doc.footer?.instagram ?? ""} onChange={(e) => setField("footer.instagram", e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass}>LinkedIn URL</label>
+              <input className={inputClass} value={doc.footer?.linkedin ?? ""} onChange={(e) => setField("footer.linkedin", e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass}>Twitter / X URL</label>
+              <input className={inputClass} value={doc.footer?.twitter ?? ""} onChange={(e) => setField("footer.twitter", e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass}>Facebook URL</label>
+              <input className={inputClass} value={doc.footer?.facebook ?? ""} onChange={(e) => setField("footer.facebook", e.target.value)} />
+            </div>
+            <div>
+              <label className={labelClass}>YouTube URL</label>
+              <input className={inputClass} value={doc.footer?.youtube ?? ""} onChange={(e) => setField("footer.youtube", e.target.value)} />
             </div>
           </div>
         </div>
