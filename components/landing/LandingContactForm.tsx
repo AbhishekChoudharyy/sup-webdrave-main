@@ -260,7 +260,7 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
       initial={{ y: 40, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] as const }}
     >
       {children}
     </motion.div>

@@ -247,7 +247,7 @@ function FadeUp({
       transition={{
         duration: 0.6,
         delay,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.16, 1, 0.3, 1] as const,
       }}>
       {children}
     </motion.div>

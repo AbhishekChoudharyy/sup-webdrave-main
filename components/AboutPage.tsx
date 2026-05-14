@@ -42,7 +42,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
             >
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
@@ -57,7 +57,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
                 initial={{ scale: 0.9, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
               >
                 <Magnetic>
                   <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
@@ -109,7 +109,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.8 }}
             >
               <Magnetic strength={0.12}>
                 <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
@@ -124,7 +124,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
                 initial={{ scale: 0.9, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.8 }}
               >
                 <Magnetic strength={0.12}>
                   <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">

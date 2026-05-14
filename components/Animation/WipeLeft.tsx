@@ -23,7 +23,7 @@ export default function WipeLeft({
         transition={{
           duration,
           delay,
-          ease: [0.16, 1, 0.3, 1],
+          ease: [0.16, 1, 0.3, 1] as const,
         }}
         className="absolute inset-0 z-10"
       />
@@ -35,7 +35,7 @@ export default function WipeLeft({
         transition={{
           duration: duration * 0.75,
           delay: delay + 0.1,
-          ease: [0.16, 1, 0.3, 1],
+          ease: [0.16, 1, 0.3, 1] as const,
         }}
         className="relative z-0"
       >

@@ -80,7 +80,7 @@ function ServiceCard({
       viewport={{ once: true, amount: 0.3 }}
       transition={{
         duration: 0.7,
-        ease: [0.22, 1, 0.36, 1], // premium easing
+        ease: [0.22, 1, 0.36, 1] as const, // premium easing
         delay: Number(count) * 0.3,
       }}
     >
