@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import SwipeUp from "../Animation/SwipeUp";
 import { CountUpNumber } from "../Animation/CountUpNumber";
 
@@ -77,11 +78,12 @@ export default function FreshWhyUs({
                 </div>
 
                 {idx === 0 && (
-                  <div className="h-20 w-20 sm:h-32 sm:w-32 lg:h-40 lg:w-40 shrink-0 ml-4">
-                    <img 
+                  <div className="h-20 w-20 sm:h-32 sm:w-32 lg:h-40 lg:w-40 shrink-0 ml-4 relative">
+                    <Image 
                       src={image || "/images/landing/stat-icon.png"} 
                       alt="Stat Icon"
-                      className="w-full h-full object-contain drop-shadow-2xl"
+                      fill
+                      className="object-contain drop-shadow-2xl"
                     />
                   </div>
                 )}
@@ -93,3 +95,4 @@ export default function FreshWhyUs({
     </section>
   );
 }
+

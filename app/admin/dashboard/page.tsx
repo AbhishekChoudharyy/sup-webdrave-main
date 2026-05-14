@@ -151,14 +151,8 @@ export default function AdminDashboard() {
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-            <div className="w-16 h-16 rounded-2xl bg-white p-2 shadow-xl shadow-indigo-100/50 flex items-center justify-center border border-indigo-50 relative group-hover:rotate-2 transition-transform duration-500">
-              <NextImage 
-                src="/Final Logo.png" 
-                alt="Web Drave Logo" 
-                width={48} 
-                height={48} 
-                className="object-contain"
-              />
+            <div className="w-16 h-16 rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-100/50 flex items-center justify-center border border-indigo-50 relative group-hover:rotate-2 transition-transform duration-500 text-white font-bold text-2xl font-ClashDisplay">
+              WD
             </div>
             <div className="max-w-xl">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-1.5">

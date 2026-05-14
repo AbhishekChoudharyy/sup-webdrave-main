@@ -1,5 +1,4 @@
-"use client";
-
+import Image from "next/image";
 import React from "react";
 
 interface BlogContentProps {
@@ -63,12 +62,12 @@ const BlogContent = ({
             {(media1Src || section1Heading || section1Text) && (
                 <div className="mb-16 md:mb-24 block overflow-hidden">
                     {media1Src && (
-                        <div className="rounded-3xl md:float-left md:mr-10 md:mb-8 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.06)] w-full md:w-[45%]">
-                            <img
+                        <div className="relative aspect-video rounded-3xl md:float-left md:mr-10 md:mb-8 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.06)] w-full md:w-[45%]">
+                            <Image
                                 src={media1Src}
                                 alt="Blog illustration 1"
-                                className="w-full h-auto object-cover block"
-                                loading="lazy"
+                                fill
+                                className="object-cover"
                             />
                         </div>
                     )}
@@ -96,16 +95,17 @@ const BlogContent = ({
             {(media2Src || quoteText) && (
                 <section className="flex flex-col md:flex-row md:items-start gap-10 md:gap-16 mb-16 md:mb-24">
                     {media2Src && (
-                        <div className="rounded-3xl md:sticky md:top-32 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.06)] w-full max-w-full md:max-w-[340px] lg:max-w-[400px] xl:max-w-[480px] mx-auto md:mx-0 flex-shrink-0 self-start">
-                            <img
+                        <div className="relative aspect-[3/4] rounded-3xl md:sticky md:top-32 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.06)] w-full max-w-full md:max-w-[340px] lg:max-w-[400px] xl:max-w-[480px] mx-auto md:mx-0 flex-shrink-0 self-start">
+                            <Image
                                 src={media2Src}
                                 alt="Blog illustration 2"
-                                className="w-full h-auto object-cover block"
-                                loading="lazy"
+                                fill
+                                className="object-cover"
                             />
                         </div>
                     )}
                     {quoteText && (
+
                         <div className="flex-1 flex flex-col justify-center items-start md:pl-4">
                             <span className="text-5xl md:text-7xl text-primary font-heading opacity-40 mb-2">&ldquo;</span>
                             <p className="text-xl md:text-3xl font-medium text-foreground leading-snug italic font-heading break-words px-2 md:px-4 mb-4">

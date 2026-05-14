@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 import TextWithCross from "../small/TextWithCross";
 
 interface BlogHeroProps {
@@ -73,15 +73,16 @@ const BlogHero = ({
       </div>
 
       <div className="w-full lg:w-[50%] flex items-center justify-center order-1 lg:order-2">
-        <div className="relative w-full h-auto max-h-[50vh] md:max-h-[60vh] lg:max-h-[80vh] max-w-2xl rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.10)] bg-background group border-none">
+        <div className="relative w-full aspect-[4/3] max-h-[50vh] md:max-h-[60vh] lg:max-h-[80vh] max-w-2xl rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.10)] bg-background group border-none">
           {coverImage ? (
-            <img
+            <Image
               src={coverImage}
               alt={coverImageAlt || title}
-              className="w-full h-auto object-cover"
+              fill
+              className="object-cover"
             />
           ) : (
-            <div className="w-full h-[40vh] lg:h-[60vh] bg-secondary flex items-center justify-center text-foreground/50">
+            <div className="w-full h-full bg-secondary flex items-center justify-center text-foreground/50">
               <span className="font-bold tracking-widest uppercase">No Cover Image</span>
             </div>
           )}
@@ -91,5 +92,6 @@ const BlogHero = ({
     </section>
   );
 };
+
 
 export default BlogHero;

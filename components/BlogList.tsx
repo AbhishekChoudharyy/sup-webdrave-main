@@ -46,11 +46,11 @@ const BlogCard = ({ card }: BlogCardProps) => {
       <div className="p-5 sm:p-6 pb-0 w-full overflow-hidden bg-transparent">
         <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-sm relative">
           {coverImage ? (
-            <img
+            <Image
               src={coverImage}
               alt={title}
+              fill
               className="w-full h-full object-cover"
-              loading="lazy"
             />
           ) : (
             <div className="w-full h-full bg-secondary flex items-center justify-center text-center px-4">

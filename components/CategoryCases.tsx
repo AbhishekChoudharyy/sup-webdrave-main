@@ -129,11 +129,12 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
                   key={item._id || index}
                   className="w-auto! flex justify-center"
                 >
-                  <Link href={`/case-studies/${item.slug}`} className="block w-24 h-24 md:w-36 md:h-36 rounded-full bg-white flex items-center justify-center border border-gray-50 hover:border-primary transition-colors overflow-hidden p-4">
-                    <img
+                  <Link href={`/case-studies/${item.slug}`} className="block w-24 h-24 md:w-36 md:h-36 rounded-full bg-white flex items-center justify-center border border-gray-50 hover:border-primary transition-colors overflow-hidden p-4 relative">
+                    <Image
                       src={item.logoSrc}
                       alt={item.brandName}
-                      className="h-12 md:h-16 w-auto object-contain"
+                      fill
+                      className="object-contain p-4"
                     />
                   </Link>
                 </SwiperSlide>

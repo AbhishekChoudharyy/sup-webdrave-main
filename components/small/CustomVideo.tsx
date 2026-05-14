@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -119,8 +120,8 @@ export default function CustomVideo({
 
   const handleContainerClick = (e: React.MouseEvent) => {
     if (hideControls) {
-        togglePlay(e);
-        return;
+      togglePlay(e);
+      return;
     }; 
     if (!showControls && isPlaying) {
       setShowControls(true);
@@ -254,14 +255,16 @@ export default function CustomVideo({
             exit={{ opacity: 0 }}
             className="absolute inset-0 z-[5] pointer-events-none"
           >
-            <img 
+            <Image 
               src={poster} 
               alt="Thumbnail" 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
             />
           </motion.div>
         )}
       </AnimatePresence>
+
 
       {/* 2. SIMPLE FLOATING BUTTONS (When standard controls are hidden OR when video is paused) */}
       <AnimatePresence>
