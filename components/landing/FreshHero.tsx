@@ -240,23 +240,51 @@ export default function FreshHero({
     }
   };
 
+    const containerVariants = {
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: {
+          staggerChildren: 0.15,
+          delayChildren: 0.3,
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1]
+        }
+      }
+    };
+
+    const itemVariants = {
+      hidden: { opacity: 0, y: 20 },
+      visible: { 
+        opacity: 1, 
+        y: 0,
+        transition: {
+          duration: 1.2,
+          ease: [0.22, 1, 0.36, 1]
+        }
+      }
+    };
+
   return (
     <div className="relative bg-white overflow-hidden">
       <BackgroundLines>
-        <section className="relative">
+        <motion.section 
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="relative"
+        >
           {/* Neon Gradient Glow Background */}
           <div className="absolute top-[20%] left-[10%] w-[50%] h-[50%] bg-primary/20 blur-[150px] rounded-full pointer-events-none z-0" />
           <div className="absolute bottom-[10%] right-[10%] w-[40%] h-[40%] bg-primary-2/20 blur-[130px] rounded-full pointer-events-none z-0" />
           <div className="absolute top-[40%] left-[40%] w-[30%] h-[30%] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
           <div className="flex flex-col lg:flex-row items-center justify-between px-6 md:px-16 lg:px-12 lg:min-h-[80vh] min-h-[70vh] relative z-10 pt-6 md:pt-12 lg:pt-[140px]">
-            {/* LEFT MEDIA - HIDDEN ON MOBILE */}
-            <div className="hidden lg:flex flex-col w-[20%] items-center justify-center">
+            <motion.div
+                variants={itemVariants}
+                className="hidden lg:flex flex-col w-[20%] items-center justify-center">
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}>
+                variants={itemVariants}>
                 <Magnetic strength={0.1}>
                   <div className="p-1 border border-primary/70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                     <MediaCarousel 
@@ -266,6 +294,7 @@ export default function FreshHero({
                       defaultAlt="Left Media Top" 
                       autoPlay={autoPlay}
                       hideControls={hideControls}
+                      priority={true}
                     />
                     <div className="absolute top-10 -left-6">
                       <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
@@ -281,10 +310,7 @@ export default function FreshHero({
 
               {/* Media 3 - Bottom Left */}
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
+                variants={itemVariants}
                 className="mt-12"
               >
                 <Magnetic>
@@ -300,10 +326,12 @@ export default function FreshHero({
                   </div>
                 </Magnetic>
               </motion.div>
-            </div>
+            </motion.div>
 
             {/* 2. CENTER CONTENT (60%) */}
-            <div className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
+            <motion.div 
+              variants={itemVariants}
+              className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
               <WipeLeft delay={0.2}>
                 <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 md:gap-3 lg:gap-4 w-full px-4 lg:px-4 py-2">
                   <h3 className="font-Gilroy font-medium text-xs sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
@@ -425,15 +453,14 @@ export default function FreshHero({
                   />
                 </motion.div>
               </div>
-            </div>
+            </motion.div>
 
             {/* 3. RIGHT MEDIA (20%) */}
-            <div className="hidden lg:flex flex-col w-[20%] items-center justify-center">
+            <motion.div 
+              variants={itemVariants}
+              className="hidden lg:flex flex-col w-[20%] items-center justify-center">
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}>
+                variants={itemVariants}>
                 <Magnetic strength={0.12}>
                   <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                     <MediaCarousel 
@@ -443,6 +470,7 @@ export default function FreshHero({
                       defaultAlt="Right Media Top" 
                       autoPlay={autoPlay}
                       hideControls={hideControls}
+                      priority={true}
                     />
                     <div className="absolute top-10 -right-6 scale-x-[-1]">
                       <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
@@ -458,10 +486,7 @@ export default function FreshHero({
 
               {/* Media 4 - Bottom Right */}
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 1.0 }}
+                variants={itemVariants}
                 className="mt-12"
               >
                 <Magnetic strength={0.12}>
@@ -477,9 +502,9 @@ export default function FreshHero({
                   </div>
                 </Magnetic>
               </motion.div>
-            </div>
+            </motion.div>
           </div>
-        </section>
+        </motion.section>
       </BackgroundLines>
     </div>
   );

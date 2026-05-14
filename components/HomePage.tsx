@@ -23,22 +23,47 @@ const HomePage = ({
   globalBadgeText?: string;
   globalBadges?: any[];
 }) => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.3,
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
-    <section className="max-h-svh w-full overflow-hidden relative">
+    <motion.section 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="max-h-svh w-full overflow-hidden relative"
+    >
       <div className="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 min-h-[90vh]">
         
         {/* LEFT MEDIA - HIDDEN ON MOBILE */}
-        <div className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
+        <motion.div 
+          variants={itemVariants}
+          className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
           <div className=" -translate-x-10">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{
-                duration: 0.6,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.5,
-              }}>
+              variants={itemVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -46,6 +71,7 @@ const HomePage = ({
                     defaultImg="/images/homepage/first.png"
                     defaultAlt="Left Media"
                     layout={data.media1Layout || "vertical"}
+                    priority={true}
                   />
                   {/* Decorative SVG */}
                   <div className="absolute top-10 -left-6">
@@ -76,14 +102,7 @@ const HomePage = ({
           <div className="flex gap-10">
   <div className="translate-x-5">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{
-                duration: 0.6,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.5,
-              }}>
+              variants={itemVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -120,14 +139,7 @@ const HomePage = ({
           </div>
           <div className="translate-x-5">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{
-                duration: 0.6,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.5,
-              }}>
+              variants={itemVariants}>
               <Magnetic>
                 <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
                   <MediaCarousel
@@ -164,10 +176,12 @@ const HomePage = ({
           </div>
           </div>
         
-        </div>
+        </motion.div>
 
         {/* CENTER CONTENT */}
-        <div className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-24 justify-center items-center text-center">
+        <motion.div 
+          variants={itemVariants}
+          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-24 justify-center items-center text-center">
           <WipeLeft delay={0.2}>
             <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
               <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
@@ -286,20 +300,15 @@ const HomePage = ({
               </div>
             </div>
           </WipeLeft>
-        </div>
+        </motion.div>
 
         {/* RIGHT MEDIA - HIDDEN ON MOBILE */}
-          <div className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
+          <motion.div 
+            variants={itemVariants}
+            className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
         <div className=" translate-x-10">
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: 0.6,
-              ease: [0.22, 1, 0.36, 1],
-              delay: 0.8,
-            }}>
+            variants={itemVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel
@@ -307,6 +316,7 @@ const HomePage = ({
                   defaultImg="/images/homepage/second.png"
                   defaultAlt="Right Media"
                   layout={data.media2Layout || "vertical"}
+                  priority={true}
                 />
                 {/* Decorative SVG */}
                 <div className="absolute top-10 -right-6 scale-x-[-1]">
@@ -339,14 +349,7 @@ const HomePage = ({
         
         <div className=" ">
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: 0.6,
-              ease: [0.22, 1, 0.36, 1],
-              delay: 0.8,
-            }}>
+            variants={itemVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel
@@ -383,14 +386,7 @@ const HomePage = ({
         </div>
          <div className=" ">
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: 0.6,
-              ease: [0.22, 1, 0.36, 1],
-              delay: 0.8,
-            }}>
+            variants={itemVariants}>
             <Magnetic strength={0.12}>
               <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
                 <MediaCarousel
@@ -426,9 +422,9 @@ const HomePage = ({
           </motion.div>
         </div>
         </div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Dot, Menu, X, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import Button from "./Animation/Button";
+import { motion } from "framer-motion";
 
 const getNavLinks = (services: any[]) => [
   { label: "Home", href: "/", key: "home" },
@@ -61,7 +62,10 @@ export default function NavbarClient({
   };
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-300 ${
         atTop ? "mx-5" : "mx-0"
       }`}
@@ -195,6 +199,6 @@ export default function NavbarClient({
           </ul>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }
