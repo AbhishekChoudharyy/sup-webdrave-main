@@ -3,7 +3,7 @@
 import React from "react";
 import SwipeUp from "@/components/Animation/SwipeUp";
 import WipeLeft from "@/components/Animation/WipeLeft";
-import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface LandingHeroProps {
   headline: string;
@@ -18,8 +18,36 @@ export default function LandingHero({ headline, subtext, ctaPrimary, ctaSecondar
     document.getElementById("contact-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
-    <div className="min-h-[90vh] relative flex flex-col pt-16 sm:pt-20 justify-center items-center px-4 sm:px-6">
+    <motion.div 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="min-h-[90vh] relative flex flex-col pt-16 sm:pt-20 justify-center items-center px-4 sm:px-6"
+    >
       {/* Badge */}
       <SwipeUp delay={0.1}>
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/40 bg-primary/5 mb-8">
@@ -67,6 +95,6 @@ export default function LandingHero({ headline, subtext, ctaPrimary, ctaSecondar
           )}
         </div>
       </WipeLeft>
-    </div>
+    </motion.div>
   );
 }

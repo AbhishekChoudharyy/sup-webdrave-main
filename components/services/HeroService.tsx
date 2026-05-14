@@ -89,19 +89,51 @@ const HeroService = ({ service }: { service?: any }) => {
 
 
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
-    <div ref={containerRef} className="h-screen relative flex flex-col pt-10 justify-center items-center">
+    <motion.div 
+      ref={containerRef} 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="h-screen relative flex flex-col pt-10 justify-center items-center"
+    >
       {/* 1 */}
-      <div className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-35 left-30 z-20">
+      <motion.div 
+        variants={itemVariants}
+        className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-35 left-30 z-20">
         <Magnetic>
           <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl ">
-            <MediaCarousel
-              mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
-              defaultImg="/images/homepage/first.png"
-              defaultAlt="Left Media"
-              layout={service?.imageLayout || "vertical"}
-              className={service?.imageLayout === 'rectangle' ? 'w-52' : 'w-32'}
-            />
+              <MediaCarousel
+                mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
+                defaultImg="/images/homepage/first.png"
+                defaultAlt="Left Media"
+                layout={service?.imageLayout || "vertical"}
+                className={service?.imageLayout === 'rectangle' ? 'w-52' : 'w-32'}
+                priority={true}
+              />
             <div className="absolute top-10 -left-4">
               <svg
                 width="35"
@@ -141,10 +173,12 @@ const HeroService = ({ service }: { service?: any }) => {
             </div>
           </div>
         </Magnetic>
-      </div>
+      </motion.div>
 
       {/* 2 */}
-      <div className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-100 left-30 z-20">
+      <motion.div 
+        variants={itemVariants}
+        className="hidden -rotate-6 lg:flex -translate-x-10 absolute top-100 left-30 z-20">
         <Magnetic>
           <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl ">
             <MediaCarousel
@@ -193,11 +227,13 @@ const HeroService = ({ service }: { service?: any }) => {
             </div>
           </div>
         </Magnetic>
-      </div>
+      </motion.div>
 
       
       {/* 3 */}
-      <div className="hidden lg:flex absolute translate-x-10 top-35 rotate-6 right-30 z-10">
+      <motion.div 
+        variants={itemVariants}
+        className="hidden lg:flex absolute translate-x-10 top-35 rotate-6 right-30 z-10">
         <Magnetic>
           <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl ">
             <MediaCarousel
@@ -246,10 +282,12 @@ const HeroService = ({ service }: { service?: any }) => {
             </div>
           </div>
         </Magnetic>
-      </div>
+      </motion.div>
 
       {/* 4 */}
-      <div className="hidden lg:flex absolute -translate-x-2 top-100 rotate-6 right-30 z-10">
+      <motion.div 
+        variants={itemVariants}
+        className="hidden lg:flex absolute -translate-x-2 top-100 rotate-6 right-30 z-10">
         <Magnetic>
           <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl ">
             <MediaCarousel
@@ -298,7 +336,7 @@ const HeroService = ({ service }: { service?: any }) => {
             </div>
           </div>
         </Magnetic>
-      </div>
+      </motion.div>
 
 
       {/* Animated Looping Headings */}
@@ -400,7 +438,7 @@ const HeroService = ({ service }: { service?: any }) => {
           </div>
         </WipeLeft>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -12,6 +12,8 @@ import SwipeUp from "../Animation/SwipeUp";
 import { CountUpNumber } from "../Animation/CountUpNumber";
 import CustomVideo from "../small/CustomVideo";
 
+import { motion } from "framer-motion";
+
 interface MediaItem {
   type: "image" | "video";
   src: string;
@@ -78,17 +80,48 @@ const Hero = ({
 
     return normalized;
   };
-  return (
-    <section className="py-24">
-      <SwipeUp delay={0.2}>
-        <p className="text-center font-Gilroy text-xs md:text-sm">
-          {brandtype}
-        </p>
 
-        <h2 className="text-center text-3xl md:text-5xl font-heading mb-4 lg:mb-8">
-          {brandName}
-        </h2>
-      </SwipeUp>
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  return (
+    <motion.section 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="py-24"
+    >
+      <motion.div variants={itemVariants}>
+        <SwipeUp delay={0.2}>
+          <p className="text-center font-Gilroy text-xs md:text-sm">
+            {brandtype}
+          </p>
+
+          <h2 className="text-center text-3xl md:text-5xl font-heading mb-4 lg:mb-8">
+            {brandName}
+          </h2>
+        </SwipeUp>
+      </motion.div>
 
       <div className="relative -z-10 w-screen mx-0 h-full">
         <div className="absolute inset-x-0 mt-10">
@@ -191,7 +224,9 @@ const Hero = ({
         </div>
       </div>
 
-      <div className="grid max-w-7xl mx-auto grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+      <motion.div 
+        variants={itemVariants}
+        className="grid max-w-7xl mx-auto grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
         {/* LEFT CARD */}
         <div className="rounded-3xl border border-lime-300 p-8 bg-[#F7F7F7]">
           <div>
@@ -289,8 +324,8 @@ const Hero = ({
             <div className="h-4"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

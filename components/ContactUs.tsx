@@ -83,10 +83,39 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
     );
   }
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
-    <section id="contact-section" className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-20 sm:pt-20 lg:py-24">
+    <motion.section 
+      id="contact-section" 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-20 sm:pt-20 lg:py-24"
+    >
       {/* Section Label */}
-      <div className="flex gap-1 items-center">
+      <motion.div variants={itemVariants} className="flex gap-1 items-center">
         <SwipeUp delay={0.2}>
           <span className="font-HelveticaNowText text-xs text-number">{sectionNumber}</span>
         </SwipeUp>
@@ -96,11 +125,11 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
             Contact Us
           </p>
         </SwipeUp>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
         {/* LEFT SIDE */}
-        <div>
+        <motion.div variants={itemVariants}>
           <div className="flex flex-col">
             <SwipeUp delay={0.3}>
               <h3 className="text-foreground font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mt-2">
@@ -132,7 +161,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           <WipeLeft delay={0.2}>
             <Button text={data?.ctaText || "Schedule a Call on Calendly"} href={data?.ctaLink || "/contact-us"} />
           </WipeLeft>
-        </div>
+        </motion.div>
 
         {/* RIGHT FORM */}
         <FadeUp delay={0.3}>
@@ -165,7 +194,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           </form>
         </FadeUp>
       </div>
-    </section>
+    </motion.section>
   );
 }
 

@@ -3,6 +3,7 @@
 import React from "react";
 import SwipeUp from "../Animation/SwipeUp";
 import BackgroundLines from "../small/BackgroundLines";
+import { motion } from "framer-motion";
 
 interface MockupHeroProps {
   data?: any;
@@ -36,13 +37,41 @@ export default function MockupHero({
     document.getElementById(selector)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
     <div className="relative bg-white overflow-hidden pt-24 pb-12 lg:pt-32 lg:pb-24">
       {/* Decorative Glows */}
       <div className="absolute top-[20%] left-[10%] w-[40%] h-[40%] bg-slate-100 blur-[120px] rounded-full pointer-events-none z-0" />
       
       <BackgroundLines>
-        <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center">
+        <motion.section 
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center"
+        >
           
           {/* Badge */}
           <SwipeUp delay={0.1}>
@@ -174,7 +203,7 @@ export default function MockupHero({
             </div>
           </SwipeUp>
 
-        </section>
+        </motion.section>
       </BackgroundLines>
     </div>
   );

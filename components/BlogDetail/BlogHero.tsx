@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import TextWithCross from "../small/TextWithCross";
+import { motion } from "framer-motion";
 
 interface BlogHeroProps {
   titleLine1: string;
@@ -28,10 +29,40 @@ const BlogHero = ({
   coverImage,
   coverImageAlt,
 }: BlogHeroProps) => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
   return (
-    <section className="min-h-[60vh] lg:min-h-[70vh] flex flex-col lg:flex-row items-center justify-center pt-32 pb-10 w-full relative max-w-7xl mx-auto px-5 sm:px-8 gap-10 lg:gap-16">
+    <motion.section 
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="min-h-[60vh] lg:min-h-[70vh] flex flex-col lg:flex-row items-center justify-center pt-32 pb-10 w-full relative max-w-7xl mx-auto px-5 sm:px-8 gap-10 lg:gap-16"
+    >
       {/* LEFT: Meta, Title, Author */}
-      <div className="flex flex-col items-start justify-center w-full lg:w-[50%] z-10 order-2 lg:order-1">
+      <motion.div 
+        variants={itemVariants}
+        className="flex flex-col items-start justify-center w-full lg:w-[50%] z-10 order-2 lg:order-1">
         {/* Meta info above title */}
         <div className="flex flex-wrap items-center gap-3 mb-6 text-[10px] md:text-sm font-bold text-gray-500 uppercase tracking-widest">
           <span className="text-primary-2 px-3 py-1 bg-primary-2/10 rounded-full">{category || "Insights"}</span>
@@ -70,9 +101,11 @@ const BlogHero = ({
             <span className="text-sm lg:text-base text-foreground/70 font-medium">{author || "SUP Team"}</span>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="w-full lg:w-[50%] flex items-center justify-center order-1 lg:order-2">
+      <motion.div 
+        variants={itemVariants}
+        className="w-full lg:w-[50%] flex items-center justify-center order-1 lg:order-2">
         <div className="relative w-full aspect-[4/3] max-h-[50vh] md:max-h-[60vh] lg:max-h-[80vh] max-w-2xl rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.10)] bg-background group border-none">
           {coverImage ? (
             <Image
@@ -89,8 +122,8 @@ const BlogHero = ({
           )}
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 
