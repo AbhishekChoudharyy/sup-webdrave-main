@@ -249,7 +249,7 @@ export default function FreshHero({
           <div className="absolute bottom-[10%] right-[10%] w-[40%] h-[40%] bg-primary-2/20 blur-[130px] rounded-full pointer-events-none z-0" />
           <div className="absolute top-[40%] left-[40%] w-[30%] h-[30%] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
-          <div className="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 lg:min-h-[80vh] min-h-[70vh] relative z-10 pt-6 lg:pt-[140px]">
+          <div className="flex flex-col lg:flex-row items-center justify-between px-6 md:px-16 lg:px-12 lg:min-h-[80vh] min-h-[70vh] relative z-10 pt-6 md:pt-12 lg:pt-[140px]">
             {/* LEFT MEDIA - HIDDEN ON MOBILE */}
             <div className="hidden lg:flex flex-col w-[20%] items-center justify-center">
               <motion.div
@@ -305,7 +305,7 @@ export default function FreshHero({
             {/* 2. CENTER CONTENT (60%) */}
             <div className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
               <WipeLeft delay={0.2}>
-                <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 sm:gap-4 w-full px-4 lg:px-4 py-2">
+                <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 md:gap-3 lg:gap-4 w-full px-4 lg:px-4 py-2">
                   <h3 className="font-Gilroy font-medium text-xs sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
                     {globalBadgeText || data?.badge || "Experts in"}
                   </h3>

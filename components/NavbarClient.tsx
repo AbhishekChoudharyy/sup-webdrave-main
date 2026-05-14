@@ -73,7 +73,7 @@ export default function NavbarClient({
         </Link>
 
         {/* DESKTOP NAV */}
-        <ul className="hidden md:flex items-center gap-12 font-Gilroy">
+        <ul className="hidden lg:flex items-center gap-8 xl:gap-12 font-Gilroy">
           {navLinks.map((link) =>
             !link.dropdown ? (
               <li key={link.key}>
@@ -138,19 +138,19 @@ export default function NavbarClient({
         </ul>
 
         {/* DESKTOP CTA */}
-        <div className="hidden md:flex">
+        <div className="hidden lg:flex">
           <Button text="Contact Us" href="/contact-us" className="" />
         </div>
 
         {/* MOBILE TOGGLE */}
-        <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+        <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X /> : <Menu />}
         </button>
       </nav>
 
       {/* MOBILE MENU */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background px-6 py-6">
+        <div className="lg:hidden border-t border-border bg-background px-6 py-6">
           <ul className="flex flex-col gap-5 font-Gilroy">
             {navLinks.map((link) =>
               !link.dropdown ? (

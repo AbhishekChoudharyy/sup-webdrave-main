@@ -16,7 +16,7 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
     <section
       key={pathname}
       id="founder-section"
-      className="relative w-full px-4 md:px-10 py-16 max-w-[94vw] mx-auto"
+      className="relative w-full px-4 md:px-16 lg:px-10 py-16 max-w-[94vw] mx-auto"
     >
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:justify-between gap-6 mb-12">
@@ -45,7 +45,7 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
       </div>
 
       {/* FOUNDERS GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
         {displayFounders.map((founder, i) => (
           <div key={founder.name} className="flex flex-col lg:flex-row lg:gap-8 items-start">
             <div className="relative w-full lg:w-1/2 aspect-square overflow-hidden rounded-[2rem] bg-gray-100 mb-6 lg:mb-0 border-violet-100 shadow-sm transition-all duration-700 hover:shadow-xl group flex-shrink-0">
@@ -67,7 +67,7 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
 
             <div className="flex flex-col w-full">
               <div className="flex justify-between items-end mb-2">
-                <h4 className="text-3xl lg:text-4xl font-heading leading-tight transition-colors duration-500 hover:text-primary">
+                <h4 className="text-3xl md:text-4xl lg:text-4xl font-heading leading-tight transition-colors duration-500 hover:text-primary">
                   <span className="text-transparent stroke-text text-xl lg:text-2xl">0{i + 1}</span>
                   <br />
                   {founder.name}

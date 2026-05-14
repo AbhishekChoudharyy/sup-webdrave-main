@@ -203,7 +203,7 @@ const Hero = ({
             </SwipeUp>
           </div>
 
-          <div className="grid lg:grid-cols-2 mb-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 mb-4 gap-4">
             <div className="rounded-2xl bg-white p-4 md:p-6 shadow-sm">
               <p className="text-3xl md:text-5xl font-Gilroy font-bold">
                 <CountUpNumber value={card1Number} />
@@ -227,7 +227,7 @@ const Hero = ({
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-4">
             <div className="flex flex-col gap-2 rounded-2xl bg-primary px-4 md:px-6 py-3">
               <SwipeUp delay={0.2}>
                 <p className="text-xs md:text-sm font-Gilroy text-[#373737]">
