@@ -57,11 +57,11 @@ export default function FreshWhyUs({
           </div>
 
           {/* Stats Right — Bento Layout for Mobile */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 lg:pt-10">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-6 sm:gap-8 lg:pt-10">
             {stats.map((stat, idx) => (
               <div 
                 key={idx} 
-                className={`flex items-start justify-between min-h-[160px] sm:min-h-[200px] p-6 lg:p-10 rounded-3xl bg-white border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-primary/20 group animate-in fade-in slide-in-from-bottom-4 ${
+                className={`flex items-start justify-between min-h-[160px] sm:min-h-[200px] p-6 lg:p-10 rounded-[2rem] bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.05),-10px_-10px_30px_rgba(255,255,255,1)] border border-white/50 transition-all duration-500 hover:shadow-[15px_15px_40px_rgba(0,0,0,0.08),-15px_-15px_40px_rgba(255,255,255,1)] group animate-in fade-in slide-in-from-bottom-4 ${
                   idx === 0 ? "col-span-2 flex-row" : "col-span-1 flex-col"
                 }`}
               >
@@ -78,13 +78,12 @@ export default function FreshWhyUs({
                 </div>
 
                 {idx === 0 && (
-                  <div className="h-20 w-20 sm:h-32 sm:w-32 lg:h-40 lg:w-40 shrink-0 ml-4 relative">
+                  <div className="h-24 w-24 sm:h-36 sm:w-36 lg:h-44 lg:w-44 shrink-0 ml-4 relative bg-white rounded-2xl shadow-[8px_8px_20px_rgba(0,0,0,0.05),-8px_-8px_20px_rgba(255,255,255,1)] border border-white overflow-hidden">
                     <Image 
                       src={image || "/images/landing/stat-icon.png"} 
                       alt="Stat Icon"
                       fill
-                      sizes="(max-width: 640px) 80px, (max-width: 1024px) 128px, 160px"
-                      className="object-contain drop-shadow-2xl"
+                      className="object-cover"
                     />
                   </div>
                 )}
