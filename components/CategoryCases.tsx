@@ -87,7 +87,7 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
       </h3>
 
       {/* Categories */}
-      <div className="mt-8 md:mt-10  flex flex-wrap justify-center gap-2 md:gap-3 max-w-7xl">
+      <div className="mt-8 md:mt-10  flex flex-wrap justify-center gap-2 md:gap-3 max-w-5xl">
         {availableCategories.map((cat) => (
           <button
             key={cat}
@@ -117,7 +117,7 @@ const CategoryCases = ({ caseStudies, sectionNumber = "01" }: { caseStudies: any
               disableOnInteraction: false,
             }}
             speed={6000}
-            className="pb-8 max-w-7xl"
+            className="pb-8 max-w-5xl"
           >
             {caseStudies
               .filter(c => c.category === activeCategory)

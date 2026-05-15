@@ -11,7 +11,12 @@ import SwipeUp from "./Animation/SwipeUp";
 
 const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
   const cardsList = caseStudies?.length > 0 ? caseStudies : cards;
+  const [activeFilter, setActiveFilter] = useState("All");
   const [isMobile, setIsMobile] = useState(true);
+
+  const filteredCards = cardsList.filter((card: any) => 
+    activeFilter === "All" || card.serviceName?.toUpperCase() === activeFilter.toUpperCase()
+  );
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -33,8 +38,30 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
           At Our <span className=" text-background px-2 bg-primary">Work</span>
         </h3>
       </SwipeUp>
-      <div className="relative pt-10 w-full overflow-hidden">
-        <div className="absolute inset-x-0 mt-10">
+
+      {/* Filter UI - Desktop Only */}
+      <div className="hidden sm:flex flex-col items-center gap-3 mt-10 z-20">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 font-Gilroy font-bold">
+          Select Category
+        </span>
+        <div className="flex gap-3 p-2 bg-background/50 backdrop-blur-xl rounded-xl border border-primary/10 shadow-lg">
+          {["All", "UGC", "SMM"].map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`px-8 py-2.5 rounded-lg font-Gilroy text-sm transition-all duration-200 ${
+                activeFilter === filter
+                  ? "bg-primary text-black font-bold border-b-[4px] border-[#8ec93c] shadow-lg -translate-y-1 active:border-b-0 active:translate-y-0"
+                  : "text-foreground/60 hover:text-foreground hover:bg-white/5"
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="relative pt-10 pb-20 w-full overflow-hidden">
+        <div className="absolute inset-x-0 mt-40 z-0">
           <svg
             width="100%"
             height="100%"
@@ -136,7 +163,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
 
         <Swiper
           modules={[Scrollbar, EffectCoverflow]}
-          key={isMobile ? "mobile" : "desktop"}
+          key={`${isMobile ? "mobile" : "desktop"}-${activeFilter}`}
           effect={isMobile ? "slide" : "coverflow"}
           centeredSlides
           grabCursor
@@ -152,7 +179,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
           }}
           breakpoints={{
             768: {
-              slidesPerView: 1.4,
+              slidesPerView: 1.1,
               coverflowEffect: {
                 rotate: -20,
                 stretch: 0.8,
@@ -162,13 +189,35 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
               },
             },
           }}
-          className="w-full max-w-7xl mx-auto">
-          {cardsList.map((card: any, index: number) => (
-            <SwiperSlide key={index}>
+          className="w-full max-w-5xl mx-auto relative z-10">
+          {filteredCards.map((card: any, index: number) => (
+            <SwiperSlide key={`${activeFilter}-${index}`}>
               <CaseStudyCard card={card} />
             </SwiperSlide>
           ))}
         </Swiper>
+      </div>
+
+      {/* Filter UI - Mobile Only */}
+      <div className="flex sm:hidden flex-col items-center gap-3 mt-8 z-20">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 font-Gilroy font-bold">
+          Select Category
+        </span>
+        <div className="flex gap-2.5 p-2 bg-background/50 backdrop-blur-xl rounded-xl border border-primary/10 shadow-lg">
+          {["All", "UGC", "SMM"].map((filter) => (
+            <button
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`px-6 py-2 rounded-lg font-Gilroy text-xs transition-all duration-200 ${
+                activeFilter === filter
+                  ? "bg-primary text-black font-bold border-b-[4px] border-[#8ec93c] shadow-lg -translate-y-0.5 active:border-b-0 active:translate-y-0"
+                  : "text-foreground/60 hover:text-foreground"
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

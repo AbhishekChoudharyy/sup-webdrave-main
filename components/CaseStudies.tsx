@@ -293,7 +293,7 @@ export function CaseStudyCard(card: CaseStudyCardProps) {
   } = card.card;
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto px-2 sm:px-0">
+    <div className="relative w-full max-w-4xl mx-auto px-2 sm:px-0">
       <div className="flex flex-row bg-[#F7F7F799] gap-4 sm:gap-10 rounded-3xl backdrop-blur-2xl p-4 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.08)] items-stretch">
         {/* LEFT */}
         <div className="flex flex-col w-[60%] lg:w-[70%] justify-between py-1 sm:py-0">
