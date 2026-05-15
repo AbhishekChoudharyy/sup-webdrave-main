@@ -375,7 +375,7 @@ const HeroService = ({ service }: { service?: any }) => {
         </SwipeUp>
 
         {/* MOBILE FLOATING MEDIA - BELOW DESCRIPTION */}
-        <div className="lg:hidden flex justify-center items-center gap-6 mt-8">
+        <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 0.95, opacity: 1, rotate: -8 }}

@@ -191,10 +191,10 @@ const HomePage = ({
         {/* CENTER CONTENT */}
         <motion.div 
           variants={mediaVariants}
-          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-24 justify-center items-center text-center">
+          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-24 lg:mt-32 justify-center items-center text-center">
           <WipeLeft delay={0.2}>
-            <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
-              <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
+            <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2 mb-4 lg:mb-6">
+              <h3 className="font-Gilroy font-medium text-[10px] sm:text-base whitespace-nowrap flex items-center h-6 sm:h-10">
                 {globalBadgeText || data?.badge || "Experts in"}
               </h3>
               {(globalBadges && globalBadges.length > 0
@@ -214,7 +214,7 @@ const HomePage = ({
                       alt={b.imageAlt || "Badge Image"}
                       width={60}
                       height={40}
-                      className="h-7 sm:h-9 w-auto object-contain shrink-0"
+                      className="h-5 sm:h-9 w-auto object-contain shrink-0"
                     />
                   ),
               )}
@@ -247,7 +247,7 @@ const HomePage = ({
           </SwipeUp>
 
           {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
-          <div className="lg:hidden flex justify-center items-center gap-6 mt-[15px]">
+          <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
@@ -276,7 +276,7 @@ const HomePage = ({
 
           <WipeLeft delay={0.2}>
             <div
-              className="flex justify-center items-center cursor-pointer group my-10"
+              className="flex justify-center items-center cursor-pointer group mt-16 mb-10"
               onClick={() =>
                 (window.location.href = data.ctaLink || "/contact-us")
               }>
