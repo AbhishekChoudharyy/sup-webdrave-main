@@ -160,7 +160,7 @@ const ServiceReelGrid = ({
             return (
               <SwiperSlide
                 key={index}
-                className="w-45! sm:w-55! md:w-65! flex items-center"
+                className="w-40! sm:w-48! md:w-56! flex items-center"
               >
                 <div className="phone-card w-full aspect-9/16 flex items-center justify-center overflow-hidden rounded-xl bg-gray-100 shadow-2xl">
                   {mediaItem.type === 'image' ? (

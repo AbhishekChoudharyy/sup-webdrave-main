@@ -131,7 +131,7 @@ const HeroService = ({ service }: { service?: any }) => {
                 defaultImg="/images/homepage/first.png"
                 defaultAlt="Left Media"
                 layout={service?.imageLayout || "vertical"}
-                className={service?.imageLayout === 'rectangle' ? 'w-52' : 'w-32'}
+                className={service?.imageLayout === 'rectangle' ? 'w-44' : 'w-28'}
                 priority={true}
               />
             <div className="absolute top-10 -left-4">
@@ -186,7 +186,7 @@ const HeroService = ({ service }: { service?: any }) => {
               defaultImg="/images/homepage/third.png"
               defaultAlt="Left Media"
               layout={service?.image3Layout || "rectangle"}
-              className={service?.image3Layout === 'rectangle' ? 'w-52' : 'w-32'}
+              className={service?.image3Layout === 'rectangle' ? 'w-44' : 'w-28'}
             />
             <div className="absolute top-10 -left-4">
               <svg
@@ -241,7 +241,7 @@ const HeroService = ({ service }: { service?: any }) => {
               defaultImg="/images/homepage/second.png"
               defaultAlt="Right Media"
               layout={service?.image2Layout || "vertical"}
-              className={service?.image2Layout === 'rectangle' ? 'w-52' : 'w-32'}
+              className={service?.image2Layout === 'rectangle' ? 'w-44' : 'w-28'}
             />
             <div className="absolute top-10 -left-4">
               <svg
@@ -295,7 +295,7 @@ const HeroService = ({ service }: { service?: any }) => {
               defaultImg="/images/homepage/fourth.png"
               defaultAlt="Right Media"
               layout={service?.image4Layout || "vertical"}
-              className={service?.image4Layout === 'rectangle' ? 'w-52' : 'w-32'}
+              className={service?.image4Layout === 'rectangle' ? 'w-44' : 'w-28'}
             />
             <div className="absolute top-10 -left-4">
               <svg

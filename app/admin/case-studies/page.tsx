@@ -159,21 +159,27 @@ export default function AdminCaseStudies() {
           <SortableList
             items={items.filter(i => filter === "All" || i.serviceName?.toUpperCase() === filter.toUpperCase())}
             onChange={(ordered) => { 
-              // When filtered, we only update the subset in the main items list
+              // When filtered, we need to map the new order of filtered items 
+              // back to the original positions they held in the full list.
+              const filteredIndices = items
+                .map((item, idx) => (filter === "All" || item.serviceName?.toUpperCase() === filter.toUpperCase() ? idx : -1))
+                .filter(idx => idx !== -1);
+              
               const newItems = [...items];
-              ordered.forEach((item, index) => {
-                const globalIndex = items.findIndex(i => i._id === item._id);
-                if (globalIndex !== -1) {
-                  newItems[globalIndex] = item;
-                }
+              ordered.forEach((item, i) => {
+                newItems[filteredIndices[i]] = item;
               });
+              
               setItems(newItems); 
               saveOrder(newItems); 
             }}
-            renderItem={(item) => (
+            renderItem={(item, { attributes, listeners }) => (
               <div key={item._id} className="group flex flex-col md:flex-row md:items-center justify-between p-5 bg-white border border-transparent hover:bg-gray-50/50 hover:border-gray-100 rounded-3xl transition-all duration-300 mb-2 last:mb-0 w-full">
                 <div className="flex items-center gap-6">
-                  <div className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-300 hover:text-black">
+                  <div 
+                    {...attributes} {...listeners}
+                    className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-300 hover:text-black"
+                  >
                     <GripVertical size={20} />
                   </div>
                   

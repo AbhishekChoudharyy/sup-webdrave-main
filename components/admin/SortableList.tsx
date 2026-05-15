@@ -18,32 +18,25 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical } from "lucide-react";
 
 interface Props<T extends { _id?: string; id?: string }> {
   items: T[];
   onChange: (items: T[]) => void;
-  renderItem: (item: T, index: number) => React.ReactNode;
+  renderItem: (item: T, sortableProps: any) => React.ReactNode;
 }
 
-function SortableItem({ id, children }: { id: string; children: React.ReactNode }) {
+function SortableItem({ id, children, renderItem, item }: { id: string; children?: React.ReactNode; renderItem: any; item: any }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    zIndex: isDragging ? 10 : 1,
+    position: 'relative' as const,
   };
+
   return (
-    <div ref={setNodeRef} style={style} className="flex items-start gap-2">
-      <button
-        type="button"
-        className="mt-3 text-gray-500 hover:text-gray-300 cursor-grab active:cursor-grabbing touch-none"
-        {...attributes}
-        {...listeners}
-      >
-        <GripVertical size={16} />
-      </button>
-      <div className="flex-1">{children}</div>
+    <div ref={setNodeRef} style={style}>
+      {renderItem(item, { attributes, listeners, isDragging })}
     </div>
   );
 }
@@ -54,7 +47,11 @@ export default function SortableList<T extends { _id?: string; id?: string }>({
   renderItem,
 }: Props<T>) {
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, {
+        activationConstraint: {
+            distance: 8,
+        },
+    }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
@@ -74,9 +71,12 @@ export default function SortableList<T extends { _id?: string; id?: string }>({
       <SortableContext items={items.map(getId)} strategy={verticalListSortingStrategy}>
         <div className="flex flex-col gap-2">
           {items.map((item, index) => (
-            <SortableItem key={getId(item)} id={getId(item)}>
-              {renderItem(item, index)}
-            </SortableItem>
+            <SortableItem 
+              key={getId(item)} 
+              id={getId(item)} 
+              item={item}
+              renderItem={renderItem}
+            />
           ))}
         </div>
       </SortableContext>

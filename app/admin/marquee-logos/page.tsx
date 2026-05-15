@@ -143,8 +143,14 @@ export default function AdminMarqueeLogos() {
           <SortableList
             items={items}
             onChange={(ordered) => { setItems(ordered); saveOrder(ordered); }}
-            renderItem={(item: any) => (
+            renderItem={(item: any, { attributes, listeners }) => (
               <div className="flex items-center gap-4 p-4 hover:bg-gray-50 rounded-2xl transition-all group border border-transparent hover:border-gray-100">
+                <div 
+                  {...attributes} {...listeners}
+                  className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-300 hover:text-black"
+                >
+                  <GripVertical size={20} />
+                </div>
                 <div className="w-16 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center p-2 shadow-sm overflow-hidden flex-shrink-0">
                   {item.src ? (
                     <img 
