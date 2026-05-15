@@ -82,18 +82,18 @@ const OverlappingImages: React.FC<OverlappingImagesProps> = ({ items }) => {
       animate={{ width: containerWidth }}
       transition={{
         duration: 2,
-        delay: 0.8,
+        delay: 2.2,
         ease: easing,
       }}
     >
       {displayIcons.map((icon, index) => (
         <motion.div
           key={icon.id || index}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0, x: -20 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{
-            delay: 0.8 + index * (isMobile ? 0.07 : 0.1),
-            duration: 0.35,
+            delay: 2.2 + index * (isMobile ? 0.07 : 0.1),
+            duration: 0.5,
             ease: easing,
           }}
           className="relative flex items-center justify-center rounded-full text-xs font-semibold cursor-pointer"
