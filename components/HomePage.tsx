@@ -191,7 +191,7 @@ const HomePage = ({
         {/* CENTER CONTENT */}
         <motion.div 
           variants={mediaVariants}
-          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-24 justify-center items-center text-center">
+          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-20 lg:mt-24 justify-center items-center text-center gap-2 sm:gap-10">
           <WipeLeft delay={0.2}>
             <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2">
               <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
@@ -231,7 +231,7 @@ const HomePage = ({
                 className="font-normal"
               />
               <br />
-              <span className="flex items-center justify-center gap-3 flex-wrap">
+              <span className="flex items-center justify-center gap-3">
                 {data.titleLine2Parts?.[0] || "Through"}
                 <OverlappingImages items={data?.overlappingImages} />
                 {data.titleLine2Parts?.[1] || "real"}
@@ -241,13 +241,13 @@ const HomePage = ({
           </SwipeUp>
 
           <SwipeUp delay={0.2}>
-            <p className="mt-6 text-sm sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
+            <p className="mt-4 text-xs sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
               {data.subtitle}
             </p>
           </SwipeUp>
 
           {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
-          <div className="lg:hidden flex justify-center items-center gap-6 mt-10">
+          <div className="lg:hidden flex justify-center items-center gap-6 mt-12">
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
