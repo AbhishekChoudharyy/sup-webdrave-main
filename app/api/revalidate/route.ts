@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidateTag, revalidatePath } from "next/cache";
 import { requireAdmin, unauthorized } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
@@ -10,6 +10,28 @@ export async function POST(req: NextRequest) {
 
         if (tag) {
             revalidateTag(tag, "default");
+            // Revalidate associated static pages
+            if (tag === "team" || tag === "about") {
+                revalidatePath("/about-us");
+            }
+            if (tag === "homepage" || tag === "testimonials" || tag === "contact") {
+                revalidatePath("/");
+                revalidatePath("/contact-us");
+            }
+            if (tag === "marquee") {
+                revalidatePath("/");
+                revalidatePath("/about-us");
+                revalidatePath("/case-studies");
+            }
+            if (tag === "case-studies") {
+                revalidatePath("/");
+                revalidatePath("/case-studies");
+                revalidatePath("/case-studies/[case_name]");
+            }
+            if (tag === "services") {
+                revalidatePath("/");
+                revalidatePath("/services/[service]");
+            }
         } else {
             const tags = [
                 "homepage",
@@ -25,6 +47,10 @@ export async function POST(req: NextRequest) {
             ];
 
             tags.forEach((t) => revalidateTag(t, "default"));
+            revalidatePath("/");
+            revalidatePath("/about-us");
+            revalidatePath("/case-studies");
+            revalidatePath("/contact-us");
         }
 
         return Response.json({ revalidated: true });
