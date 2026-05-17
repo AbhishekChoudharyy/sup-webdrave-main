@@ -76,6 +76,29 @@ const DEFAULT_HOMEPAGE = {
         youtube: "https://youtube.com",
         followUsText: "Follow Us On",
     },
+    contactUs: {
+        headingLine1: "Start",
+        headingItalicWord: "the",
+        headingLine2: "Conversation",
+        description: "Ready to grow your brand with content that performs? Share your details and tell us about your goals.",
+        ctaText: "Schedule a Call on Calendly",
+        ctaLink: "/contact-us",
+    },
+    ctaSection: {
+        media1: {
+            src: "/images/khushi.png",
+            type: "image",
+        },
+        media2: {
+            src: "/images/aman.png",
+            type: "image",
+        },
+        headingLine1: "READY TO",
+        headingLine2: "GROW YOUR",
+        headingLine3: "BRAND?",
+        ctaText: "Book a Call on Topmate",
+        ctaLink: "/contact",
+    },
 };
 
 const DEFAULT_ABOUT = {
@@ -106,10 +129,10 @@ const DEFAULT_ABOUT = {
 };
 
 const DEFAULT_CONTACT = {
-    headingLine1: "Let's",
-    headingCrossWord: "Build",
-    headingLine2: "Something",
-    headingLine3: "That Performs",
+    headingLine1: "Ready to",
+    headingCrossWord: "Elevate",
+    headingLine2: "Your Brand?",
+    headingLine3: "",
     description: "Have a project in mind or want to grow your brand on social? We'd love to hear from you. Tell us about your goals, and we'll help you turn them into high-performing content and strategies that deliver real results.",
     ctaText: "Get in Touch",
     ctaLink: "/contact-us",

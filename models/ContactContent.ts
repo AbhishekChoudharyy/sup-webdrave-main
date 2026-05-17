@@ -1,10 +1,10 @@
 import mongoose, { Schema, model, models } from "mongoose";
 
 const ContactContentSchema = new Schema({
-    headingLine1: { type: String, default: "Let's" },
-    headingCrossWord: { type: String, default: "Build" },
-    headingLine2: { type: String, default: "Something" },
-    headingLine3: { type: String, default: "That Performs" },
+    headingLine1: { type: String, default: "Ready to" },
+    headingCrossWord: { type: String, default: "Elevate" },
+    headingLine2: { type: String, default: "Your Brand?" },
+    headingLine3: { type: String, default: "" },
     description: { type: String, default: "Have a project in mind or want to grow your brand on social? We'd love to hear from you. Tell us about your goals, and we'll help you turn them into high-performing content and strategies that deliver real results." },
     ctaText: { type: String, default: "Get in Touch" },
     ctaLink: { type: String, default: "/contact-us" },

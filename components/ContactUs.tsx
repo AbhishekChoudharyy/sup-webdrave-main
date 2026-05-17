@@ -135,7 +135,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
               <h3 className="text-foreground font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mt-2">
                 {data?.headingLine1 || "Let's"}{" "}
                 <TextWithCross
-                  text={data?.headingCrossWord || "Build"}
+                  text={data?.headingCrossWord || data?.headingItalicWord || "Build"}
                   top={24}
                   left={-10}
                   className="font-normal"

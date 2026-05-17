@@ -8,70 +8,14 @@ import WipeLeft from "./Animation/WipeLeft";
 import Magnetic from "./Animation/Magnetic";
 import CustomVideo from "./small/CustomVideo";
 
-import MediaCarousel from "./small/MediaCarousel";
-
 export const AboutPage = ({ data }: { data?: any }) => {
   const hero = data?.hero || {};
-  
-  // Dynamic media slots
-  // Dynamic media slots - support both arrays (new) and single fields (legacy)
-  const media1 = Array.isArray(hero.media1) && hero.media1.length > 0
-    ? hero.media1
-    : [{ src: typeof hero.media1 === "string" ? hero.media1 : "/images/khushi.png", alt: "Founder", type: hero.media1Type || "image", thumbnail: hero.media1Thumbnail || "" }];
-    
-  const media2 = Array.isArray(hero.media2) && hero.media2.length > 0
-    ? hero.media2
-    : [{ src: typeof hero.media2 === "string" ? hero.media2 : "/images/aman.png", alt: "Co-Founder", type: hero.media2Type || "image", thumbnail: hero.media2Thumbnail || "" }];
-    
-  const media3 = Array.isArray(hero.media3) && hero.media3.length > 0
-    ? hero.media3
-    : [{ src: typeof hero.media3 === "string" ? hero.media3 : "/images/homepage/first.png", alt: "Work", type: hero.media3Type || "image", thumbnail: hero.media3Thumbnail || "" }];
-    
-  const media4 = Array.isArray(hero.media4) && hero.media4.length > 0
-    ? hero.media4
-    : [{ src: typeof hero.media4 === "string" ? hero.media4 : "/images/homepage/second.png", alt: "Work", type: hero.media4Type || "image", thumbnail: hero.media4Thumbnail || "" }];
 
   return (
     <section className="min-h-[90vh] w-full overflow-hidden flex items-center justify-center relative">
-      <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between px-6 lg:px-12 w-full max-w-[94vw] mx-auto min-h-[80vh]">
-        
-        {/* LEFT MEDIA - HIDDEN ON MOBILE */}
-        <div className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
-          <div className="-translate-x-10">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
-            >
-              <Magnetic>
-                <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                  <MediaCarousel mediaArray={media1} defaultImg="/images/khushi.png" defaultAlt="Founder" layout={hero.media1Layout || "vertical"} />
-                </div>
-              </Magnetic>
-            </motion.div>
-          </div>
-          <div className="flex gap-10">
-            <div className="translate-x-5">
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.5 }}
-              >
-                <Magnetic>
-                  <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                    <MediaCarousel mediaArray={media3} defaultImg="/images/homepage/first.png" defaultAlt="Work" layout={hero.media3Layout || "rectangle"} />
-                  </div>
-                </Magnetic>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-
-
+      <div className="flex flex-col items-center justify-center px-6 lg:px-12 w-full max-w-5xl mx-auto min-h-[80vh]">
         {/* CENTER CONTENT */}
-        <div className="w-full lg:w-[60%] px-4 sm:px-10 lg:px-0 flex flex-col justify-center items-center text-center mx-auto">
+        <div className="w-full px-4 sm:px-10 lg:px-0 flex flex-col justify-center items-center text-center mx-auto">
           <SwipeUp delay={0.2}>
             <div className="flex items-center justify-center w-full mb-4">
               <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
@@ -95,47 +39,11 @@ export const AboutPage = ({ data }: { data?: any }) => {
           </SwipeUp>
 
           <SwipeUp delay={0.3}>
-            <p className="text-sm sm:text-base lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D]">
+            <p className="text-sm sm:text-base lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D] mt-6">
               {hero.subtitle || "Helping brands grow through authentic storytelling and performance-driven strategies defined for today's digital audience."}
             </p>
           </SwipeUp>
-
         </div>
-
-        {/* RIGHT MEDIA */}
-        <div className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
-          <div className="translate-x-10">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.8 }}
-            >
-              <Magnetic strength={0.12}>
-                <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                  <MediaCarousel mediaArray={media2} defaultImg="/images/aman.png" defaultAlt="Founder" layout={hero.media2Layout || "vertical"} />
-                </div>
-              </Magnetic>
-            </motion.div>
-          </div>
-          <div className="flex gap-10">
-            <div className="">
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.8 }}
-              >
-                <Magnetic strength={0.12}>
-                  <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                    <MediaCarousel mediaArray={media4} defaultImg="/images/homepage/second.png" defaultAlt="Work" layout={hero.media4Layout || "rectangle"} />
-                  </div>
-                </Magnetic>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );
