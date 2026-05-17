@@ -252,7 +252,7 @@ const CaseStudies = ({
           </Swiper>
 
           {/* Custom Navigation Controls */}
-          <div className="flex justify-center items-center gap-6 mt-10 sm:mt-16 relative z-30">
+          <div className="flex sm:hidden justify-center items-center gap-6 mt-10 relative z-30">
             <button className="cs-prev w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-lg hover:bg-black hover:text-white transition-all duration-300 disabled:opacity-30 group">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-active:scale-90 transition-transform">
                 <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -294,7 +294,7 @@ export function CaseStudyCard(card: CaseStudyCardProps) {
 
   return (
     <div className="relative w-full max-w-4xl mx-auto px-2 sm:px-0">
-      <div className="flex flex-row bg-[#F7F7F799] gap-4 sm:gap-10 rounded-3xl backdrop-blur-2xl p-4 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.08)] items-stretch">
+      <div className="flex flex-row bg-[#F7F7F799] gap-2.5 sm:gap-10 rounded-3xl backdrop-blur-2xl p-2.5 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.08)] items-stretch">
         {/* LEFT */}
         <div className="flex flex-col w-[60%] lg:w-[70%] justify-between py-1 sm:py-0">
           {/* Header */}
@@ -398,7 +398,7 @@ export function CaseStudyCard(card: CaseStudyCardProps) {
 
         {/* RIGHT IMAGE - Visible on both */}
         <div className="flex flex-col justify-center w-[40%] lg:w-[30%]">
-          <div className="overflow-hidden border-4 sm:border-10 border-white relative rounded-2xl sm:rounded-3xl bg-white shadow-lg aspect-[3/4.5] sm:aspect-auto h-full">
+          <div className="overflow-hidden border-2 sm:border-10 border-white relative rounded-2xl sm:rounded-3xl bg-white shadow-lg w-full aspect-[9/16] sm:aspect-auto sm:h-full">
             {mediaType === "video" ? (
               imageSrc ? (
                 <CustomVideo 

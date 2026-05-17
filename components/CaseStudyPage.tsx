@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { cards, CaseStudyCard } from "./CaseStudies";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Scrollbar } from "swiper/modules";
+import { EffectCoverflow, Scrollbar, Navigation } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/scrollbar";
@@ -162,7 +162,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
         </div>
 
         <Swiper
-          modules={[Scrollbar, EffectCoverflow]}
+          modules={[Scrollbar, EffectCoverflow, Navigation]}
           key={`${isMobile ? "mobile" : "desktop"}-${activeFilter}`}
           effect={isMobile ? "slide" : "coverflow"}
           centeredSlides
@@ -170,6 +170,10 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
           initialSlide={1}
           spaceBetween={20}
           slidesPerView={1}
+          navigation={{
+            nextEl: ".csp-next",
+            prevEl: ".csp-prev",
+          }}
           coverflowEffect={{
             rotate: 0,
             stretch: 0,
@@ -196,6 +200,23 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {/* Custom Navigation Controls */}
+        <div className="flex sm:hidden justify-center items-center gap-6 mt-10 relative z-30">
+          <button className="csp-prev w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-lg hover:bg-black hover:text-white transition-all duration-300 disabled:opacity-30 group">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-active:scale-90 transition-transform">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+          <div className="text-[10px] sm:text-xs font-Gilroy uppercase tracking-[0.2em] text-gray-400 font-bold">
+            Swipe to explore
+          </div>
+          <button className="csp-next w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-lg hover:bg-black hover:text-white transition-all duration-300 disabled:opacity-30 group">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-active:scale-90 transition-transform">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Filter UI - Mobile Only */}
