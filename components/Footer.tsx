@@ -150,8 +150,10 @@ export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, i
           >
             Back To Top
           </p>
-          <p className="hover:text-black cursor-pointer">
-            Privacy Policy | Terms & Conditions
+          <p className="space-x-1">
+            <Link href="/privacy-policy" className="hover:text-black transition-colors">Privacy Policy</Link>
+            <span>|</span>
+            <Link href="/terms-and-conditions" className="hover:text-black transition-colors">Terms & Conditions</Link>
           </p>
         </div>
       </div>

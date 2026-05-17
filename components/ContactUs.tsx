@@ -6,9 +6,11 @@ import Button from "./Animation/Button";
 import Buttondot from "./Animation/ButtonDot";
 import SwipeUp from "./Animation/SwipeUp";
 import WipeLeft from "./Animation/WipeLeft";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string, data?: any}) {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     brandName: "",
@@ -17,7 +19,16 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
     instagram: "",
     requirement: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "validation_error">("idle");
+
+  const calendlyLink = data?.ctaLink || "https://calendly.com/amantyagi/sup-agency-hiring-call";
+
+  const handleClose = () => {
+    setStatus("idle");
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", window.location.pathname.replace("/thank-you", "") || "/");
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -25,6 +36,13 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Client-side validation: all fields mandatory except requirement
+    if (!formData.name || !formData.brandName || !formData.email || !formData.phone || !formData.instagram) {
+      setStatus("validation_error");
+      return;
+    }
+
     setStatus("sending");
 
     try {
@@ -41,6 +59,9 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
       if (res.ok) {
         setStatus("success");
         setFormData({ name: "", brandName: "", email: "", phone: "", instagram: "", requirement: "" });
+        if (typeof window !== "undefined") {
+          window.history.pushState(null, "", "/thank-you");
+        }
       } else {
         setStatus("error");
       }
@@ -50,38 +71,6 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
     }
   };
 
-  if (status === "success") {
-    return (
-      <section id="contact-section" className="relative px-4 sm:px-8 lg:px-16 py-20 lg:py-24">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center text-center py-20 gap-6"
-        >
-          <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 13l4 4L19 7" stroke="black" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <h3 className="text-foreground font-Gilroy font-bold text-3xl sm:text-4xl">
-            We&apos;ve Got Your Message!
-          </h3>
-          <p className="font-Gilroy text-sm max-w-md text-muted-foreground">
-            Thank you for reaching out. Our team will get back to you within 24 hours.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-6">
-            <Button text={data?.ctaText || "Schedule a Call on Calendly"} href={data?.ctaLink || "https://calendly.com/amantyagi/sup-agency-hiring-call"} />
-            <button 
-              onClick={() => setStatus("idle")}
-              className="text-xs font-Gilroy underline"
-            >
-              Send another message
-            </button>
-          </div>
-        </motion.div>
-      </section>
-    );
-  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -168,7 +157,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           <form onSubmit={handleSubmit} className="space-y-8 w-full">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <Input label="Name" name="name" value={formData.name} onChange={handleChange} required />
-              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} />
+              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -176,7 +165,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
               <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required />
             </div>
 
-            <Input label="Instagram Handle" name="instagram" value={formData.instagram} onChange={handleChange} />
+            <Input label="Instagram Handle" name="instagram" value={formData.instagram} onChange={handleChange} required />
             <Input label="Requirement" name="requirement" value={formData.requirement} onChange={handleChange} />
 
             <div className="flex flex-col gap-2">
@@ -187,6 +176,9 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
                 className="bg-white border! border-black rounded-none!"
                 textblack
               />
+              {status === "validation_error" && (
+                <p className="text-red-500 text-xs font-Gilroy">Please fill all details.</p>
+              )}
               {status === "error" && (
                 <p className="text-red-500 text-xs font-Gilroy">Something went wrong. Please try again.</p>
               )}
@@ -194,6 +186,79 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           </form>
         </FadeUp>
       </div>
+
+      <AnimatePresence>
+        {status === "success" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-md"
+            onClick={handleClose}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 350 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white border border-black/10 rounded-3xl p-8 sm:p-10 max-w-lg w-full mx-4 shadow-2xl relative text-center flex flex-col items-center gap-6"
+            >
+              {/* Close Button X */}
+              <button 
+                onClick={handleClose}
+                className="absolute top-6 right-6 text-neutral-400 hover:text-neutral-900 transition-colors p-1"
+                aria-label="Close dialog"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              {/* Glowing check icon */}
+              <div className="w-20 h-20 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center animate-pulse">
+                <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center z-10">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13l4 4L19 7" stroke="black" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-neutral-900 font-Gilroy font-bold text-3xl sm:text-4xl">
+                  We&apos;ve Got Your Message!
+                </h3>
+                <p className="font-Gilroy text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
+                  Thank you for reaching out to SUP Webdrave. Our growth team will connect with you within 24 hours.
+                </p>
+              </div>
+
+              {/* Action Buttons matching design system */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full mt-4">
+                <Button 
+                  text="Schedule Call on Calendly" 
+                  href={calendlyLink} 
+                  className="w-full sm:w-auto bg-black text-white hover:bg-neutral-900 border-black"
+                />
+                
+                <Button 
+                  text="See More" 
+                  href="/case-studies"
+                  className="w-full sm:w-auto bg-transparent! text-black! border-black/20! hover:border-black/50!"
+                  onClick={handleClose}
+                />
+              </div>
+
+              <button 
+                onClick={handleClose}
+                className="text-xs font-Gilroy text-neutral-500 hover:text-neutral-955 underline transition-all duration-300"
+              >
+                Send another message / Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.section>
   );
 }
