@@ -1,11 +1,12 @@
 import { MetadataRoute } from 'next';
-import { getServices, getCaseStudies } from '@/lib/content';
+import { getServices, getCaseStudies, getBlogs } from '@/lib/content';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://supwebdrave.com';
 
     const services = await getServices();
     const caseStudies = await getCaseStudies();
+    const blogs = await getBlogs();
 
     const serviceUrls = services.map((service: any) => ({
         url: `${baseUrl}/services/${service.slug}`,
@@ -19,6 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.7,
+    }));
+
+    const blogUrls = blogs.map((blog: any) => ({
+        url: `${baseUrl}/blogs/${blog.slug}`,
+        lastModified: new Date(blog.publishDate || new Date()),
+        changeFrequency: 'weekly' as const,
+        priority: 0.6,
     }));
 
     return [
@@ -40,7 +48,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'monthly',
             priority: 0.8,
         },
+        {
+            url: `${baseUrl}/blogs`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.7,
+        },
         ...serviceUrls,
         ...caseStudyUrls,
+        ...blogUrls,
     ];
 }

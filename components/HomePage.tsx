@@ -258,6 +258,7 @@ const HomePage = ({
                 defaultImg="/images/homepage/first.png"
                 defaultAlt="Mobile Work"
                 layout={data.media1Layout || "vertical"}
+                priority={true}
               />
             </motion.div>
             <motion.div
@@ -270,6 +271,7 @@ const HomePage = ({
                 defaultImg="/images/homepage/second.png"
                 defaultAlt="Mobile Work"
                 layout={data.media2Layout || "vertical"}
+                priority={true}
               />
             </motion.div>
           </div>

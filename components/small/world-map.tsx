@@ -322,6 +322,7 @@ export function WorldMap({
                                     <motion.circle
                                         cx={point.x}
                                         cy={point.y}
+                                        initial={{ r: 0.55 }}
                                         animate={{
                                             r: selectedCity === pin.label ? 0.95 : 0.55
                                         }}
