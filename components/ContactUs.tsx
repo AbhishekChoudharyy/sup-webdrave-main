@@ -155,10 +155,6 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
         {/* RIGHT FORM */}
         <FadeUp delay={0.3}>
           <form onSubmit={handleSubmit} className="space-y-8 w-full">
-            {/* Shield real fields from Chrome's credentials autofill manager */}
-            <input type="text" name="chrome-autofill-dummy-username" style={{ display: "none" }} autoComplete="username" />
-            <input type="password" name="chrome-autofill-dummy-password" style={{ display: "none" }} autoComplete="new-password" />
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <Input label="Name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" />
               <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required autoComplete="organization" />
