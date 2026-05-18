@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function StackCards({ data, sectionNumber = "05" }: { data: any, sectionNumber?: string }) {
   const stackRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLElement>(null);
+  const isFormActiveRef = useRef(false);
 
   useEffect(() => {
     const sections = gsap.utils.toArray<HTMLElement>(".stack-section");
@@ -22,28 +23,55 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
       scrollTrigger: {
         trigger: stackRef.current,
         start: "bottom bottom",
-        end: `+=${window.innerHeight + footerHeight}`,
+        end: () => `+=${isFormActiveRef.current ? window.innerHeight * 4.5 + footerHeight : window.innerHeight * 2 + footerHeight}`,
         scrub: true,
         pin: true,
       },
     });
 
-    // CTA slides up from below the container
+    // CTA slides up from below the container after an initial delay (duration: 5.4, offset: +=1.8)
     tl.fromTo(
       sections[1],
       { yPercent: 100 },
-      { yPercent: 0 }
+      { yPercent: 0, duration: 5.4 },
+      "+=1.8"
     );
 
-    // Footer slides up by its own height
+    // Footer slides up by its own height (duration: 1.8)
     tl.fromTo(
       sections[2],
       { y: footerHeight },
-      { y: 0 }
+      { y: 0, duration: 1.8 }
     );
+
+    // Dynamic Form Activity detection to make scrolling slower when interacting
+    const handleCheck = () => {
+      if (!stackRef.current) return;
+      const inputs = stackRef.current.querySelectorAll("input, textarea");
+      let active = false;
+      inputs.forEach((input) => {
+        const el = input as HTMLInputElement | HTMLTextAreaElement;
+        if (el.value.trim() !== "" || document.activeElement === el) {
+          active = true;
+        }
+      });
+      
+      if (isFormActiveRef.current !== active) {
+        isFormActiveRef.current = active;
+        ScrollTrigger.refresh();
+      }
+    };
+
+    const container = stackRef.current;
+    container?.addEventListener("input", handleCheck);
+    container?.addEventListener("focusin", handleCheck);
+    container?.addEventListener("focusout", handleCheck);
 
     return () => {
       tl.kill();
+      container?.removeEventListener("input", handleCheck);
+      container?.removeEventListener("focusin", handleCheck);
+      container?.removeEventListener("focusout", handleCheck);
     };
   }, []);
 

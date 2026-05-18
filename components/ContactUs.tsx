@@ -286,7 +286,7 @@ function Input({
         value={value}
         onChange={onChange}
         required={required}
-        placeholder=" "
+        placeholder={label}
         className="
           peer
           w-full
@@ -296,11 +296,15 @@ function Input({
           text-sm
           outline-none
           text-foreground
+          placeholder:text-[#595959]
+          sm:placeholder:text-transparent
         "
       />
 
       <label
         className="
+          hidden
+          sm:block
           absolute
           left-0
           top-2

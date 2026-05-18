@@ -16,7 +16,9 @@ export default function SmoothScrolling({
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 2,
+      touchMultiplier: 1,
+      syncTouch: true,
+      syncTouchLerp: 0.075,
     });
 
     function raf(time: number) {
