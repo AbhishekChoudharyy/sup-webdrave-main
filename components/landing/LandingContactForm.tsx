@@ -174,12 +174,12 @@ export default function LandingContactForm({
             ))}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" />
-              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required autoComplete="organization" />
+              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required />
+              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required autoComplete="email" />
-              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required autoComplete="tel" />
+              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required />
+              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required />
             </div>
             <Input label="Instagram Handle" name="instagram" value={formData.instagram} onChange={handleChange} required />
             <Input label="Requirement" name="requirement" value={formData.requirement} onChange={handleChange} />
@@ -286,7 +286,7 @@ function Input({
   value,
   onChange,
   required = false,
-  autoComplete,
+  autoComplete = "off",
 }: {
   label: string;
   name: string;
@@ -297,19 +297,14 @@ function Input({
   autoComplete?: string;
 }) {
   return (
-    <div className="relative font-Gilroy w-full flex flex-col gap-1">
-      {/* Mobile: clean heading style above the input */}
-      <span className="block sm:hidden text-xs text-[#8c8c8c] font-medium tracking-wide">
-        {label}
-      </span>
-
+    <div className="relative font-Gilroy w-full">
       <input
         type={type}
         name={name}
         value={value}
         onChange={onChange}
         required={required}
-        placeholder=" "
+        placeholder={label}
         autoComplete={autoComplete}
         className="
           peer
@@ -320,10 +315,12 @@ function Input({
           text-base sm:text-sm
           outline-none
           text-foreground
+          placeholder:text-[#595959]
+          sm:placeholder:text-transparent
         "
       />
 
-      {/* Desktop: standard premium floating label animation */}
+      {/* Desktop: standard premium floating label animation (hidden on mobile) */}
       <label
         className="
           hidden
