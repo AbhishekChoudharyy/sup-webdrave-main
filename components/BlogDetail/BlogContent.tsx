@@ -35,7 +35,7 @@ const BlogContent = ({
     const renderText = (text?: string) => {
         if (!text) return null;
         return text.split('\n').map((paragraph, index) => (
-            paragraph.trim() ? <p key={index} className="mb-6 last:mb-0 leading-relaxed text-foreground font-medium text-lg md:text-2xl lg:text-3xl font-Gilroy">{paragraph}</p> : null
+            paragraph.trim() ? <p key={index} className="mb-2 last:mb-0 leading-normal text-foreground font-medium text-[16px] font-Gilroy">{paragraph}</p> : null
         ));
     };
 
