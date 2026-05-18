@@ -156,13 +156,13 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
         <FadeUp delay={0.3}>
           <form onSubmit={handleSubmit} className="space-y-8 w-full">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required />
-              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required />
+              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" />
+              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required autoComplete="organization" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required />
-              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required />
+              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required autoComplete="email" />
+              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required autoComplete="tel" />
             </div>
 
             <Input label="Instagram Handle" name="instagram" value={formData.instagram} onChange={handleChange} required />
