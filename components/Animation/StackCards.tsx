@@ -21,21 +21,21 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: stackRef.current,
-        start: "top top",
-        end: `+=${window.innerHeight * 2 + footerHeight}`,
+        start: "bottom bottom",
+        end: `+=${window.innerHeight + footerHeight}`,
         scrub: true,
         pin: true,
       },
     });
 
-    // CTA slides over Contact
+    // CTA slides up from below the container
     tl.fromTo(
       sections[1],
-      { y: "100%" },
-      { y: "0%" }
+      { yPercent: 100 },
+      { yPercent: 0 }
     );
 
-    // Footer slides only by its own height
+    // Footer slides up by its own height
     tl.fromTo(
       sections[2],
       { y: footerHeight },
@@ -48,20 +48,21 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
   }, []);
 
   return (
-    <div ref={stackRef} className="relative h-[100svh] overflow-hidden bg-white">
-      <section className="stack-section absolute inset-0 z-10 w-full bg-white overflow-y-auto overscroll-contain scroll-smooth">
-        <div className="min-h-max pb-32">
-          <ContactUs data={data?.contactUs} sectionNumber={sectionNumber} />
-        </div>
+    <div ref={stackRef} className="relative w-full bg-white overflow-hidden">
+      {/* 1. ContactUs dictates the container's natural height and flows normally */}
+      <section className="stack-section relative z-10 w-full bg-white">
+        <ContactUs data={data?.contactUs} sectionNumber={sectionNumber} />
       </section>
 
-      <section className="stack-section absolute inset-0 z-20 w-full bg-white overflow-y-auto overscroll-contain scroll-smooth">
+      {/* 2. CTA is pinned to the bottom of the container, ready to slide up */}
+      <section className="stack-section absolute bottom-0 left-0 right-0 z-20 w-full bg-white h-[100svh] lg:h-screen">
         <CTA data={data?.ctaSection} />
       </section>
 
+      {/* 3. Footer sits at the bottom, ready to slide up last */}
       <section
         ref={footerRef}
-        className="stack-section absolute inset-x-0 bottom-0 z-30 w-full"
+        className="stack-section absolute bottom-0 left-0 right-0 z-30 w-full"
       >
         <Footer data={data?.globalBadges} globalBadgeText={data?.globalBadgeText} footerData={data?.footer} />
       </section>
