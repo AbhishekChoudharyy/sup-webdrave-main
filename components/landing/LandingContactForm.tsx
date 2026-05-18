@@ -174,12 +174,12 @@ export default function LandingContactForm({
             ))}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required />
-              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required />
+              <Input label="Name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" />
+              <Input label="Brand Name" name="brandName" value={formData.brandName} onChange={handleChange} required autoComplete="organization" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required />
-              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required />
+              <Input label="Email" name="email" type="email" value={formData.email} onChange={handleChange} required autoComplete="email" />
+              <Input label="Contact No." name="phone" type="tel" value={formData.phone} onChange={handleChange} required autoComplete="tel" />
             </div>
             <Input label="Instagram Handle" name="instagram" value={formData.instagram} onChange={handleChange} required />
             <Input label="Requirement" name="requirement" value={formData.requirement} onChange={handleChange} />
@@ -286,6 +286,7 @@ function Input({
   value,
   onChange,
   required = false,
+  autoComplete,
 }: {
   label: string;
   name: string;
@@ -293,6 +294,7 @@ function Input({
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
+  autoComplete?: string;
 }) {
   return (
     <div className="relative font-Gilroy w-full flex flex-col gap-1">
@@ -308,6 +310,7 @@ function Input({
         onChange={onChange}
         required={required}
         placeholder=" "
+        autoComplete={autoComplete}
         className="
           peer
           w-full
@@ -342,6 +345,9 @@ function Input({
           peer-[:not(:placeholder-shown)]:-top-3
           peer-[:not(:placeholder-shown)]:text-xs
           peer-[:not(:placeholder-shown)]:text-foreground
+          peer-autofill:-top-3
+          peer-autofill:text-xs
+          peer-autofill:text-foreground
         "
       >
         {label}

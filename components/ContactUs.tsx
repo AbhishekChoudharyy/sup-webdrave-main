@@ -269,7 +269,8 @@ function Input({
   type = "text", 
   value, 
   onChange, 
-  required = false 
+  required = false,
+  autoComplete
 }: { 
   label: string;
   name: string;
@@ -277,6 +278,7 @@ function Input({
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
+  autoComplete?: string;
 }) {
   return (
     <div className="relative font-Gilroy w-full flex flex-col gap-1">
@@ -292,6 +294,7 @@ function Input({
         onChange={onChange}
         required={required}
         placeholder=" "
+        autoComplete={autoComplete}
         className="
           peer
           w-full
@@ -326,6 +329,9 @@ function Input({
           peer-[:not(:placeholder-shown)]:-top-3
           peer-[:not(:placeholder-shown)]:text-xs
           peer-[:not(:placeholder-shown)]:text-foreground
+          peer-autofill:-top-3
+          peer-autofill:text-xs
+          peer-autofill:text-foreground
         ">
         {label}
       </label>
