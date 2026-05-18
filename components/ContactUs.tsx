@@ -177,7 +177,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
                 textblack
               />
               {status === "validation_error" && (
-                <p className="text-red-500 text-xs font-Gilroy">Please fill all details.</p>
+                <p className="text-red-500 text-xs font-Gilroy">Please Fill All The Mandatory Fields.</p>
               )}
               {status === "error" && (
                 <p className="text-red-500 text-xs font-Gilroy">Something went wrong. Please try again.</p>
