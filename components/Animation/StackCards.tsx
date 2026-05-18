@@ -18,6 +18,10 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
     const sections = gsap.utils.toArray<HTMLElement>(".stack-section");
     const footerHeight = footerRef.current?.offsetHeight || 0;
 
+    // Initially disable pointer events on absolutely positioned CTA and Footer so they never overlap the form
+    gsap.set(sections[1], { pointerEvents: "none" });
+    gsap.set(sections[2], { pointerEvents: "none" });
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: stackRef.current,
@@ -31,16 +35,16 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
     // CTA slides up from below the container after an initial delay (duration: 5.4, offset: +=1.8)
     tl.fromTo(
       sections[1],
-      { yPercent: 100 },
-      { yPercent: 0, duration: 5.4 },
+      { yPercent: 100, pointerEvents: "none" },
+      { yPercent: 0, pointerEvents: "auto", duration: 5.4 },
       "+=1.8"
     );
 
     // Footer slides up by its own height (duration: 1.8)
     tl.fromTo(
       sections[2],
-      { y: footerHeight },
-      { y: 0, duration: 1.8 }
+      { y: footerHeight, pointerEvents: "none" },
+      { y: 0, pointerEvents: "auto", duration: 1.8 }
     );
 
     return () => {
