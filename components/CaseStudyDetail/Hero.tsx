@@ -111,13 +111,13 @@ const Hero = ({
       variants={containerVariants}
       className="py-24"
     >
-      <motion.div variants={itemVariants}>
+      <motion.div variants={itemVariants} className="relative z-[999]">
         <SwipeUp delay={0.2}>
           <p className="text-center font-Gilroy text-xs md:text-sm">
             {brandtype}
           </p>
 
-          <h2 className="text-center text-3xl md:text-5xl font-heading mb-4 lg:mb-8">
+          <h2 className="text-center text-3xl md:text-5xl font-heading mb-4 lg:mb-8 relative z-[999] pb-4 pt-2 leading-normal">
             {brandName}
           </h2>
         </SwipeUp>

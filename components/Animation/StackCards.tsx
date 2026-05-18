@@ -41,21 +41,27 @@ export default function StackCards({ data, sectionNumber = "05" }: { data: any, 
       { y: footerHeight },
       { y: 0 }
     );
+
+    return () => {
+      tl.kill();
+    };
   }, []);
 
   return (
-    <div ref={stackRef} className="relative h-screen overflow-hidden">
-      <section className="stack-section absolute inset-0 z-10">
-        <ContactUs data={data?.contactUs} sectionNumber={sectionNumber} />
+    <div ref={stackRef} className="relative h-[100svh] overflow-hidden bg-white">
+      <section className="stack-section absolute inset-0 z-10 w-full bg-white overflow-y-auto overscroll-contain scroll-smooth">
+        <div className="min-h-max pb-32">
+          <ContactUs data={data?.contactUs} sectionNumber={sectionNumber} />
+        </div>
       </section>
 
-      <section className="stack-section absolute inset-0 z-20">
+      <section className="stack-section absolute inset-0 z-20 w-full bg-white overflow-y-auto overscroll-contain scroll-smooth">
         <CTA data={data?.ctaSection} />
       </section>
 
       <section
         ref={footerRef}
-        className="stack-section absolute inset-x-0 bottom-0 z-30"
+        className="stack-section absolute inset-x-0 bottom-0 z-30 w-full"
       >
         <Footer data={data?.globalBadges} globalBadgeText={data?.globalBadgeText} footerData={data?.footer} />
       </section>
