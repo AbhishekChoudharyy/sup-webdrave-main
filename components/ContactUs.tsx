@@ -298,7 +298,7 @@ function Input({
           bg-transparent
           border-b border-[#595959]
           py-2
-          text-sm
+          text-base sm:text-sm
           outline-none
           text-foreground
         "

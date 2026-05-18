@@ -295,7 +295,12 @@ function Input({
   required?: boolean;
 }) {
   return (
-    <div className="relative font-Gilroy w-full">
+    <div className="relative font-Gilroy w-full flex flex-col gap-1">
+      {/* Mobile: clean heading style above the input */}
+      <span className="block sm:hidden text-xs text-[#8c8c8c] font-medium tracking-wide">
+        {label}
+      </span>
+
       <input
         type={type}
         name={name}
@@ -303,13 +308,41 @@ function Input({
         onChange={onChange}
         required={required}
         placeholder=" "
-        className="peer w-full bg-transparent border-b border-[#595959] py-2 text-sm outline-none text-foreground"
+        className="
+          peer
+          w-full
+          bg-transparent
+          border-b border-[#595959]
+          py-2
+          text-base sm:text-sm
+          outline-none
+          text-foreground
+        "
       />
+
+      {/* Desktop: standard premium floating label animation */}
       <label
-        className="absolute left-0 top-2 text-sm text-[#595959] transition-all duration-200 pointer-events-none
-          peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#595959]
-          peer-focus:-top-3 peer-focus:text-xs peer-focus:text-foreground
-          peer-[:not(:placeholder-shown)]:-top-3 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
+        className="
+          hidden
+          sm:block
+          absolute
+          left-0
+          top-2
+          text-sm
+          text-[#595959]
+          transition-all
+          duration-200
+          pointer-events-none
+          peer-placeholder-shown:top-2
+          peer-placeholder-shown:text-sm
+          peer-placeholder-shown:text-[#595959]
+          peer-focus:-top-3
+          peer-focus:text-xs
+          peer-focus:text-foreground
+          peer-[:not(:placeholder-shown)]:-top-3
+          peer-[:not(:placeholder-shown)]:text-xs
+          peer-[:not(:placeholder-shown)]:text-foreground
+        "
       >
         {label}
       </label>
