@@ -42,6 +42,30 @@ const ServiceReelGrid = ({
 }) => {
   const [swiper, setSwiper] = React.useState<any>(null);
   const [playingVideos, setPlayingVideos] = React.useState<Set<number>>(new Set());
+  const [isInView, setIsInView] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentRef = containerRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
 
   const handlePlayingChange = React.useCallback((index: number, isPlaying: boolean) => {
     setPlayingVideos(prev => {
@@ -62,7 +86,7 @@ const ServiceReelGrid = ({
 
   React.useEffect(() => {
     if (swiper && swiper.autoplay) {
-      if (isAnyVideoPlaying) {
+      if (isAnyVideoPlaying || !isInView) {
         swiper.autoplay.stop();
         // Force-disable autoplay in params as well
         if (swiper.params.autoplay) {
@@ -78,7 +102,7 @@ const ServiceReelGrid = ({
         }
       }
     }
-  }, [isAnyVideoPlaying, swiper, autoPlay]);
+  }, [isAnyVideoPlaying, swiper, autoPlay, isInView]);
 
   const normalizeMedia = (item: string | MediaItem): MediaItem => {
     let normalized: MediaItem;
@@ -97,7 +121,7 @@ const ServiceReelGrid = ({
   }
 
   return (
-    <div className='w-full h-full flex flex-col justify-center items-center'>
+    <div ref={containerRef} className='w-full h-full flex flex-col justify-center items-center'>
       <div className="flex justify-end gap-1">
         <span className="text-xs font-medium text-primary">{sectionNumber}</span>
         <p className="text-lg md:text-xl font-semibold">{label}</p>
@@ -148,10 +172,10 @@ const ServiceReelGrid = ({
           modules={[Navigation, Pagination, Autoplay]}
           slidesPerView="auto"
           centeredSlides
-          initialSlide={Math.floor(media.length / 2)}
+          initialSlide={media.length > 2 ? 2 : (media.length > 1 ? 1 : 0)}
           spaceBetween={16}
           pagination={{ clickable: true, el: ".giva-pagination" }}
-          autoplay={isAnyVideoPlaying ? false : (autoPlay ? false : { delay: 5000, disableOnInteraction: false })}
+          autoplay={!isInView ? false : (isAnyVideoPlaying ? false : (autoPlay ? false : { delay: 5000, disableOnInteraction: false }))}
           grabCursor={true}
           className="giva-swiper"
         >
