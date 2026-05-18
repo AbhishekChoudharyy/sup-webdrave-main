@@ -96,15 +96,12 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
   };
 
   return (
-    <motion.section 
+    <section 
       id="contact-section" 
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-      className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-36 sm:pb-20 lg:py-24"
+      className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-36 sm:pb-20 lg:py-24 overflow-hidden w-full"
     >
       {/* Section Label */}
-      <motion.div variants={itemVariants} className="flex gap-1 items-center">
+      <div className="flex gap-1 items-center mb-12">
         <SwipeUp delay={0.2}>
           <span className="font-HelveticaNowText text-xs text-number">{sectionNumber}</span>
         </SwipeUp>
@@ -114,11 +111,11 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
             Contact Us
           </p>
         </SwipeUp>
-      </motion.div>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
         {/* LEFT SIDE */}
-        <motion.div variants={itemVariants}>
+        <div>
           <div className="flex flex-col">
             <SwipeUp delay={0.3}>
               <h3 className="text-foreground font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight mt-2">
@@ -150,7 +147,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           <WipeLeft delay={0.2}>
             <Button text={data?.ctaText || "Schedule a Call on Calendly"} href={data?.ctaLink || "/contact-us"} />
           </WipeLeft>
-        </motion.div>
+        </div>
 
         {/* RIGHT FORM */}
         <FadeUp delay={0.3}>
@@ -173,7 +170,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
                 text={status === "sending" ? "Sending..." : "Send Message"}
                 type="submit"
                 onClick={(e: React.MouseEvent<HTMLButtonElement>) => { e.preventDefault(); handleSubmit(e); }}
-                className="bg-white border! border-black rounded-none!"
+                className="bg-white border border-black rounded-none"
                 textblack
               />
               {status === "validation_error" && (
@@ -259,7 +256,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.section>
+    </section>
   );
 }
 
