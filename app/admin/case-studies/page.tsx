@@ -16,6 +16,9 @@ export default function AdminCaseStudies() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [filter, setFilter] = useState("All");
 
+  const [activeLogoId, setActiveLogoId] = useState<string | null>(null);
+  const [uploadLogoOpen, setUploadLogoOpen] = useState(false);
+
   function load() {
     setLoading(true);
     fetch("/api/admin/case-studies").then((r) => r.json()).then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); });
@@ -47,6 +50,23 @@ export default function AdminCaseStudies() {
       });
       await fetch("/api/revalidate?tag=case-studies", { method: "POST" });
       setItems(items.map(item => item._id === id ? { ...item, imageSrc: url } : item));
+      setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error(e);
+      setSaving(false);
+    }
+  }
+
+  async function updateLogo(id: string, url: string) {
+    setSaving(true);
+    try {
+      await fetch(`/api/admin/case-studies/${id}`, { 
+        method: "PUT", 
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ logoSrc: url }) 
+      });
+      await fetch("/api/revalidate?tag=case-studies", { method: "POST" });
+      setItems(items.map(item => item._id === id ? { ...item, logoSrc: url } : item));
       setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
     } catch (e) {
       console.error(e);
@@ -184,25 +204,63 @@ export default function AdminCaseStudies() {
                   </div>
                   
                   {/* Thumbnail Preview with Upload Button */}
-                  <div className="relative group/thumb w-24 h-16 rounded-xl bg-gray-50 overflow-hidden border border-gray-100 flex-shrink-0">
-                    {item.imageSrc ? (
-                      <img src={item.imageSrc} alt="" className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-200">
-                        <Briefcase size={20} />
+                  <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
+                    <div className="relative group/thumb w-24 h-12 rounded-xl bg-gray-50 overflow-hidden border border-gray-100 flex-shrink-0">
+                      {item.imageSrc ? (
+                        <img src={item.imageSrc} alt="" className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-gray-200">
+                          <Briefcase size={16} />
+                        </div>
+                      )}
+                      
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                        <button 
+                          onClick={() => { setActiveId(item._id); setUploadOpen(true); }}
+                          className="p-1.5 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all border border-white/20"
+                          title="Update Thumbnail"
+                        >
+                          <Upload size={12} />
+                        </button>
                       </div>
-                    )}
-                    
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
-                      <button 
-                        onClick={() => { setActiveId(item._id); setUploadOpen(true); }}
-                        className="p-2 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all border border-white/20"
-                        title="Update Thumbnail"
-                      >
-                        <Upload size={16} />
-                      </button>
                     </div>
+                    <button
+                      onClick={() => { setActiveId(item._id); setUploadOpen(true); }}
+                      className="text-[8px] font-bold text-gray-400 hover:text-black uppercase tracking-widest transition-all"
+                    >
+                      Change Thumb
+                    </button>
+                  </div>
+
+                  {/* Logo Preview with Upload Button */}
+                  <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
+                    <div className="relative group/logo w-16 h-12 rounded-xl bg-white overflow-hidden border border-gray-100 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                      {item.logoSrc ? (
+                        <img src={item.logoSrc} alt="" className="max-w-full max-h-full object-contain transition-all duration-300 group-hover/logo:scale-105" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-gray-300 text-[8px] font-black uppercase tracking-tighter">
+                          No Logo
+                        </div>
+                      )}
+                      
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/logo:opacity-100 transition-opacity flex items-center justify-center">
+                        <button 
+                          onClick={() => { setActiveLogoId(item._id); setUploadLogoOpen(true); }}
+                          className="p-1.5 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all border border-white/20"
+                          title="Update Logo"
+                        >
+                          <Upload size={12} />
+                        </button>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => { setActiveLogoId(item._id); setUploadLogoOpen(true); }}
+                      className="text-[8px] font-bold text-gray-400 hover:text-black uppercase tracking-widest transition-all"
+                    >
+                      Change Logo
+                    </button>
                   </div>
 
                   <div>
@@ -259,6 +317,15 @@ export default function AdminCaseStudies() {
           setClose={() => { setUploadOpen(false); setActiveId(null); }}
           setUrl={(url) => { updateThumbnail(activeId, url); setUploadOpen(false); setActiveId(null); }}
           label="Update Case Study Thumbnail"
+          accept="image/*"
+        />
+      )}
+
+      {uploadLogoOpen && activeLogoId && (
+        <UploadPopup
+          setClose={() => { setUploadLogoOpen(false); setActiveLogoId(null); }}
+          setUrl={(url) => { updateLogo(activeLogoId, url); setUploadLogoOpen(false); setActiveLogoId(null); }}
+          label="Update Case Study Logo"
           accept="image/*"
         />
       )}

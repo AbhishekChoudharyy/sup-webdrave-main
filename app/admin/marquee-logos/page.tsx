@@ -13,10 +13,22 @@ export default function AdminMarqueeLogos() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
 
   function load() {
     setLoading(true);
     fetch("/api/admin/marquee").then((r) => r.json()).then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); });
+  }
+
+  async function updateLogoImage(id: string, src: string) {
+    setSaving(true);
+    await fetch(`/api/admin/marquee/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ src }),
+    });
+    setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
+    load();
   }
 
   useEffect(() => { load(); }, []);
@@ -124,6 +136,18 @@ export default function AdminMarqueeLogos() {
             accept="image/*"
           />
         )}
+
+        {editingItemId && (
+          <UploadPopup
+            setClose={() => setEditingItemId(null)}
+            setUrl={async (url) => {
+              await updateLogoImage(editingItemId, url);
+              setEditingItemId(null);
+            }}
+            label="Change Brand Logo"
+            accept="image/*"
+          />
+        )}
       </div>
 
       {loading ? (
@@ -151,17 +175,24 @@ export default function AdminMarqueeLogos() {
                 >
                   <GripVertical size={20} />
                 </div>
-                <div className="w-16 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center p-2 shadow-sm overflow-hidden flex-shrink-0">
+                <div 
+                  onClick={() => setEditingItemId(item._id)}
+                  className="w-16 h-12 rounded-xl bg-white border border-gray-100 flex items-center justify-center p-2 shadow-sm overflow-hidden flex-shrink-0 cursor-pointer group/logo relative hover:border-black transition-all"
+                  title="Click to change logo image"
+                >
                   {item.src ? (
                     <img 
                       src={item.src} 
                       alt={item.alt} 
-                      className="w-full h-full object-contain" 
+                      className="w-full h-full object-contain group-hover/logo:opacity-30 transition-opacity" 
                       onError={(e) => { (e.target as HTMLImageElement).parentElement!.classList.add('bg-red-50'); (e.target as HTMLImageElement).style.opacity = "0.2"; }} 
                     />
                   ) : (
-                    <ImageIcon className="text-gray-200" size={20} />
+                    <ImageIcon className="text-gray-200 group-hover/logo:opacity-30 transition-opacity" size={20} />
                   )}
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/logo:opacity-100 transition-opacity rounded-xl">
+                    <Upload size={14} className="text-white animate-pulse" />
+                  </div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-black truncate">{item.alt || "Brand Asset"}</p>
