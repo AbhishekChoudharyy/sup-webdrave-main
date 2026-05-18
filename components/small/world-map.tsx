@@ -332,25 +332,36 @@ export function WorldMap({
                                         strokeWidth="0.12"
                                     />
 
-                                    {/* City label text visible ONLY when clicked/active */}
-                                    {selectedCity === pin.label && (
-                                        <motion.text
-                                            x={point.x + offset.dx}
-                                            y={point.y + offset.dy}
-                                            textAnchor={offset.anchor}
-                                            fill="#0f172a"
-                                            className=" font-heading font-extrabold select-none pointer-events-none fill-primary-dark text-[1.8px] sm:text-[2.0px]"
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            transition={{ duration: 0.2, ease: "easeOut" }}
-                                        >
-                                            {pin.label}
-                                        </motion.text>
-                                    )}
                                 </g>
                             );
                         })}
                     </svg>
+
+                    {/* HTML Tooltips Overlay - White box with soft gradient & arrow */}
+                    <div className="absolute inset-0 pointer-events-none select-none z-10">
+                        {Array.from(uniquePins.values()).map((pin) => {
+                            if (selectedCity !== pin.label) return null;
+                            const point = projectPoint(pin.lat, pin.lng, pin.label);
+                            return (
+                                <motion.div
+                                    key={`tooltip-${pin.label}`}
+                                    initial={{ opacity: 0, scale: 0.85, y: -4 }}
+                                    animate={{ opacity: 1, scale: 1, y: -8 }}
+                                    transition={{ duration: 0.25, ease: "easeOut" }}
+                                    className="absolute pointer-events-none select-none bg-gradient-to-br from-white to-gray-50/95 border border-black/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.12)] px-3 py-1.5 rounded-xl text-black font-extrabold text-[8px] sm:text-[10px] md:text-[11px] font-Inter tracking-tight flex items-center justify-center whitespace-nowrap"
+                                    style={{
+                                        left: `${(point.x / 198) * 100}%`,
+                                        top: `${(point.y / 100) * 100}%`,
+                                        transform: "translate(-50%, -100%)",
+                                    }}
+                                >
+                                    {pin.label}
+                                    {/* Tooltip Arrow pointing down */}
+                                    <div className="absolute bottom-[-4px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-gray-50 border-r border-b border-black/[0.06]" />
+                                </motion.div>
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
         </div>
