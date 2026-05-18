@@ -101,7 +101,7 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-20 sm:pt-20 lg:py-24"
+      className="relative px-4 sm:px-8 lg:px-16 pt-8 pb-36 sm:pb-20 lg:py-24"
     >
       {/* Section Label */}
       <motion.div variants={itemVariants} className="flex gap-1 items-center">
