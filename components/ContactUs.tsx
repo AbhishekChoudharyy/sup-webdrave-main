@@ -279,14 +279,19 @@ function Input({
   required?: boolean;
 }) {
   return (
-    <div className="relative font-Gilroy w-full">
+    <div className="relative font-Gilroy w-full flex flex-col gap-1">
+      {/* Mobile: clean heading style above the input */}
+      <span className="block sm:hidden text-xs text-[#8c8c8c] font-medium tracking-wide">
+        {label}
+      </span>
+
       <input
         type={type}
         name={name}
         value={value}
         onChange={onChange}
         required={required}
-        placeholder={label}
+        placeholder=" "
         className="
           peer
           w-full
@@ -296,11 +301,10 @@ function Input({
           text-sm
           outline-none
           text-foreground
-          placeholder:text-[#595959]
-          sm:placeholder:text-transparent
         "
       />
 
+      {/* Desktop: standard premium floating label animation */}
       <label
         className="
           hidden
