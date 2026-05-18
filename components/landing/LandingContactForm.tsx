@@ -166,6 +166,10 @@ export default function LandingContactForm({
         {/* RIGHT FORM */}
         <FadeUp delay={0.3}>
           <form onSubmit={handleSubmit} className="space-y-8 w-full">
+            {/* Shield real fields from Chrome's credentials autofill manager */}
+            <input type="text" name="chrome-autofill-dummy-username" style={{ display: "none" }} autoComplete="username" />
+            <input type="password" name="chrome-autofill-dummy-password" style={{ display: "none" }} autoComplete="new-password" />
+
             {/* Hidden fields */}
             <input type="hidden" name="source" value={source} />
             <input type="hidden" name="service" value={service} />
