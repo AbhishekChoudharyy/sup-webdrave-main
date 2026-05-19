@@ -92,11 +92,11 @@ const BlogCard = ({ card }: BlogCardProps) => {
 
 const BlogList = ({ blogs }: { blogs: any[] }) => {
   return (
-    <section className="mt-24 sm:mt-44 px-2 sm:px-4 mx-auto w-full pb-24">
+    <section className="mt-20 sm:mt-44 px-3 sm:px-4 mx-auto w-full pb-24 overflow-x-hidden">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start w-full">
         {/* LEFT: Heading and description */}
         <div className="flex flex-col gap-4 lg:w-[40%] w-full mb-8 lg:mb-0">
-          <h3 className="font-Gilroy font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight text-foreground">
+          <h3 className="font-Gilroy font-bold text-[1.75rem] xs:text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-tight text-foreground">
             Thoughts That{" "}
             <TextWithCross
               text="Shape"

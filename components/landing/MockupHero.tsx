@@ -61,7 +61,7 @@ export default function MockupHero({
   };
 
   return (
-    <div className="relative bg-white overflow-hidden pt-24 pb-12 lg:pt-32 lg:pb-24">
+    <div className="relative bg-white overflow-hidden pt-20 pb-12 lg:pt-32 lg:pb-24">
       {/* Decorative Glows */}
       <div className="absolute top-[20%] left-[10%] w-[40%] h-[40%] bg-slate-100 blur-[120px] rounded-full pointer-events-none z-0" />
       
@@ -70,7 +70,7 @@ export default function MockupHero({
           initial="hidden"
           animate="visible"
           variants={containerVariants}
-          className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center"
+          className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center overflow-x-hidden"
         >
           
           {/* Badge */}
@@ -84,7 +84,7 @@ export default function MockupHero({
 
           {/* Heading */}
           <SwipeUp delay={0.2}>
-            <h1 className="font-Gilroy font-bold text-center text-4xl sm:text-5xl md:text-6xl lg:text-[72px] leading-[1.1] text-slate-900 max-w-4xl mx-auto tracking-tight">
+            <h1 className="font-Gilroy font-bold text-center text-[1.75rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-[72px] leading-[1.1] text-slate-900 max-w-4xl mx-auto tracking-tight">
               {displayTitle1} <br/> {displayTitle2}
             </h1>
           </SwipeUp>
@@ -124,10 +124,10 @@ export default function MockupHero({
 
           {/* Bottom Mockup Graphical Elements */}
           <SwipeUp delay={0.5}>
-            <div className="w-full max-w-4xl mx-auto mt-24 relative h-[300px] sm:h-[400px] md:h-[450px]">
+            <div className="w-full max-w-4xl mx-auto mt-12 sm:mt-24 relative h-[220px] xs:h-[260px] sm:h-[400px] md:h-[450px]">
               
               {/* Left Tilted Card (Bar Chart) */}
-              <div className="absolute top-1/4 -left-4 sm:left-0 w-[45%] sm:w-[35%] h-[65%] bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 z-0 transform -rotate-12 p-4 flex flex-col justify-between">
+              <div className="absolute top-1/4 -left-2 sm:left-0 w-[42%] sm:w-[35%] h-[65%] bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 z-0 transform -rotate-12 p-3 sm:p-4 flex flex-col justify-between">
                  <div>
                     <div className="text-[10px] sm:text-xs font-Gilroy font-medium text-slate-400 mb-1">CPU Spike</div>
                     <div className="text-xl sm:text-3xl font-Gilroy font-bold text-slate-900 mb-4">+32%</div>
@@ -155,7 +155,7 @@ export default function MockupHero({
               </div>
 
               {/* Center Main Card (Line Chart) */}
-              <div className="absolute left-1/2 top-4 -translate-x-1/2 w-[90%] h-full bg-white rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.08)] border border-slate-100 z-10 p-5 sm:p-8 flex flex-col">
+              <div className="absolute left-1/2 top-4 -translate-x-1/2 w-[88%] sm:w-[90%] h-full bg-white rounded-2xl sm:rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.08)] border border-slate-100 z-10 p-4 sm:p-8 flex flex-col">
                 <div className="w-full flex justify-between items-start mb-6">
                    <div>
                       <h3 className="font-Gilroy text-xl sm:text-2xl font-bold text-slate-900">Revenue over time</h3>
@@ -192,7 +192,7 @@ export default function MockupHero({
               </div>
 
               {/* Right Tilted floating speech bubble */}
-              <div className="absolute bottom-8 sm:-right-8 right-0 w-[55%] sm:w-[45%] bg-white rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-slate-100 z-20 transform -rotate-6 p-4 sm:p-6 pb-8">
+              <div className="absolute bottom-4 sm:bottom-8 sm:-right-8 right-0 w-[50%] sm:w-[45%] bg-white rounded-xl sm:rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-slate-100 z-20 transform -rotate-6 p-3 sm:p-6 pb-6 sm:pb-8">
                  <p className="text-xs sm:text-sm font-Gilroy text-slate-500 leading-relaxed tracking-wide">
                    Meta shares fell as investors worried about rising AI spending, margin pressure, and a broader tech sell-off last week globally.
                  </p>

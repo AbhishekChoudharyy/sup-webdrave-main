@@ -279,7 +279,7 @@ export default function FreshHero({
           <div className="absolute bottom-[10%] right-[10%] w-[40%] h-[40%] bg-primary-2/20 blur-[130px] rounded-full pointer-events-none z-0" />
           <div className="absolute top-[40%] left-[40%] w-[30%] h-[30%] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
-          <div className="flex flex-col lg:flex-row items-center justify-between px-6 md:px-16 lg:px-12 lg:min-h-[80vh] min-h-[70vh] relative z-10 pt-6 md:pt-12 lg:pt-[140px]">
+          <div className="flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 md:px-16 lg:px-12 lg:min-h-[80vh] min-h-[80dvh] relative z-10 pt-6 md:pt-12 lg:pt-[140px] overflow-x-hidden">
             <motion.div
                 variants={itemVariants}
                 className="hidden lg:flex flex-col w-[20%] items-center justify-center">
@@ -331,7 +331,7 @@ export default function FreshHero({
             {/* 2. CENTER CONTENT (60%) */}
             <motion.div 
               variants={itemVariants}
-              className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
+              className="w-full lg:w-[60%] px-2 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
               <motion.div variants={itemVariants}>
                 <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 md:gap-3 lg:gap-4 w-full px-4 lg:px-4 py-2">
                   <h3 className="font-Gilroy font-medium text-xs sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
@@ -364,7 +364,7 @@ export default function FreshHero({
 
 
               <motion.div variants={itemVariants}>
-                <h1 className="font-Gilroy font-bold leading-[1.1] text-[1.75rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
+                <h1 className="font-Gilroy font-bold leading-[1.1] text-[1.5rem] xs:text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl mt-4 sm:mt-6">
                   <span className="inline-block">
                     {displayTitle1}{" "}
                     <TextWithCross
@@ -421,11 +421,11 @@ export default function FreshHero({
               </motion.div>
 
               {/* MOBILE ONLY MEDIA ROW (Side-by-side Videos) - PLACED AFTER BUTTONS */}
-              <div className="flex lg:hidden justify-center items-center gap-4 sm:gap-6 mt-6 mb-10">
+              <div className="flex lg:hidden justify-center items-center gap-3 sm:gap-6 mt-6 mb-10 px-2 max-w-full">
                 <motion.div
                   variants={itemVariants}
                 >
-                  <div className="p-1 border border-primary/70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+                  <div className="p-1 border border-primary/70 relative rounded-2xl -rotate-6 shadow-lg bg-background max-w-[130px] sm:max-w-none">
                     <MediaCarousel 
                       mediaArray={media1 || data?.media1} 
                       displayMode={media1Mode || data?.media1Mode}
@@ -439,7 +439,7 @@ export default function FreshHero({
                 <motion.div
                   variants={itemVariants}
                 >
-                  <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+                  <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background max-w-[130px] sm:max-w-none">
                     <MediaCarousel 
                       mediaArray={media2 || data?.media2} 
                       displayMode={media2Mode || data?.media2Mode}

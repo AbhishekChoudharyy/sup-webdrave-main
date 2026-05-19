@@ -109,7 +109,7 @@ const Hero = ({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="py-24"
+      className="py-16 sm:py-24 overflow-x-hidden px-4 sm:px-6 lg:px-8"
     >
       <motion.div variants={itemVariants} className="relative z-[999]">
         <SwipeUp delay={0.2}>
@@ -117,7 +117,7 @@ const Hero = ({
             {brandtype}
           </p>
 
-          <h2 className="text-center text-3xl md:text-5xl font-heading mb-4 lg:mb-8 relative z-[999] pb-4 pt-2 leading-normal">
+          <h2 className="text-center text-2xl sm:text-3xl md:text-5xl font-heading mb-4 lg:mb-8 relative z-[999] pb-4 pt-2 leading-normal">
             {brandName}
           </h2>
         </SwipeUp>
@@ -230,7 +230,7 @@ const Hero = ({
         {/* LEFT CARD */}
         <div className="rounded-3xl border border-lime-300 p-8 bg-[#F7F7F7]">
           <div>
-            <p className="text-4xl lg:text-8xl uppercase tracking-wider font-heading leading-10 stroke-text text-transparent">
+            <p className="text-3xl sm:text-4xl lg:text-8xl uppercase tracking-wider font-heading leading-8 sm:leading-10 stroke-text text-transparent break-words">
               {serviceName}
             </p>
             <SwipeUp delay={0.2}>
@@ -240,7 +240,7 @@ const Hero = ({
 
           <div className="grid md:grid-cols-2 lg:grid-cols-2 mb-4 gap-4">
             <div className="rounded-2xl bg-white p-4 md:p-6 shadow-sm">
-              <p className="text-3xl md:text-5xl font-Gilroy font-bold">
+              <p className="text-2xl sm:text-3xl md:text-5xl font-Gilroy font-bold">
                 <CountUpNumber value={card1Number} />
               </p>
               <SwipeUp delay={0.2}>
@@ -256,7 +256,7 @@ const Hero = ({
                   {card2}
                 </p>
               </SwipeUp>
-              <p className="text-3xl md:text-5xl w-full text-right font-Gilroy font-bold">
+              <p className="text-2xl sm:text-3xl md:text-5xl w-full text-right font-Gilroy font-bold">
                 <CountUpNumber value={card2Number} />
               </p>
             </div>
@@ -269,13 +269,13 @@ const Hero = ({
                   {card3}
                 </p>
               </SwipeUp>
-              <p className="text-3xl md:text-5xl w-full text-right font-Gilroy font-bold">
+              <p className="text-2xl sm:text-3xl md:text-5xl w-full text-right font-Gilroy font-bold">
                 <CountUpNumber value={card3Number} />
               </p>
             </div>
 
             <div className="rounded-2xl bg-white p-4 md:p-6 shadow-sm">
-              <p className="text-3xl md:text-5xl font-Gilroy font-bold">
+              <p className="text-2xl sm:text-3xl md:text-5xl font-Gilroy font-bold">
                 <CountUpNumber value={card4Number} />
               </p>
               <SwipeUp delay={0.2}>

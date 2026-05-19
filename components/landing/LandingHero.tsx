@@ -47,7 +47,7 @@ export default function LandingHero({ headline, subtext, ctaPrimary, ctaSecondar
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="min-h-[90vh] relative flex flex-col pt-16 sm:pt-20 justify-center items-center px-4 sm:px-6"
+      className="min-h-[100dvh] relative flex flex-col pt-16 sm:pt-20 justify-center items-center px-4 sm:px-6 overflow-x-hidden"
     >
       {/* Badge */}
       <SwipeUp delay={0.1}>
@@ -59,7 +59,7 @@ export default function LandingHero({ headline, subtext, ctaPrimary, ctaSecondar
 
       {/* Headline */}
       <SwipeUp delay={0.2}>
-        <h1 className="text-foreground text-center font-Gilroy font-bold text-4xl sm:text-5xl lg:text-7xl lg:leading-20 max-w-4xl">
+        <h1 className="text-foreground text-center font-Gilroy font-bold text-[1.75rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-7xl lg:leading-20 max-w-4xl">
           {headline}
         </h1>
       </SwipeUp>

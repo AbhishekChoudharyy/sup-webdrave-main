@@ -12,10 +12,10 @@ export const AboutPage = ({ data }: { data?: any }) => {
   const hero = data?.hero || {};
 
   return (
-    <section className="min-h-[90vh] w-full overflow-hidden flex items-center justify-center relative">
-      <div className="flex flex-col items-center justify-center px-6 lg:px-12 w-full max-w-5xl mx-auto min-h-[80vh]">
+    <section className="min-h-[100dvh] w-full overflow-hidden flex items-center justify-center relative px-4 sm:px-0">
+      <div className="flex flex-col items-center justify-center px-2 sm:px-6 lg:px-12 w-full max-w-5xl mx-auto min-h-[80dvh]">
         {/* CENTER CONTENT */}
-        <div className="w-full px-4 sm:px-10 lg:px-0 flex flex-col justify-center items-center text-center mx-auto">
+        <div className="w-full px-2 sm:px-10 lg:px-0 flex flex-col justify-center items-center text-center mx-auto">
           <SwipeUp delay={0.2}>
             <div className="flex items-center justify-center w-full mb-4">
               <h3 className="font-Gilroy font-medium text-sm sm:text-base whitespace-nowrap px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
@@ -25,7 +25,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
           </SwipeUp>
 
           <SwipeUp delay={0.2}>
-            <h1 className="font-Gilroy font-bold leading-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
+            <h1 className="font-Gilroy font-bold leading-tight text-[1.75rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
               {hero.headingLine1 || "The"}{" "}
               <TextWithCross
                 text={hero.headingAccentWord || "Story"}
@@ -39,7 +39,7 @@ export const AboutPage = ({ data }: { data?: any }) => {
           </SwipeUp>
 
           <SwipeUp delay={0.3}>
-            <p className="text-sm sm:text-base lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D] mt-6">
+            <p className="text-xs sm:text-sm lg:text-lg font-Gilroy tracking-wide max-w-xl mx-auto opacity-80 leading-relaxed text-[#3D3D3D] mt-4 sm:mt-6">
               {hero.subtitle || "Helping brands grow through authentic storytelling and performance-driven strategies defined for today's digital audience."}
             </p>
           </SwipeUp>

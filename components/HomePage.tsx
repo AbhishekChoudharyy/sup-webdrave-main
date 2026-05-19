@@ -61,9 +61,9 @@ const HomePage = ({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-h-svh w-full overflow-hidden relative"
+      className="min-h-[100dvh] lg:max-h-svh w-full lg:overflow-hidden overflow-x-hidden relative"
     >
-      <div className="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 min-h-[90vh]">
+      <div className="flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 lg:px-12 min-h-[100dvh] lg:min-h-[90vh]">
 
         {/* LEFT MEDIA - HIDDEN ON MOBILE */}
         <motion.div
@@ -189,7 +189,7 @@ const HomePage = ({
         {/* CENTER CONTENT */}
         <motion.div
           variants={mediaVariants}
-          className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-24 lg:mt-32 justify-center items-center text-center">
+          className="w-full lg:w-[60%] px-2 sm:px-10 lg:px-0 flex flex-col mt-20 sm:mt-24 lg:mt-32 justify-center items-center text-center">
           <motion.div variants={itemVariants}>
             <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2 mb-4 lg:mb-6">
               <h3 className="font-Gilroy font-medium text-[10px] sm:text-base whitespace-nowrap flex items-center h-6 sm:h-10">
@@ -220,7 +220,7 @@ const HomePage = ({
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h1 className="font-Gilroy font-bold text-[1.75rem] xs:text-4xl text-center lg:text-7xl lg:leading-20">
+            <h1 className="font-Gilroy font-bold text-[1.5rem] xs:text-[1.75rem] sm:text-4xl md:text-5xl text-center lg:text-7xl lg:leading-20">
               {data.titleLine1}{" "}
               <TextWithCross
                 text={data.titleCrossWord}
@@ -245,11 +245,11 @@ const HomePage = ({
           </motion.div>
 
           {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
-          <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
+          <div className="lg:hidden flex justify-center items-center gap-3 sm:gap-6 mt-8 sm:mt-16 px-2 max-w-full">
             <motion.div
               variants={mediaVariants}
             >
-              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background max-w-[140px] sm:max-w-none">
                 <MediaCarousel
                   mediaArray={data.media1}
                   defaultImg="/images/homepage/first.png"
@@ -262,7 +262,7 @@ const HomePage = ({
             <motion.div
               variants={mediaVariants}
             >
-              <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+              <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background max-w-[140px] sm:max-w-none">
                 <MediaCarousel
                   mediaArray={data.media2}
                   defaultImg="/images/homepage/second.png"
@@ -276,7 +276,7 @@ const HomePage = ({
 
           <motion.div variants={itemVariants}>
             <div
-              className="flex justify-center items-center cursor-pointer group mt-16 mb-10"
+              className="flex justify-center items-center cursor-pointer group mt-8 sm:mt-16 mb-6 sm:mb-10"
               onClick={() =>
                 (window.location.href = data.ctaLink || "/contact-us")
               }>

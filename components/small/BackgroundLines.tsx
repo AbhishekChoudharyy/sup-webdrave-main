@@ -2,7 +2,7 @@ import React from "react";
 
 const BackgroundLines = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="relative min-h-screen mx-5">
+    <div className="relative min-h-screen mx-2 sm:mx-5 overflow-x-hidden">
       <div className="absolute border-x border-bordercolor flex w-full">
         <div className="w-full border-r border-dashed border-bordercolor h-screen"></div>
         <div className="w-full border-r border-dashed border-bordercolor h-screen"></div>

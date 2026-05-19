@@ -118,7 +118,7 @@ const HeroService = ({ service }: { service?: any }) => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="h-screen relative flex flex-col pt-10 justify-center items-center"
+      className="min-h-[100dvh] lg:h-screen relative flex flex-col pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-10 lg:pb-0 justify-center items-center overflow-x-hidden px-4 sm:px-6 lg:px-0"
     >
       {/* 1 */}
       <motion.div 
@@ -340,14 +340,14 @@ const HeroService = ({ service }: { service?: any }) => {
 
 
       {/* Animated Looping Headings */}
-      <div className="relative w-full h-32 lg:h-44 flex items-center justify-center">
+      <div className="relative w-full h-24 sm:h-32 lg:h-44 flex items-center justify-center">
         {headings.map((item: any, index: number) => (
           <h3
             key={index}
             ref={(el) => {
               if (el) headingsRef.current[index] = el;
             }}
-            className="absolute top-0 left-0 right-0 text-foreground text-4xl text-center font-Gilroy font-bold lg:text-7xl lg:leading-20"
+            className="absolute top-0 left-0 right-0 text-foreground text-2xl xs:text-3xl sm:text-4xl text-center font-Gilroy font-bold lg:text-7xl lg:leading-20 px-2"
           >
             {item.titleLine1}{" "}
             <span className="text-background px-2 bg-primary">
@@ -369,18 +369,18 @@ const HeroService = ({ service }: { service?: any }) => {
 
       <div className="flex flex-col items-center w-full">
         <SwipeUp delay={0.2}>
-          <p className={`font-Gilroy text-sm sm:text-base lg:text-lg opacity-80 leading-relaxed max-w-xl text-center lg:text-left pt-4 lg:pt-5`}>
+          <p className={`font-Gilroy text-xs sm:text-sm lg:text-lg opacity-80 leading-relaxed max-w-xl text-center lg:text-left pt-4 lg:pt-5 px-2 sm:px-0`}>
             {service?.description || "We create authentic, creator-led content that connects with audiences and drives action. Our UGC blends storytelling with strategy, delivering relatable visuals that build credibility and boost engagement across platforms."}
           </p>
         </SwipeUp>
 
         {/* MOBILE FLOATING MEDIA - BELOW DESCRIPTION */}
-        <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
+        <div className="lg:hidden flex justify-center items-center gap-3 sm:gap-6 mt-8 sm:mt-16 max-w-full px-2">
             <motion.div
               variants={itemVariants}
               className="flex-shrink-0"
             >
-              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background max-w-[130px] sm:max-w-none">
                 <MediaCarousel
                   mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
                   defaultImg="/images/homepage/first.png"
@@ -393,7 +393,7 @@ const HeroService = ({ service }: { service?: any }) => {
               variants={itemVariants}
               className="flex-shrink-0"
             >
-              <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+              <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl rotate-6 shadow-lg bg-background max-w-[130px] sm:max-w-none">
                 <MediaCarousel
                   mediaArray={service?.media2 && service.media2.length > 0 ? service.media2 : [{ src: service?.image2Src, alt: service?.image2Alt, type: service?.image2Type }]}
                   defaultImg="/images/homepage/second.png"
