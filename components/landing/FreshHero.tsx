@@ -6,8 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 // Small components
 import Magnetic from "../Animation/Magnetic";
-import SwipeUp from "../Animation/SwipeUp";
-import WipeLeft from "../Animation/WipeLeft";
 import TextWithCross from "../small/TextWithCross";
 import OverlappingImages from "../small/OverlappingImages";
 import BackgroundLines from "../small/BackgroundLines";
@@ -257,10 +255,9 @@ export default function FreshHero({
     };
 
     const itemVariants = {
-      hidden: { opacity: 0, y: 20 },
+      hidden: { opacity: 0 },
       visible: { 
         opacity: 1, 
-        y: 0,
         transition: {
           duration: 1.2,
           ease: [0.22, 1, 0.36, 1] as const
@@ -335,7 +332,7 @@ export default function FreshHero({
             <motion.div 
               variants={itemVariants}
               className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-16 lg:mt-0 lg:pt-0 sm:mt-0 justify-center items-center text-center">
-              <WipeLeft delay={0.2}>
+              <motion.div variants={itemVariants}>
                 <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-2 md:gap-3 lg:gap-4 w-full px-4 lg:px-4 py-2">
                   <h3 className="font-Gilroy font-medium text-xs sm:text-base whitespace-nowrap flex items-center h-8 sm:h-10">
                     {globalBadgeText || data?.badge || "Experts in"}
@@ -362,11 +359,11 @@ export default function FreshHero({
                       ),
                   )}
                 </div>
-              </WipeLeft>
+              </motion.div>
 
 
 
-              <SwipeUp delay={0.2}>
+              <motion.div variants={itemVariants}>
                 <h1 className="font-Gilroy font-bold leading-[1.1] text-[2.5rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
                   <span className="inline-block">
                     {displayTitle1}{" "}
@@ -387,16 +384,16 @@ export default function FreshHero({
                     <span className="block sm:inline whitespace-nowrap">{displayTitle2Parts[2]}</span>
                   )}
                 </h1>
-              </SwipeUp>
+              </motion.div>
 
 
-              <SwipeUp delay={0.4}>
+              <motion.div variants={itemVariants}>
                 <p className="mt-6 text-sm sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
                   {displaySubtitle}
                 </p>
-              </SwipeUp>
+              </motion.div>
 
-              <WipeLeft delay={0.6}>
+              <motion.div variants={itemVariants}>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10 mb-6 w-full px-6 sm:px-0">
                   <div onClick={scrollToContact} className="flex justify-center items-center cursor-pointer group w-full sm:w-auto">
                     <button className="p-3 group-hover:text-foreground group-hover:bg-primary px-8 capitalize font-Gilroy tracking-wide text-xs rounded-full bg-foreground text-background transform transition duration-500 ease-in-out">
@@ -421,7 +418,7 @@ export default function FreshHero({
                     </div>
                   )}
                 </div>
-              </WipeLeft>
+              </motion.div>
 
               {/* MOBILE ONLY MEDIA ROW (Side-by-side Videos) - PLACED AFTER BUTTONS */}
               <div className="flex lg:hidden justify-center items-center gap-4 sm:gap-6 mt-6 mb-10">

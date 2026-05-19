@@ -75,38 +75,43 @@ const OverlappingImages: React.FC<OverlappingImagesProps> = ({ items }) => {
     config.item +
     (displayIcons.length - 1) * (config.item - config.overlap);
 
+  // We only animate the width on desktop (non-mobile) to avoid layout shifts on mobile
+  const parentAnims = isMobile 
+    ? {} 
+    : {
+        initial: { width: sizes.desktop.item },
+        animate: { width: containerWidth },
+        transition: {
+          duration: 2,
+          delay: 2.2,
+          ease: easing,
+        }
+      };
+
   return (
     <motion.div
-      className="flex items-end"
-      initial={{ width: config.item }}
-      animate={{ width: containerWidth }}
-      transition={{
-        duration: 2,
-        delay: 2.2,
-        ease: easing,
-      }}
+      className="flex items-end w-auto"
+      {...parentAnims}
     >
       {displayIcons.map((icon, index) => (
         <motion.div
           key={icon.id || index}
-          initial={{ opacity: 0, scale: 0, x: -20 }}
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, scale: 0, x: -20 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{
-            delay: 2.2 + index * (isMobile ? 0.07 : 0.1),
+            delay: isMobile ? 0.3 + index * 0.05 : 2.2 + index * 0.1,
             duration: 0.5,
             ease: easing,
           }}
-          className="relative flex items-center justify-center rounded-full text-xs font-semibold cursor-pointer"
+          className={`relative flex items-center justify-center rounded-full text-xs font-semibold cursor-pointer w-10 h-10 sm:w-[72px] sm:h-[72px] border-2 sm:border-[4px] border-white ${
+            index === 0 ? "ml-0" : "-ml-[22px] sm:-ml-[42px]"
+          }`}
           whileHover={{ 
             scale: 1.1, 
             zIndex: 100,
             transition: { duration: 0.2 }
           }}
           style={{
-            height: config.item,
-            width: config.item,
-            marginLeft: index === 0 ? 0 : -config.overlap,
-            border: `${config.border}px solid white`,
             backgroundColor: icon.bgColor || "#ffffff",
             zIndex: index + 1,
           }}

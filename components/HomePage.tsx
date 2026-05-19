@@ -9,8 +9,6 @@ import FloatingVideo from "./small/FloatingVideo";
 import CustomVideo from "./small/CustomVideo";
 
 import Magnetic from "./Animation/Magnetic";
-import SwipeUp from "./Animation/SwipeUp";
-import WipeLeft from "./Animation/WipeLeft";
 import { motion, AnimatePresence } from "framer-motion";
 import MediaCarousel from "./small/MediaCarousel";
 
@@ -192,7 +190,7 @@ const HomePage = ({
         <motion.div 
           variants={mediaVariants}
           className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-24 lg:mt-32 justify-center items-center text-center">
-          <WipeLeft delay={0.2}>
+          <motion.div variants={itemVariants}>
             <div className="flex flex-wrap min-h-[2.5rem] items-center justify-center gap-3 sm:gap-4 w-full px-2 lg:px-4 py-2 mb-4 lg:mb-6">
               <h3 className="font-Gilroy font-medium text-[10px] sm:text-base whitespace-nowrap flex items-center h-6 sm:h-10">
                 {globalBadgeText || data?.badge || "Experts in"}
@@ -219,9 +217,9 @@ const HomePage = ({
                   ),
               )}
             </div>
-          </WipeLeft>
+          </motion.div>
 
-          <SwipeUp delay={0.2}>
+          <motion.div variants={itemVariants}>
             <h1 className="font-Gilroy font-bold text-4xl text-center lg:text-7xl lg:leading-20">
               {data.titleLine1}{" "}
               <TextWithCross
@@ -238,13 +236,13 @@ const HomePage = ({
               </span>
               {data.titleLine2Parts?.[2] || "experiences"}
             </h1>
-          </SwipeUp>
+          </motion.div>
 
-          <SwipeUp delay={0.2}>
+          <motion.div variants={itemVariants}>
             <p className="mt-6 text-sm sm:text-base tracking-wide max-w-lg font-Gilroy text-center mx-auto opacity-80">
               {data.subtitle}
             </p>
-          </SwipeUp>
+          </motion.div>
 
           {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
           <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
@@ -276,7 +274,7 @@ const HomePage = ({
             </motion.div>
           </div>
 
-          <WipeLeft delay={0.2}>
+          <motion.div variants={itemVariants}>
             <div
               className="flex justify-center items-center cursor-pointer group mt-16 mb-10"
               onClick={() =>
@@ -311,7 +309,7 @@ const HomePage = ({
                 </svg>
               </div>
             </div>
-          </WipeLeft>
+          </motion.div>
         </motion.div>
 
         {/* RIGHT MEDIA - HIDDEN ON MOBILE */}

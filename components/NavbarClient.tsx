@@ -72,8 +72,8 @@ export default function NavbarClient({
       <nav className="mx-auto flex items-center justify-between px-6 py-4">
         {/* LOGO */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
         >
           <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
