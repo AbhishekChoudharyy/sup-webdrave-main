@@ -14,7 +14,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
   const [activeFilter, setActiveFilter] = useState("All");
   const [isMobile, setIsMobile] = useState(true);
 
-  const filteredCards = cardsList.filter((card: any) => 
+  const filteredCards = cardsList.filter((card: any) =>
     activeFilter === "All" || card.serviceName?.toUpperCase() === activeFilter.toUpperCase()
   );
 
@@ -25,7 +25,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
     return () => window.removeEventListener("resize", check);
   }, []);
   return (
-    <div className="flex flex-col mt-28 sm:mt-24 justify-center items-center px-4 sm:px-6 lg:px-0 overflow-x-hidden">
+    <div className="flex flex-col justify-center items-center px-4 sm:px-6 lg:px-0 pt-28 lg:pt-32 pb-12">
       <SwipeUp delay={0.2}>
         <h3 className="text-[1.75rem] xs:text-3xl sm:text-4xl text-center text-foreground font-Gilroy font-bold lg:text-7xl ">
           Closer{" "}
@@ -49,19 +49,18 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-8 py-2.5 rounded-lg font-Gilroy text-sm transition-all duration-200 ${
-                activeFilter === filter
+              className={`px-8 py-2.5 rounded-lg font-Gilroy text-sm transition-all duration-200 ${activeFilter === filter
                   ? "bg-primary text-black font-bold border-b-[4px] border-[#8ec93c] shadow-lg -translate-y-1 active:border-b-0 active:translate-y-0"
                   : "text-foreground/60 hover:text-foreground hover:bg-white/5"
-              }`}
+                }`}
             >
               {filter}
             </button>
           ))}
         </div>
       </div>
-      <div className="relative pt-10 pb-20 w-full overflow-hidden">
-        <div className="absolute inset-x-0 mt-40 z-0">
+      <div className="relative pt-5 pb-10 w-full overflow-hidden flex flex-col justify-center">
+        <div className="absolute inset-0 mt-20 sm:mt-32 -z-10 overflow-hidden pointer-events-none">
           <svg
             width="100%"
             height="100%"
@@ -205,7 +204,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
         <div className="flex sm:hidden justify-center items-center gap-6 mt-10 relative z-30">
           <button className="csp-prev w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-lg hover:bg-black hover:text-white transition-all duration-300 disabled:opacity-30 group">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-active:scale-90 transition-transform">
-              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
           <div className="text-[10px] sm:text-xs font-Gilroy uppercase tracking-[0.2em] text-gray-400 font-bold">
@@ -213,7 +212,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
           </div>
           <button className="csp-next w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center bg-white shadow-lg hover:bg-black hover:text-white transition-all duration-300 disabled:opacity-30 group">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-active:scale-90 transition-transform">
-              <path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         </div>
@@ -229,11 +228,10 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-6 py-2 rounded-lg font-Gilroy text-xs transition-all duration-200 ${
-                activeFilter === filter
+              className={`px-6 py-2 rounded-lg font-Gilroy text-xs transition-all duration-200 ${activeFilter === filter
                   ? "bg-primary text-black font-bold border-b-[4px] border-[#8ec93c] shadow-lg -translate-y-0.5 active:border-b-0 active:translate-y-0"
                   : "text-foreground/60 hover:text-foreground"
-              }`}
+                }`}
             >
               {filter}
             </button>

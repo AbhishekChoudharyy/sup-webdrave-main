@@ -23,9 +23,8 @@ async function page() {
         
         <BackgroundLines>
             <CaseStudyPage caseStudies={allCases} />
+            <div className="h-12 sm:h-20" />
         </BackgroundLines>
-
-        <div className="h-40 sm:h-60" />
 
         <InfiniteLogos logosList={marqueeLogos}  />
 

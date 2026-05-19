@@ -109,7 +109,7 @@ const Hero = ({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="pt-28 pb-16 sm:py-24 overflow-x-hidden px-4 sm:px-6 lg:px-8"
+      className="relative flex flex-col pt-28 lg:pt-32 pb-16 px-4 sm:px-6 lg:px-0"
     >
       <motion.div variants={itemVariants} className="relative z-[999]">
         <SwipeUp delay={0.2}>
@@ -123,8 +123,8 @@ const Hero = ({
         </SwipeUp>
       </motion.div>
 
-      <div className="relative -z-10 w-screen mx-0 h-full">
-        <div className="absolute inset-x-0 mt-10">
+      <div className="absolute inset-0 -z-10 w-full h-full overflow-hidden">
+        <div className="absolute inset-0 mt-10">
           <svg
             width="100%"
             height="100%"
