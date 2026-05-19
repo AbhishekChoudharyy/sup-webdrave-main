@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "SUP Webdrave",
     images: [
       {
-        url: "/images/sup_og_banner.png",
+        url: "/SUP_logo.png", 
         width: 1200,
         height: 630,
         alt: "SUP Webdrave Logo",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SUP | Social Media Marketing Agency",
     description: "We help brands grow through authentic UGC and social media strategies.",
-    images: ["/images/sup_og_banner.png"],
+    images: ["/SUP_logo.png"],
   },
   robots: {
     index: true,
