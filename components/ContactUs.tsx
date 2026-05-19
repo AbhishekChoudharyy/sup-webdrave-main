@@ -256,6 +256,29 @@ export function ContactUs({sectionNumber = "05", data}: {sectionNumber?: string,
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Scroll Hint (Mobile Only) */}
+      <div className="absolute bottom-8 left-0 right-0 flex flex-col items-center justify-center sm:hidden z-10 select-none">
+        <div className="flex flex-col items-center gap-1.5">
+          <span className="font-Gilroy font-semibold text-[10px] tracking-[0.2em] text-[#595959] uppercase">
+            Scroll For More
+          </span>
+          <svg
+            width="12"
+            height="8"
+            viewBox="0 0 12 8"
+            fill="none"
+            className="text-[#595959] opacity-70"
+          >
+            <path
+              d="M1 7L6 2L11 7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
     </section>
   );
 }
