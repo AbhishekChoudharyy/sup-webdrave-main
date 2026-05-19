@@ -278,9 +278,9 @@ export default function CustomVideo({
           <>
             {/* Play/Pause on Left */}
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.5, opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 z-20"
             >
               <button 
@@ -294,9 +294,9 @@ export default function CustomVideo({
 
             {/* Mute on Right */}
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.5, opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-20"
             >
               <button 
@@ -307,6 +307,7 @@ export default function CustomVideo({
                 {isMuted ? <VolumeX size={14} className="sm:w-[18px] sm:h-[18px]" /> : <Volume2 size={14} className="sm:w-[18px] sm:h-[18px]" />}
               </button>
             </motion.div>
+
           </>
         )}
       </AnimatePresence>
