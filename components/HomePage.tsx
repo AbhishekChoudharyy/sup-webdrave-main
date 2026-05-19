@@ -36,8 +36,8 @@ const HomePage = ({
 
   const itemVariants = {
     hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       transition: {
         duration: 1.5,
         ease: [0.22, 1, 0.36, 1] as const
@@ -47,8 +47,8 @@ const HomePage = ({
 
   const mediaVariants = {
     hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       transition: {
         duration: 1.2,
         ease: [0.22, 1, 0.36, 1] as const
@@ -57,16 +57,16 @@ const HomePage = ({
   };
 
   return (
-    <motion.section 
+    <motion.section
       initial="hidden"
       animate="visible"
       variants={containerVariants}
       className="max-h-svh w-full overflow-hidden relative"
     >
       <div className="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 min-h-[90vh]">
-        
+
         {/* LEFT MEDIA - HIDDEN ON MOBILE */}
-        <motion.div 
+        <motion.div
           variants={mediaVariants}
           className="hidden items-center justify-center gap-10 translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
           <div className=" -translate-x-10">
@@ -108,86 +108,86 @@ const HomePage = ({
             </motion.div>
           </div>
           <div className="flex gap-10">
-  <div className="translate-x-5">
-            <motion.div
-              variants={mediaVariants}>
-              <Magnetic>
-                <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                  <MediaCarousel
-                    mediaArray={data.media3}
-                    defaultImg="/images/homepage/first.png"
-                    defaultAlt="Left Media"
-                    layout={data.media3Layout || "rectangle"}
-                  />
-                  {/* Decorative SVG */}
-                  <div className="absolute top-10 -left-6">
-                    <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
-                      <g filter="url(#filter0_f_left)">
-                        <path
-                          d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
-                          fill="var(--color-primary)"
-                        />
-                      </g>
-                      <defs>
-                        <filter
-                          id="filter0_f_left"
-                          x="0"
-                          y="0"
-                          width="34.9751"
-                          height="33.3732"
-                          filterUnits="userSpaceOnUse">
-                          <feGaussianBlur stdDeviation="2" />
-                        </filter>
-                      </defs>
-                    </svg>
+            <div className="translate-x-5">
+              <motion.div
+                variants={mediaVariants}>
+                <Magnetic>
+                  <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
+                    <MediaCarousel
+                      mediaArray={data.media3}
+                      defaultImg="/images/homepage/first.png"
+                      defaultAlt="Left Media"
+                      layout={data.media3Layout || "rectangle"}
+                    />
+                    {/* Decorative SVG */}
+                    <div className="absolute top-10 -left-6">
+                      <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
+                        <g filter="url(#filter0_f_left)">
+                          <path
+                            d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
+                            fill="var(--color-primary)"
+                          />
+                        </g>
+                        <defs>
+                          <filter
+                            id="filter0_f_left"
+                            x="0"
+                            y="0"
+                            width="34.9751"
+                            height="33.3732"
+                            filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="2" />
+                          </filter>
+                        </defs>
+                      </svg>
+                    </div>
                   </div>
-                </div>
-              </Magnetic>
-            </motion.div>
-          </div>
-          <div className="translate-x-5">
-            <motion.div
-              variants={mediaVariants}>
-              <Magnetic>
-                <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
-                  <MediaCarousel
-                    mediaArray={data.media5}
-                    defaultImg="/images/homepage/second.png"
-                    defaultAlt="Left Media"
-                    layout={data.media5Layout || "rectangle"}
-                  />
-                  {/* Decorative SVG */}
-                  <div className="absolute top-10 -left-6">
-                    <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
-                      <g filter="url(#filter0_f_left)">
-                        <path
-                          d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
-                          fill="var(--color-primary)"
-                        />
-                      </g>
-                      <defs>
-                        <filter
-                          id="filter0_f_left"
-                          x="0"
-                          y="0"
-                          width="34.9751"
-                          height="33.3732"
-                          filterUnits="userSpaceOnUse">
-                          <feGaussianBlur stdDeviation="2" />
-                        </filter>
-                      </defs>
-                    </svg>
+                </Magnetic>
+              </motion.div>
+            </div>
+            <div className="translate-x-5">
+              <motion.div
+                variants={mediaVariants}>
+                <Magnetic>
+                  <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl transform lg:-rotate-6 shadow-lg bg-background">
+                    <MediaCarousel
+                      mediaArray={data.media5}
+                      defaultImg="/images/homepage/second.png"
+                      defaultAlt="Left Media"
+                      layout={data.media5Layout || "rectangle"}
+                    />
+                    {/* Decorative SVG */}
+                    <div className="absolute top-10 -left-6">
+                      <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
+                        <g filter="url(#filter0_f_left)">
+                          <path
+                            d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
+                            fill="var(--color-primary)"
+                          />
+                        </g>
+                        <defs>
+                          <filter
+                            id="filter0_f_left"
+                            x="0"
+                            y="0"
+                            width="34.9751"
+                            height="33.3732"
+                            filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="2" />
+                          </filter>
+                        </defs>
+                      </svg>
+                    </div>
                   </div>
-                </div>
-              </Magnetic>
-            </motion.div>
+                </Magnetic>
+              </motion.div>
+            </div>
           </div>
-          </div>
-        
+
         </motion.div>
 
         {/* CENTER CONTENT */}
-        <motion.div 
+        <motion.div
           variants={mediaVariants}
           className="w-full lg:w-[60%] px-6 sm:px-10 lg:px-0 flex flex-col mt-24 lg:mt-32 justify-center items-center text-center">
           <motion.div variants={itemVariants}>
@@ -198,11 +198,11 @@ const HomePage = ({
               {(globalBadges && globalBadges.length > 0
                 ? globalBadges.slice(0, 4)
                 : [
-                    {
-                      imageSrc: data?.badgeImageSrc || "/images/metaLogo.png",
-                      imageAlt: data?.badgeImageAlt || "Meta",
-                    },
-                  ]
+                  {
+                    imageSrc: data?.badgeImageSrc || "/images/metaLogo.png",
+                    imageAlt: data?.badgeImageAlt || "Meta",
+                  },
+                ]
               ).map(
                 (b: any, i: number) =>
                   b.imageSrc && b.imageSrc !== "" && (
@@ -313,125 +313,125 @@ const HomePage = ({
         </motion.div>
 
         {/* RIGHT MEDIA - HIDDEN ON MOBILE */}
-          <motion.div 
-            variants={mediaVariants}
-            className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
-        <div className=" translate-x-10">
-          <motion.div
-            variants={mediaVariants}>
-            <Magnetic strength={0.12}>
-              <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                <MediaCarousel
-                  mediaArray={data.media2}
-                  defaultImg="/images/homepage/second.png"
-                  defaultAlt="Right Media"
-                  layout={data.media2Layout || "vertical"}
-                  priority={true}
-                />
-                {/* Decorative SVG */}
-                <div className="absolute top-10 -right-6 scale-x-[-1]">
-                  <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
-                    <g filter="url(#filter0_f_right)">
-                      <path
-                        d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
-                        fill="var(--color-primary)"
-                      />
-                    </g>
-                    <defs>
-                      <filter
-                        id="filter0_f_right"
-                        x="0"
-                        y="0"
-                        width="34.9751"
-                        height="33.3732"
-                        filterUnits="userSpaceOnUse">
-                        <feGaussianBlur stdDeviation="2" />
-                      </filter>
-                    </defs>
-                  </svg>
+        <motion.div
+          variants={mediaVariants}
+          className="hidden items-center justify-center gap-10 -translate-x-5 translate-y-5 lg:flex-col lg:flex w-[20%]">
+          <div className=" translate-x-10">
+            <motion.div
+              variants={mediaVariants}>
+              <Magnetic strength={0.12}>
+                <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
+                  <MediaCarousel
+                    mediaArray={data.media2}
+                    defaultImg="/images/homepage/second.png"
+                    defaultAlt="Right Media"
+                    layout={data.media2Layout || "vertical"}
+                    priority={true}
+                  />
+                  {/* Decorative SVG */}
+                  <div className="absolute top-10 -right-6 scale-x-[-1]">
+                    <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
+                      <g filter="url(#filter0_f_right)">
+                        <path
+                          d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
+                          fill="var(--color-primary)"
+                        />
+                      </g>
+                      <defs>
+                        <filter
+                          id="filter0_f_right"
+                          x="0"
+                          y="0"
+                          width="34.9751"
+                          height="33.3732"
+                          filterUnits="userSpaceOnUse">
+                          <feGaussianBlur stdDeviation="2" />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </div>
                 </div>
-              </div>
-            </Magnetic>
-          </motion.div>
-        </div>
-        <div className="flex gap-10">
+              </Magnetic>
+            </motion.div>
+          </div>
+          <div className="flex gap-10">
 
-        
-        <div className=" ">
-          <motion.div
-            variants={mediaVariants}>
-            <Magnetic strength={0.12}>
-              <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                <MediaCarousel
-                  mediaArray={data.media4}
-                  defaultImg="/images/homepage/fourth.png"
-                  defaultAlt="Right Media"
-                  layout={data.media4Layout || "rectangle"}
-                />
-                {/* Decorative SVG */}
-                <div className="absolute top-10 -right-6 scale-x-[-1]">
-                  <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
-                    <g filter="url(#filter0_f_right)">
-                      <path
-                        d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
-                        fill="var(--color-primary)"
-                      />
-                    </g>
-                    <defs>
-                      <filter
-                        id="filter0_f_right"
-                        x="0"
-                        y="0"
-                        width="34.9751"
-                        height="33.3732"
-                        filterUnits="userSpaceOnUse">
-                        <feGaussianBlur stdDeviation="2" />
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-              </div>
-            </Magnetic>
-          </motion.div>
-        </div>
-         <div className=" ">
-          <motion.div
-            variants={mediaVariants}>
-            <Magnetic strength={0.12}>
-              <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
-                <MediaCarousel
-                  mediaArray={data.media6}
-                  defaultImg="/images/homepage/fourth.png"
-                  defaultAlt="Right Media"
-                  layout={data.media6Layout || "rectangle"}
-                />
-                {/* Decorative SVG */}
-                <div className="absolute top-10 -right-6 scale-x-[-1]">
-                  <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
-                    <g filter="url(#filter0_f_right)">
-                      <path
-                        d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
-                        fill="var(--color-primary)"
-                      />
-                    </g>
-                    <defs>
-                      <filter
-                        id="filter0_f_right"
-                        x="0"
-                        y="0"
-                        width="34.9751"
-                        height="33.3732"
-                        filterUnits="userSpaceOnUse">
-                        <feGaussianBlur stdDeviation="2" />
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-              </div>
-            </Magnetic>
-          </motion.div>
-        </div>
-        </div>
+
+            <div className=" ">
+              <motion.div
+                variants={mediaVariants}>
+                <Magnetic strength={0.12}>
+                  <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
+                    <MediaCarousel
+                      mediaArray={data.media4}
+                      defaultImg="/images/homepage/fourth.png"
+                      defaultAlt="Right Media"
+                      layout={data.media4Layout || "rectangle"}
+                    />
+                    {/* Decorative SVG */}
+                    <div className="absolute top-10 -right-6 scale-x-[-1]">
+                      <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
+                        <g filter="url(#filter0_f_right)">
+                          <path
+                            d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
+                            fill="var(--color-primary)"
+                          />
+                        </g>
+                        <defs>
+                          <filter
+                            id="filter0_f_right"
+                            x="0"
+                            y="0"
+                            width="34.9751"
+                            height="33.3732"
+                            filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="2" />
+                          </filter>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                </Magnetic>
+              </motion.div>
+            </div>
+            <div className=" ">
+              <motion.div
+                variants={mediaVariants}>
+                <Magnetic strength={0.12}>
+                  <div className="p-1 border border-primary-2/70 relative rounded-2xl transform lg:rotate-6 shadow-lg bg-background">
+                    <MediaCarousel
+                      mediaArray={data.media6}
+                      defaultImg="/images/homepage/fourth.png"
+                      defaultAlt="Right Media"
+                      layout={data.media6Layout || "rectangle"}
+                    />
+                    {/* Decorative SVG */}
+                    <div className="absolute top-10 -right-6 scale-x-[-1]">
+                      <svg width="35" height="34" viewBox="0 0 35 34" fill="none">
+                        <g filter="url(#filter0_f_right)">
+                          <path
+                            d="M18.6403 21.0418C16.1531 21.2604 12.1258 26.6872 10.4231 29.3732C13.6273 22.8316 13.4275 18.7596 12.9271 17.5412C12.7889 15.3096 6.91816 10.9563 4.00005 9.05861C6.94704 10.4472 13.5302 13.0229 16.2867 12.2169C19.0432 11.411 23.0086 6.40316 24.6467 4.00002C21.753 9.20238 21.459 13.2483 21.6737 14.6209C21.4455 17.2729 27.7796 22.1584 30.9752 24.2696C24.496 20.6435 20.0523 20.6069 18.6403 21.0418Z"
+                            fill="var(--color-primary)"
+                          />
+                        </g>
+                        <defs>
+                          <filter
+                            id="filter0_f_right"
+                            x="0"
+                            y="0"
+                            width="34.9751"
+                            height="33.3732"
+                            filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="2" />
+                          </filter>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                </Magnetic>
+              </motion.div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </motion.section>
