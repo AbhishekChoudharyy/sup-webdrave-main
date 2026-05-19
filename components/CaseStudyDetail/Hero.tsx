@@ -109,7 +109,7 @@ const Hero = ({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="py-16 sm:py-24 overflow-x-hidden px-4 sm:px-6 lg:px-8"
+      className="pt-28 pb-16 sm:py-24 overflow-x-hidden px-4 sm:px-6 lg:px-8"
     >
       <motion.div variants={itemVariants} className="relative z-[999]">
         <SwipeUp delay={0.2}>

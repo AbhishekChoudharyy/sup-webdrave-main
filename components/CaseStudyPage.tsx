@@ -25,7 +25,7 @@ const CaseStudyPage = ({ caseStudies }: { caseStudies: any[] }) => {
     return () => window.removeEventListener("resize", check);
   }, []);
   return (
-    <div className="flex flex-col mt-20 sm:mt-24 justify-center items-center px-4 sm:px-6 lg:px-0 overflow-x-hidden">
+    <div className="flex flex-col mt-28 sm:mt-24 justify-center items-center px-4 sm:px-6 lg:px-0 overflow-x-hidden">
       <SwipeUp delay={0.2}>
         <h3 className="text-[1.75rem] xs:text-3xl sm:text-4xl text-center text-foreground font-Gilroy font-bold lg:text-7xl ">
           Closer{" "}

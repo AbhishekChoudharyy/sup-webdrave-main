@@ -92,7 +92,7 @@ const BlogCard = ({ card }: BlogCardProps) => {
 
 const BlogList = ({ blogs }: { blogs: any[] }) => {
   return (
-    <section className="mt-20 sm:mt-44 px-3 sm:px-4 mx-auto w-full pb-24 overflow-x-hidden">
+    <section className="mt-28 sm:mt-44 px-3 sm:px-4 mx-auto w-full pb-24 overflow-x-hidden">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start w-full">
         {/* LEFT: Heading and description */}
         <div className="flex flex-col gap-4 lg:w-[40%] w-full mb-8 lg:mb-0">

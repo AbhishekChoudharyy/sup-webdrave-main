@@ -118,7 +118,7 @@ const HeroService = ({ service }: { service?: any }) => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="min-h-[100dvh] lg:h-screen relative flex flex-col pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-10 lg:pb-0 justify-center items-center overflow-x-hidden px-4 sm:px-6 lg:px-0"
+      className="min-h-[100dvh] lg:h-screen relative flex flex-col pt-28 pb-8 sm:pt-32 sm:pb-12 lg:pt-10 lg:pb-0 justify-center items-center overflow-x-hidden px-4 sm:px-6 lg:px-0"
     >
       {/* 1 */}
       <motion.div 
