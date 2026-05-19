@@ -73,9 +73,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/SUP_logo.png",
-    shortcut: "/SUP_logo.png",
-    apple: "/SUP_logo.png",
+    icon: "/SUP_logo_white.png",
+    shortcut: "/SUP_logo_white.png",
+    apple: "/SUP_logo_white.png",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
