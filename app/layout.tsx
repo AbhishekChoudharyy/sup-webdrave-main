@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     siteName: "SUP Webdrave",
     images: [
       {
-        url: "/images/metaLogo.png",
-        width: 800,
-        height: 600,
+        url: "/images/sup_og_banner.png",
+        width: 1200,
+        height: 630,
         alt: "SUP Webdrave Logo",
       },
     ],
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SUP | Social Media Marketing Agency",
     description: "We help brands grow through authentic UGC and social media strategies.",
-    images: ["/images/metaLogo.png"],
+    images: ["/images/sup_og_banner.png"],
   },
   robots: {
     index: true,
@@ -73,9 +73,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    icon: "/SUP_logo.png",
+    shortcut: "/SUP_logo.png",
+    apple: "/SUP_logo.png",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,

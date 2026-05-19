@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Dot, Menu, X, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "./Animation/Button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -65,9 +66,8 @@ export default function NavbarClient({
 
   return (
     <header
-      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-500 ease-[0.22,1,0.36,1] ${
-        atTop ? "mx-5" : "mx-0"
-      }`}
+      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-500 ease-[0.22,1,0.36,1] ${atTop ? "mx-5" : "mx-0"
+        }`}
     >
       <nav className="mx-auto flex items-center justify-between px-6 py-4">
         {/* LOGO */}
@@ -77,14 +77,14 @@ export default function NavbarClient({
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
         >
           <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
-            SUP
+            <Image src="/SUP_logo.png" alt="logo" width={50} height={50} className="invert" />
           </Link>
         </motion.div>
 
         {/* DESKTOP NAV */}
         <ul className="hidden lg:flex items-center gap-8 xl:gap-12 font-Gilroy">
           {navLinks.map((link, i) => (
-            <motion.li 
+            <motion.li
               key={link.key}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -93,11 +93,10 @@ export default function NavbarClient({
               {!link.dropdown ? (
                 <Link
                   href={link.href!}
-                  className={`text-sm flex items-center transition-colors duration-300 ${
-                    activePage === link.key
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  className={`text-sm flex items-center transition-colors duration-300 ${activePage === link.key
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                    }`}
                 >
                   {activePage === link.key && (
                     <motion.div layoutId="activeDot">
@@ -114,11 +113,10 @@ export default function NavbarClient({
                 >
                   {/* Trigger */}
                   <div
-                    className={`flex items-center gap-1 cursor-pointer text-sm transition-colors duration-300 ${
-                      activePage === link.key
-                        ? "font-medium text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    } `}
+                    className={`flex items-center gap-1 cursor-pointer text-sm transition-colors duration-300 ${activePage === link.key
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                      } `}
                   >
                     {activePage === link.key && (
                       <motion.div layoutId="activeDot">
@@ -164,7 +162,7 @@ export default function NavbarClient({
         </ul>
 
         {/* DESKTOP CTA */}
-        <motion.div 
+        <motion.div
           className="hidden lg:flex"
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -182,7 +180,7 @@ export default function NavbarClient({
       {/* MOBILE MENU */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div 
+          <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -191,15 +189,15 @@ export default function NavbarClient({
           >
             <ul className="flex flex-col gap-5 font-Gilroy py-8">
               {navLinks.map((link, i) => (
-                <motion.li 
+                <motion.li
                   key={link.key}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
                 >
                   {!link.dropdown ? (
-                    <Link 
-                      href={link.href!} 
+                    <Link
+                      href={link.href!}
                       onClick={() => setMobileOpen(false)}
                       className={`text-lg transition-colors ${activePage === link.key ? "text-primary font-bold" : "text-foreground"}`}
                     >
@@ -213,15 +211,14 @@ export default function NavbarClient({
                       >
                         {link.label}
                         <ChevronDown
-                          className={`h-5 w-5 transition-transform duration-300 ${
-                            mobileServicesOpen ? "rotate-180" : ""
-                          }`}
+                          className={`h-5 w-5 transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""
+                            }`}
                         />
                       </button>
 
                       <AnimatePresence>
                         {mobileServicesOpen && (
-                          <motion.ul 
+                          <motion.ul
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
