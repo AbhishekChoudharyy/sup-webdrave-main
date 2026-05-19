@@ -37,9 +37,10 @@ function ConnectButton({ socials = [], href = "/contact-us" }: { socials?: Socia
   }, []);
 
   const onEnter = () => {
+    const space = socials.length > 0 ? (socials.length * 42 + (socials.length - 1) * 12 + 20) : 0;
     // shrink button to the left
     gsap.to(buttonRef.current, {
-      width: `${100 - socials.length * 10}%`,
+      width: space > 0 ? `calc(100% - ${space}px)` : "100%",
       transformOrigin: "left center",
       duration: 0.25,
       ease: "power2.out",
@@ -78,35 +79,58 @@ function ConnectButton({ socials = [], href = "/contact-us" }: { socials?: Socia
   };
 
   return (
-    <div
-      ref={wrapperRef}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      className="relative w-full overflow-hidden"
-    >
-      {/* SOCIALS – BEHIND */}
+    <>
+      {/* MOBILE LAYOUT – DIRECTLY BELOW */}
+      <div className="flex flex-col w-full md:hidden">
+        <div>
+          <Buttondot
+            text="Connect With me"
+            href={href}
+            className="bg-white border border-black rounded-full! w-full"
+            textblack
+          />
+        </div>
+        {socials.length > 0 && (
+          <div className="flex items-center gap-3 mt-3">
+            {socials.map((social, i) => (
+              <Link href={social.href} target='_blank' key={i}>
+                <Social>{socialIcons[social.platform] ?? <Dot></Dot>}</Social>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* DESKTOP LAYOUT – HOVER ANIMATION */}
       <div
-        ref={socialsRef}
-        className="absolute mt-4 inset-y-0 right-4 z-0 flex items-center gap-3"
+        ref={wrapperRef}
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+        className="relative w-full hidden md:block"
       >
-        {socials.map((social, i) => (
-          <Link href={social.href} target='_blank' key={i}>
-          <Social >{socialIcons[social.platform] ?? <Dot></Dot>}</Social>
+        {/* SOCIALS – BEHIND */}
+        <div
+          ref={socialsRef}
+          className="absolute mt-4 inset-y-0 right-4 z-0 flex items-center gap-3"
+        >
+          {socials.map((social, i) => (
+            <Link href={social.href} target='_blank' key={i}>
+              <Social>{socialIcons[social.platform] ?? <Dot></Dot>}</Social>
+            </Link>
+          ))}
+        </div>
 
-          </Link>
-        ))}
+        {/* BUTTON – FRONT */}
+        <div ref={buttonRef} className="relative z-10 w-full">
+          <Buttondot
+            text="Connect With me"
+            href={href}
+            className="bg-white border border-black rounded-full! w-full"
+            textblack
+          />
+        </div>
       </div>
-
-      {/* BUTTON – FRONT */}
-      <div ref={buttonRef} className="relative z-10 w-full">
-        <Buttondot
-          text="Connect With me"
-          href={href}
-          className="bg-white border border-black rounded-full! w-full"
-          textblack
-        />
-      </div>
-    </div>
+    </>
   );
 }
 
