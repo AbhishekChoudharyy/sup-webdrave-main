@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
         const tag = req.nextUrl.searchParams.get("tag");
 
         if (tag) {
-            revalidateTag(tag, "default");
+            revalidateTag(tag, { expire: 0 });
             // Revalidate associated static pages
             if (tag === "team" || tag === "about") {
                 revalidatePath("/about-us");
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
                 "landing-pages",
             ];
 
-            tags.forEach((t) => revalidateTag(t, "default"));
+            tags.forEach((t) => revalidateTag(t, { expire: 0 }));
             revalidatePath("/");
             revalidatePath("/about-us");
             revalidatePath("/case-studies");

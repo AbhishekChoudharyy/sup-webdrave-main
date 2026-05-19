@@ -22,23 +22,23 @@ const Founders = ({ data, teamList }: { data?: any; teamList?: any[] }) => {
       <div className="flex flex-col lg:flex-row lg:justify-between gap-6 mb-12">
         <div className="flex gap-1 items-center">
           <SwipeUp delay={0.2}>
-            <span className="text-xs text-primary">{data?.sectionNumber || "01"}</span>
+            <span className="text-xs text-primary">{data?.sectionNumber ?? "01"}</span>
           </SwipeUp>
           <SwipeUp delay={0.2}>
             <p className="font-Gilroy font-medium text-lg sm:text-xl">
-              {data?.sectionLabel || "Founders"}
+              {data?.sectionLabel ?? "Founders"}
             </p>
           </SwipeUp>
         </div>
 
         <SwipeUp delay={0.2}>
           <h3 className="font-Gilroy font-bold leading-[1.1] text-4xl sm:text-5xl lg:text-7xl">
-            {data?.headingLine1 || "The"}{" "}
-            <TextWithCross text={data?.headingCrossWord || "People"} top={20} left={0} />{" "}
-            {data?.headingLine2 || "Behind"} <br />
-            {data?.headingLine3 || "the"}{" "}
+            {data?.headingLine1 ?? "The"}{" "}
+            <TextWithCross text={data?.headingCrossWord ?? "People"} top={20} left={0} />{" "}
+            {data?.headingLine2 ?? "Behind"} <br />
+            {data?.headingLine3 ?? "the"}{" "}
             <span className="bg-primary-2 text-background px-2 inline-block">
-              {data?.headingAccentWord || "Brand"}
+              {data?.headingAccentWord ?? "Brand"}
             </span>
           </h3>
         </SwipeUp>
