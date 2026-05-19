@@ -249,30 +249,30 @@ const HomePage = ({
           {/* MOBILE FLOATING MEDIA - BELOW TEXT */}
           <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              variants={mediaVariants}
             >
-              <MediaCarousel
-                mediaArray={data.media1}
-                defaultImg="/images/homepage/first.png"
-                defaultAlt="Mobile Work"
-                layout={data.media1Layout || "vertical"}
-                priority={true}
-              />
+              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+                <MediaCarousel
+                  mediaArray={data.media1}
+                  defaultImg="/images/homepage/first.png"
+                  defaultAlt="Mobile Work"
+                  layout={data.media1Layout || "vertical"}
+                  priority={true}
+                />
+              </div>
             </motion.div>
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: 8 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
+              variants={mediaVariants}
             >
-              <MediaCarousel
-                mediaArray={data.media2}
-                defaultImg="/images/homepage/second.png"
-                defaultAlt="Mobile Work"
-                layout={data.media2Layout || "vertical"}
-                priority={true}
-              />
+              <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+                <MediaCarousel
+                  mediaArray={data.media2}
+                  defaultImg="/images/homepage/second.png"
+                  defaultAlt="Mobile Work"
+                  layout={data.media2Layout || "vertical"}
+                  priority={true}
+                />
+              </div>
             </motion.div>
           </div>
 

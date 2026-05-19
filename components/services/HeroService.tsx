@@ -377,30 +377,30 @@ const HeroService = ({ service }: { service?: any }) => {
         {/* MOBILE FLOATING MEDIA - BELOW DESCRIPTION */}
         <div className="lg:hidden flex justify-center items-center gap-6 mt-16">
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: -8 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              variants={itemVariants}
               className="flex-shrink-0"
             >
-              <MediaCarousel
-                mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
-                defaultImg="/images/homepage/first.png"
-                defaultAlt="Mobile Work"
-                layout={service?.imageLayout || "vertical"}
-              />
+              <div className="p-1 border border-primary border-opacity-70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+                <MediaCarousel
+                  mediaArray={service?.media1 && service.media1.length > 0 ? service.media1 : [{ src: service?.imageSrc, alt: service?.imageAlt, type: service?.imageType }]}
+                  defaultImg="/images/homepage/first.png"
+                  defaultAlt="Mobile Work"
+                  layout={service?.imageLayout || "vertical"}
+                />
+              </div>
             </motion.div>
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 0.95, opacity: 1, rotate: 8 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
+              variants={itemVariants}
               className="flex-shrink-0"
             >
-              <MediaCarousel
-                mediaArray={service?.media2 && service.media2.length > 0 ? service.media2 : [{ src: service?.image2Src, alt: service?.image2Alt, type: service?.image2Type }]}
-                defaultImg="/images/homepage/second.png"
-                defaultAlt="Mobile Work"
-                layout={service?.image2Layout || "vertical"}
-              />
+              <div className="p-1 border border-primary-2 border-opacity-70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+                <MediaCarousel
+                  mediaArray={service?.media2 && service.media2.length > 0 ? service.media2 : [{ src: service?.image2Src, alt: service?.image2Alt, type: service?.image2Type }]}
+                  defaultImg="/images/homepage/second.png"
+                  defaultAlt="Mobile Work"
+                  layout={service?.image2Layout || "vertical"}
+                />
+              </div>
             </motion.div>
         </div>
 

@@ -426,34 +426,32 @@ export default function FreshHero({
               {/* MOBILE ONLY MEDIA ROW (Side-by-side Videos) - PLACED AFTER BUTTONS */}
               <div className="flex lg:hidden justify-center items-center gap-4 sm:gap-6 mt-6 mb-10">
                 <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 0.95, opacity: 1, rotate: -8 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
+                  variants={itemVariants}
                 >
-                  <MediaCarousel 
-                    mediaArray={media1 || data?.media1} 
-                    displayMode={media1Mode || data?.media1Mode}
-                    defaultImg="/images/homepage/first.png" 
-                    defaultAlt="Mobile Left" 
-                    autoPlay={autoPlay}
-                    hideControls={hideControls}
-                  />
+                  <div className="p-1 border border-primary/70 relative rounded-2xl -rotate-6 shadow-lg bg-background">
+                    <MediaCarousel 
+                      mediaArray={media1 || data?.media1} 
+                      displayMode={media1Mode || data?.media1Mode}
+                      defaultImg="/images/homepage/first.png" 
+                      defaultAlt="Mobile Left" 
+                      autoPlay={autoPlay}
+                      hideControls={hideControls}
+                    />
+                  </div>
                 </motion.div>
                 <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 0.95, opacity: 1, rotate: 8 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
+                  variants={itemVariants}
                 >
-                  <MediaCarousel 
-                    mediaArray={media2 || data?.media2} 
-                    displayMode={media2Mode || data?.media2Mode}
-                    defaultImg="/images/homepage/second.png" 
-                    defaultAlt="Mobile Right" 
-                    autoPlay={autoPlay}
-                    hideControls={hideControls}
-                  />
+                  <div className="p-1 border border-primary-2/70 relative rounded-2xl rotate-6 shadow-lg bg-background">
+                    <MediaCarousel 
+                      mediaArray={media2 || data?.media2} 
+                      displayMode={media2Mode || data?.media2Mode}
+                      defaultImg="/images/homepage/second.png" 
+                      defaultAlt="Mobile Right" 
+                      autoPlay={autoPlay}
+                      hideControls={hideControls}
+                    />
+                  </div>
                 </motion.div>
               </div>
             </motion.div>
