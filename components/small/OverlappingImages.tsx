@@ -87,10 +87,9 @@ const OverlappingImages: React.FC<OverlappingImagesProps> = ({ items }) => {
           ease: easing,
         }
       };
-
   return (
     <motion.div
-      className="flex items-end w-auto"
+      className="flex items-end w-auto max-sm:!w-auto"
       {...parentAnims}
     >
       {displayIcons.map((icon, index) => (
@@ -103,8 +102,8 @@ const OverlappingImages: React.FC<OverlappingImagesProps> = ({ items }) => {
             duration: 0.5,
             ease: easing,
           }}
-          className={`relative flex items-center justify-center rounded-full text-xs font-semibold cursor-pointer w-10 h-10 sm:w-[72px] sm:h-[72px] border-2 sm:border-[4px] border-white ${
-            index === 0 ? "ml-0" : "-ml-[22px] sm:-ml-[42px]"
+          className={`relative flex items-center justify-center rounded-full text-xs font-semibold cursor-pointer w-8 h-8 sm:w-[72px] sm:h-[72px] border-[1.5px] sm:border-[4px] border-white ${
+            index === 0 ? "ml-0" : "-ml-[18px] sm:-ml-[42px]"
           }`}
           whileHover={{ 
             scale: 1.1, 

@@ -364,7 +364,7 @@ export default function FreshHero({
 
 
               <motion.div variants={itemVariants}>
-                <h1 className="font-Gilroy font-bold leading-[1.1] text-[2.5rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
+                <h1 className="font-Gilroy font-bold leading-[1.1] text-[1.75rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mt-6">
                   <span className="inline-block">
                     {displayTitle1}{" "}
                     <TextWithCross
@@ -375,7 +375,7 @@ export default function FreshHero({
                     />
                   </span>
                   <br className="hidden sm:block" />
-                  <span className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+                  <span className="flex items-center justify-center gap-1.5 sm:gap-3 flex-wrap">
                     <span className="whitespace-nowrap">{displayTitle2Parts[0]}</span>
                     <OverlappingImages items={overlappingImages || data?.overlappingImages} />
                     {displayTitle2Parts[1] && <span className="whitespace-nowrap">{displayTitle2Parts[1]}</span>}

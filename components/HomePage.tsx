@@ -220,7 +220,7 @@ const HomePage = ({
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h1 className="font-Gilroy font-bold text-4xl text-center lg:text-7xl lg:leading-20">
+            <h1 className="font-Gilroy font-bold text-[1.75rem] xs:text-4xl text-center lg:text-7xl lg:leading-20">
               {data.titleLine1}{" "}
               <TextWithCross
                 text={data.titleCrossWord}
@@ -229,7 +229,7 @@ const HomePage = ({
                 className="font-normal"
               />
               <br />
-              <span className="flex items-center justify-center gap-3">
+              <span className="flex items-center justify-center gap-1.5 sm:gap-3">
                 {data.titleLine2Parts?.[0] || "Through"}
                 <OverlappingImages items={data?.overlappingImages} />
                 {data.titleLine2Parts?.[1] || "real"}
