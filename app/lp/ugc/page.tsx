@@ -9,12 +9,16 @@ import {
 } from "@/lib/content";
 import UGCPageClient from "./UGCPageClient";
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  title: "Get Better ROAS with UGC Ads | SUP",
-  description:
-    "Create powerful, authentic User Generated Content with our community of 3000+ UGC Creators PAN India. Drive better ROAS with content that converts.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const landingPage = await getLandingPage("ugc");
+  return {
+    robots: { index: false, follow: false },
+    title: landingPage?.seo?.metaTitle || "Get Better ROAS with UGC Ads | SUP",
+    description:
+      landingPage?.seo?.metaDescription ||
+      "Create powerful, authentic User Generated Content with our community of 3000+ UGC Creators PAN India. Drive better ROAS with content that converts.",
+  };
+}
 
 export default async function UGCPage() {
   const [marqueeLogos, defaultCaseStudies, testimonials, homepage, landingPage] = await Promise.all([

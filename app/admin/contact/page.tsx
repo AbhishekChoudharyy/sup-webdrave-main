@@ -15,10 +15,16 @@ export default function AdminContact() {
 
   function setField(path: string, value: any) {
     setDoc((prev: any) => {
-      const next = JSON.parse(JSON.stringify(prev));
+      const next = JSON.parse(JSON.stringify(prev || {}));
       const keys = path.split(".");
       let obj = next;
-      for (let i = 0; i < keys.length - 1; i++) { obj = obj[keys[i]]; }
+      for (let i = 0; i < keys.length - 1; i++) {
+        const key = keys[i];
+        if (!obj[key]) {
+          obj[key] = !isNaN(Number(keys[i + 1])) ? [] : {};
+        }
+        obj = obj[key];
+      }
       obj[keys[keys.length - 1]] = value;
       return next;
     });

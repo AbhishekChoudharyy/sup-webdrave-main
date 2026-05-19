@@ -32,6 +32,15 @@ export async function POST(req: NextRequest) {
                 revalidatePath("/");
                 revalidatePath("/services/[service]");
             }
+            if (tag === "blogs") {
+                revalidatePath("/blogs");
+                revalidatePath("/blogs/[slug]");
+            }
+            if (tag === "landing-pages") {
+                revalidatePath("/lp/brandkit");
+                revalidatePath("/lp/smm");
+                revalidatePath("/lp/ugc");
+            }
         } else {
             const tags = [
                 "homepage",

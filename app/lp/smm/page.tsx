@@ -9,12 +9,16 @@ import {
 } from "@/lib/content";
 import SMMPageClient from "./SMMPageClient";
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  title: "Grow Your Brand with Social Media Marketing | SUP",
-  description:
-    "We help brands grow on social media through strategic planning, consistent execution, and performance-focused campaigns. Get results that actually matter.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const landingPage = await getLandingPage("smm");
+  return {
+    robots: { index: false, follow: false },
+    title: landingPage?.seo?.metaTitle || "Grow Your Brand with Social Media Marketing | SUP",
+    description:
+      landingPage?.seo?.metaDescription ||
+      "We help brands grow on social media through strategic planning, consistent execution, and performance-focused campaigns. Get results that actually matter.",
+  };
+}
 
 export default async function SMMPage() {
   const [marqueeLogos, defaultCaseStudies, testimonials, homepage, landingPage] = await Promise.all([

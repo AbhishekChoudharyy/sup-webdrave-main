@@ -22,34 +22,76 @@ export default function AdminMarqueeLogos() {
 
   async function updateLogoImage(id: string, src: string) {
     setSaving(true);
-    await fetch(`/api/admin/marquee/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ src }),
-    });
-    setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
-    load();
+    try {
+      await fetch(`/api/admin/marquee/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ src }),
+      });
+      await fetch("/api/revalidate?tag=marquee", { method: "POST" });
+      setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error("Error updating marquee logo:", e);
+    } finally {
+      setSaving(false);
+      load();
+    }
   }
 
   useEffect(() => { load(); }, []);
 
   async function addLogo() {
     if (!newSrc) return;
-    await fetch("/api/admin/marquee", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ src: newSrc, alt: newAlt }) });
-    setNewSrc(""); setNewAlt(""); load();
+    setSaving(true);
+    try {
+      await fetch("/api/admin/marquee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ src: newSrc, alt: newAlt }),
+      });
+      await fetch("/api/revalidate?tag=marquee", { method: "POST" });
+      setNewSrc("");
+      setNewAlt("");
+      setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error("Error adding marquee logo:", e);
+    } finally {
+      setSaving(false);
+      load();
+    }
   }
 
   async function deleteLogo(id: string) {
     if (!confirm("Remove this brand from the marquee?")) return;
-    await fetch(`/api/admin/marquee/${id}`, { method: "DELETE" });
-    load();
+    setSaving(true);
+    try {
+      await fetch(`/api/admin/marquee/${id}`, { method: "DELETE" });
+      await fetch("/api/revalidate?tag=marquee", { method: "POST" });
+      setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error("Error deleting marquee logo:", e);
+    } finally {
+      setSaving(false);
+      load();
+    }
   }
 
   async function saveOrder(ordered: any[]) {
     setSaving(true);
-    const payload = ordered.map((item, i) => ({ _id: item._id, order: i }));
-    await fetch("/api/admin/marquee", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
+    try {
+      const payload = ordered.map((item, i) => ({ _id: item._id, order: i }));
+      await fetch("/api/admin/marquee", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      await fetch("/api/revalidate?tag=marquee", { method: "POST" });
+      setSaved(true); setTimeout(() => setSaved(false), 2000);
+    } catch (e) {
+      console.error("Error saving marquee order:", e);
+    } finally {
+      setSaving(false);
+    }
   }
 
   const I = "w-full px-5 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-black text-sm font-semibold focus:outline-none focus:border-black focus:bg-white transition-all placeholder:text-gray-300";
