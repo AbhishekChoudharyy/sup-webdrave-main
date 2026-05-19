@@ -42,8 +42,8 @@ const OverlappingImages: React.FC<OverlappingImagesProps> = ({ items }) => {
       {displayIcons.map((icon, index) => (
         <motion.div
           key={icon.id || index}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{
             delay: index * 0.05,
             duration: 0.4,
