@@ -14,7 +14,7 @@ import HowWeWork from "@/models/HowWeWork";
 import { Showcase } from "@/models/Showcase";
 import { LandingPage } from "@/models/LandingPage";
 
-const CACHE_TIME = 60 * 60 * 24 * 30; // 30 days caching
+const CACHE_TIME = 60; // 1 minute caching
 
 const DEFAULT_HOMEPAGE = {
     hero: {

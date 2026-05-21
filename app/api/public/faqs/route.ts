@@ -8,6 +8,6 @@ export async function GET(req: NextRequest) {
     const query = page ? { pages: page } : {};
     const items = await FAQ.find(query).sort({ order: 1 }).lean();
     return Response.json(items, {
-        headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+        headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=60" },
     });
 }
