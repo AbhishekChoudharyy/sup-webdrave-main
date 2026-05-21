@@ -273,44 +273,39 @@ export default function CustomVideo({
 
 
       {/* 2. SIMPLE FLOATING BUTTONS (When standard controls are hidden OR when video is paused) */}
-      <AnimatePresence>
-        {(hideControls || !isPlaying) && (isHovered || !isPlaying) && (
-          <>
-            {/* Play/Pause on Left */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 z-20"
+      {(hideControls || !isPlaying) && (
+        <>
+          {/* Play/Pause on Left */}
+          <div
+            className={`absolute bottom-2 left-2 sm:bottom-4 sm:left-4 z-20 transition-opacity duration-300 ${
+              isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+            }`}
+          >
+            <button 
+              type="button"
+              onClick={togglePlay}
+              className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-black/60 transition-all active:scale-90"
             >
-              <button 
-                type="button"
-                onClick={togglePlay}
-                className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-black/60 transition-all active:scale-90"
-              >
-                {isPlaying ? <Pause size={14} className="sm:w-[18px] sm:h-[18px]" fill="white" /> : <Play size={14} className="sm:w-[18px] sm:h-[18px] ml-0.5" fill="white" />}
-              </button>
-            </motion.div>
+              {isPlaying ? <Pause size={14} className="sm:w-[18px] sm:h-[18px]" fill="white" /> : <Play size={14} className="sm:w-[18px] sm:h-[18px] ml-0.5" fill="white" />}
+            </button>
+          </div>
 
-            {/* Mute on Right */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-20"
+          {/* Mute on Right */}
+          <div
+            className={`absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-20 transition-opacity duration-300 ${
+              isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+            }`}
+          >
+            <button 
+              type="button"
+              onClick={toggleMute}
+              className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-black/60 transition-all active:scale-90"
             >
-              <button 
-                type="button"
-                onClick={toggleMute}
-                className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-black/60 transition-all active:scale-90"
-              >
-                {isMuted ? <VolumeX size={14} className="sm:w-[18px] sm:h-[18px]" /> : <Volume2 size={14} className="sm:w-[18px] sm:h-[18px]" />}
-              </button>
-            </motion.div>
-
-          </>
-        )}
-      </AnimatePresence>
+              {isMuted ? <VolumeX size={14} className="sm:w-[18px] sm:h-[18px]" /> : <Volume2 size={14} className="sm:w-[18px] sm:h-[18px]" />}
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -35,11 +35,13 @@ export default function NavbarClient({
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [atTop, setAtTop] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
 
   const closeTimeout = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setAtTop(window.scrollY < window.innerHeight - 50);
     };
@@ -66,7 +68,7 @@ export default function NavbarClient({
 
   return (
     <header
-      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md transition-all duration-500 ease-[0.22,1,0.36,1] ${atTop ? "mx-5" : "mx-0"
+      className={`fixed top-0 z-50 border-x border-b border-bordercolor left-0 right-0 bg-background/80 backdrop-blur-md ${atTop ? "mx-5" : "mx-0"
         }`}
     >
       <nav className="mx-auto flex items-center justify-between px-6 py-4">
@@ -74,7 +76,7 @@ export default function NavbarClient({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
         >
           <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
             <Image src="/SUP_logo.png" alt="logo" width={50} height={50} className="invert" />
@@ -83,12 +85,12 @@ export default function NavbarClient({
 
         {/* DESKTOP NAV */}
         <ul className="hidden lg:flex items-center gap-8 xl:gap-12 font-Gilroy">
-          {navLinks.map((link, i) => (
+          {navLinks.map((link) => (
             <motion.li
               key={link.key}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 + (i * 0.1), duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
             >
               {!link.dropdown ? (
                 <Link
@@ -99,9 +101,7 @@ export default function NavbarClient({
                     }`}
                 >
                   {activePage === link.key && (
-                    <motion.div layoutId="activeDot">
-                      <Dot className="mr-1 text-primary" />
-                    </motion.div>
+                    <Dot className="mr-1 text-primary" />
                   )}
                   {link.label}
                 </Link>
@@ -119,9 +119,7 @@ export default function NavbarClient({
                       } `}
                   >
                     {activePage === link.key && (
-                      <motion.div layoutId="activeDot">
-                        <Dot className="text-primary" />
-                      </motion.div>
+                      <Dot className="text-primary" />
                     )}
                     {link.label}
                   </div>
@@ -164,17 +162,23 @@ export default function NavbarClient({
         {/* DESKTOP CTA */}
         <motion.div
           className="hidden lg:flex"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const, delay: 0.2 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
         >
           <Button text="Contact Us" href="/contact-us" className="" />
         </motion.div>
 
         {/* MOBILE TOGGLE */}
-        <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+        <motion.button
+          className="lg:hidden"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
+        >
           {mobileOpen ? <X /> : <Menu />}
-        </button>
+        </motion.button>
       </nav>
 
       {/* MOBILE MENU */}
