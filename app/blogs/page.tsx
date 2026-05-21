@@ -18,10 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: homepage?.blogsSeo?.metaTitle || "Insights & Updates | SUP",
       description: homepage?.blogsSeo?.metaDescription || "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+      images: [{ url: "/SUP_logo.png" }],
     },
     twitter: {
       title: homepage?.blogsSeo?.metaTitle || "Insights & Updates | SUP",
       description: homepage?.blogsSeo?.metaDescription || "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+      images: ["/SUP_logo.png"],
+    },
+    icons: {
+      icon: "/SUP_logo_black.png",
+      shortcut: "/SUP_logo_black.png",
+      apple: "/SUP_logo_black.png",
     }
   };
 }

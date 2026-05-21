@@ -56,10 +56,17 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: content?.seo?.metaTitle,
       description: content?.seo?.metaDescription,
+      images: [{ url: "/SUP_logo.png" }],
     },
     twitter: {
       title: content?.seo?.metaTitle,
       description: content?.seo?.metaDescription,
+      images: ["/SUP_logo.png"],
+    },
+    icons: {
+      icon: "/SUP_logo_black.png",
+      shortcut: "/SUP_logo_black.png",
+      apple: "/SUP_logo_black.png",
     }
   };
 }

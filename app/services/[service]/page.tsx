@@ -60,12 +60,17 @@ export async function generateMetadata({
     openGraph: {
       title: serviceData.seo?.metaTitle || serviceData.name,
       description: serviceData.seo?.metaDescription || serviceData.description,
-      images: serviceData.imageSrc ? [{ url: serviceData.imageSrc }] : [],
+      images: serviceData.imageSrc ? [{ url: serviceData.imageSrc }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
       title: serviceData.seo?.metaTitle || serviceData.name,
       description: serviceData.seo?.metaDescription || serviceData.description,
-      images: serviceData.imageSrc ? [serviceData.imageSrc] : [],
+      images: serviceData.imageSrc ? [serviceData.imageSrc] : ["/SUP_logo.png"],
+    },
+    icons: {
+      icon: "/SUP_logo_black.png",
+      shortcut: "/SUP_logo_black.png",
+      apple: "/SUP_logo_black.png",
     }
   };
 }

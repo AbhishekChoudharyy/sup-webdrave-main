@@ -30,12 +30,17 @@ export async function generateMetadata({
     openGraph: {
       title: caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`,
       description: caseStudy.seo?.metaDescription || caseStudy.description,
-      images: caseStudy.imageSrc ? [{ url: caseStudy.imageSrc }] : [],
+      images: caseStudy.imageSrc ? [{ url: caseStudy.imageSrc }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
       title: caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`,
       description: caseStudy.seo?.metaDescription || caseStudy.description,
-      images: caseStudy.imageSrc ? [caseStudy.imageSrc] : [],
+      images: caseStudy.imageSrc ? [caseStudy.imageSrc] : ["/SUP_logo.png"],
+    },
+    icons: {
+      icon: "/SUP_logo_black.png",
+      shortcut: "/SUP_logo_black.png",
+      apple: "/SUP_logo_black.png",
     }
   };
 }

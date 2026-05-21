@@ -27,12 +27,17 @@ export async function generateMetadata({
     openGraph: {
       title: blog.seo?.metaTitle || `${blog.title} - Insight`,
       description: blog.seo?.metaDescription || blog.excerpt,
-      images: blog.coverImage ? [{ url: blog.coverImage }] : [],
+      images: blog.coverImage ? [{ url: blog.coverImage }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
       title: blog.seo?.metaTitle || `${blog.title} - Insight`,
       description: blog.seo?.metaDescription || blog.excerpt,
-      images: blog.coverImage ? [blog.coverImage] : [],
+      images: blog.coverImage ? [blog.coverImage] : ["/SUP_logo.png"],
+    },
+    icons: {
+      icon: "/SUP_logo_black.png",
+      shortcut: "/SUP_logo_black.png",
+      apple: "/SUP_logo_black.png",
     }
   };
 }
