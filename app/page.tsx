@@ -77,8 +77,8 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "SUP Webdrave",
-    "url": "https://supwebdrave.com",
-    "logo": "https://supwebdrave.com/images/metaLogo.png",
+    "url": "https://socialupmarketing.in",
+    "logo": "https://socialupmarketing.in/SUP_logo_black.png",
     "sameAs": [
       "https://www.instagram.com/",
       "https://www.linkedin.com/"
@@ -89,10 +89,10 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "SUP Webdrave",
-    "url": "https://supwebdrave.com",
+    "url": "https://socialupmarketing.in",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://supwebdrave.com/search?q={search_term_string}",
+      "target": "https://socialupmarketing.in/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: ['/admin/', '/api/'],
         },
-        sitemap: 'https://supwebdrave.com/sitemap.xml',
+        sitemap: 'https://socialupmarketing.in/sitemap.xml',
     };
 }

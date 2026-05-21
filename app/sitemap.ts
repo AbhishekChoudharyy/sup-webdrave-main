@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getServices, getCaseStudies, getBlogs } from '@/lib/content';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://supwebdrave.com';
+    const baseUrl = 'https://socialupmarketing.in';
 
     const services = await getServices();
     const caseStudies = await getCaseStudies();

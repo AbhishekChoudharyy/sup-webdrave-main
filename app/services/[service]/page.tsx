@@ -93,19 +93,19 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://supwebdrave.com"
+        "item": "https://socialupmarketing.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://supwebdrave.com#services" // Services is a section on home
+        "item": "https://socialupmarketing.in#services" // Services is a section on home
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": serviceData.name,
-        "item": `https://supwebdrave.com/services/${serviceData.slug}`
+        "item": `https://socialupmarketing.in/services/${serviceData.slug}`
       }
     ]
   };

@@ -45,13 +45,13 @@ export default async function Page() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://supwebdrave.com"
+        "item": "https://socialupmarketing.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About Us",
-        "item": "https://supwebdrave.com/about-us"
+        "item": "https://socialupmarketing.in/about-us"
       }
     ]
   };

@@ -65,19 +65,19 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://supwebdrave.com"
+        "item": "https://socialupmarketing.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Case Studies",
-        "item": "https://supwebdrave.com#case-studies"
+        "item": "https://socialupmarketing.in#case-studies"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": caseStudy.brandName,
-        "item": `https://supwebdrave.com/case-studies/${caseStudy.slug}`
+        "item": `https://socialupmarketing.in/case-studies/${caseStudy.slug}`
       }
     ]
   };

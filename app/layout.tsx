@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     template: "%s | SUP"
   },
   description: "We help brands grow through authentic UGC and social media strategies.",
-  metadataBase: new URL("https://supwebdrave.com"), // User should update this if the domain is different
+  metadataBase: new URL("https://socialupmarketing.in"), // User should update this if the domain is different
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "SUP | Social Media Marketing Agency",
     description: "We help brands grow through authentic UGC and social media strategies.",
-    url: "https://supwebdrave.com",
+    url: "https://socialupmarketing.in",
     siteName: "SUP Webdrave",
     images: [
       {
@@ -73,9 +73,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/SUP_logo_white.png",
-    shortcut: "/SUP_logo_white.png",
-    apple: "/SUP_logo_white.png",
+    icon: "/SUP_logo_black.png",
+    shortcut: "/SUP_logo_black.png",
+    apple: "/SUP_logo_black.png",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,

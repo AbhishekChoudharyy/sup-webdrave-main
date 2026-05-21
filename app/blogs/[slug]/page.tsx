@@ -67,19 +67,19 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://supwebdrave.com"
+        "item": "https://socialupmarketing.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Insights",
-        "item": "https://supwebdrave.com/blogs"
+        "item": "https://socialupmarketing.in/blogs"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": blog.title,
-        "item": `https://supwebdrave.com/blogs/${blog.slug}`
+        "item": `https://socialupmarketing.in/blogs/${blog.slug}`
       }
     ]
   };
@@ -89,7 +89,7 @@ export default async function Page({
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://supwebdrave.com/blogs/${blog.slug}`
+      "@id": `https://socialupmarketing.in/blogs/${blog.slug}`
     },
     "headline": blog.title,
     "description": blog.excerpt,
@@ -103,7 +103,7 @@ export default async function Page({
       "name": "SUP Webdrave",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://supwebdrave.com/logo.png"
+        "url": "https://socialupmarketing.in/SUP_logo_black.png"
       }
     },
     "datePublished": blog.publishDate || blog.createdAt,
