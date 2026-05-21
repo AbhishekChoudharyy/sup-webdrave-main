@@ -51,7 +51,7 @@ export function CTA({ data }: { data?: any }) {
               <Eye />
             </div>
 
-            <CTAButton text={data?.ctaText || "Book a Call on Topmate"} href={data?.ctaLink || "/contact"} />
+            <CTAButton text={data?.ctaText || "Book a Call on Topmate"} href={data?.ctaLink || "/contact-us"} />
           </section>
 
           {/* Right Image - Aman with Magnetic */}
