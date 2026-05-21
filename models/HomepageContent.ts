@@ -145,8 +145,16 @@ const HomepageContentSchema = new Schema({
         ctaLink: { type: String, default: "/contact" },
     },
     seo: {
-        metaTitle: { type: String, default: "SUP Webdrave | Social Media Marketing Agency" },
+        metaTitle: { type: String, default: "SUP | Social Media Marketing Agency" },
         metaDescription: { type: String, default: "We help brands grow through authentic UGC and social media strategies." },
+    },
+    blogsSeo: {
+        metaTitle: { type: String, default: "Insights & Updates | SUP" },
+        metaDescription: { type: String, default: "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically." },
+    },
+    caseStudiesSeo: {
+        metaTitle: { type: String, default: "Success Stories & Case Studies | SUP" },
+        metaDescription: { type: String, default: "Read how we partner with brands to scale their social presence and deliver high-performance UGC." },
     },
     globalBadgeText: { type: String, default: "Experts in" },
     globalBadges: {

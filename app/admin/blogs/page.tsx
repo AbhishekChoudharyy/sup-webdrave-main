@@ -2,15 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Pencil, Trash2, RefreshCw, FileText } from "lucide-react";
+import { Plus, Pencil, Trash2, RefreshCw, FileText, Save, ShieldCheck } from "lucide-react";
 
 export default function AdminBlogs() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [homepage, setHomepage] = useState<any>(null);
+  const [savingSeo, setSavingSeo] = useState(false);
+  const [savedSeo, setSavedSeo] = useState(false);
 
   function load() {
     setLoading(true);
     fetch("/api/admin/blogs").then((r) => r.json()).then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); });
+    fetch("/api/admin/homepage").then((r) => r.json()).then((d) => setHomepage(d));
   }
 
   useEffect(() => { load(); }, []);
@@ -20,6 +24,25 @@ export default function AdminBlogs() {
     await fetch(`/api/admin/blogs/${id}`, { method: "DELETE" });
     await fetch("/api/revalidate?tag=blogs", { method: "POST" });
     load();
+  }
+
+  async function handleSaveSeo() {
+    if (!homepage) return;
+    setSavingSeo(true);
+    try {
+      await fetch("/api/admin/homepage", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(homepage),
+      });
+      await fetch("/api/revalidate?tag=blogs", { method: "POST" });
+      setSavedSeo(true);
+      setTimeout(() => setSavedSeo(false), 2000);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setSavingSeo(false);
+    }
   }
 
   return (
@@ -44,6 +67,59 @@ export default function AdminBlogs() {
           <Plus size={18} strokeWidth={3} />
           <span>New Blog Post</span>
         </Link>
+      </div>
+
+      {/* Blogs Listing Page SEO */}
+      <div className="bg-white border border-gray-100 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-all duration-500 relative overflow-hidden mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-violet-600 border border-violet-100">
+              <ShieldCheck size={18} />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-black font-Gilroy">Blogs Listing Page SEO</h2>
+              <p className="text-muted-foreground text-xs font-medium">Configure search engine values for the main /blogs page</p>
+            </div>
+          </div>
+          <button
+            onClick={handleSaveSeo}
+            disabled={savingSeo || !homepage}
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-black hover:bg-gray-800 disabled:opacity-60 text-white text-xs font-bold transition-all shadow-sm"
+          >
+            {savingSeo ? <RefreshCw size={14} className="animate-spin" /> : <Save size={14} />}
+            <span>{savedSeo ? "Saved!" : "Save SEO"}</span>
+          </button>
+        </div>
+
+        {homepage && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 block">Meta Title</label>
+              <input
+                className="w-full px-5 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-black text-sm font-semibold focus:outline-none focus:border-black focus:bg-white transition-all placeholder:text-gray-300"
+                value={homepage.blogsSeo?.metaTitle ?? ""}
+                onChange={(e) => setHomepage((p: any) => ({
+                  ...p,
+                  blogsSeo: { ...(p.blogsSeo || {}), metaTitle: e.target.value }
+                }))}
+                placeholder="e.g. Insights & Updates | SUP"
+              />
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 block">Meta Description</label>
+              <textarea
+                rows={2}
+                className="w-full px-5 py-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-black text-sm font-semibold focus:outline-none focus:border-black focus:bg-white transition-all placeholder:text-gray-300"
+                value={homepage.blogsSeo?.metaDescription ?? ""}
+                onChange={(e) => setHomepage((p: any) => ({
+                  ...p,
+                  blogsSeo: { ...(p.blogsSeo || {}), metaDescription: e.target.value }
+                }))}
+                placeholder="e.g. Dive into our latest strategies..."
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {loading ? (

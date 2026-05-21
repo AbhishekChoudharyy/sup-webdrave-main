@@ -8,10 +8,23 @@ import BlogList from '@/components/BlogList';
 import { getHomepageContent, getMarqueeLogos, getTestimonials, getBlogs, getServices } from '@/lib/content';
 import Services from '@/components/Services';
 
-export const metadata = {
-  title: "Insights & Updates | SUP Webdrave",
-  description: "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const homepage = await getHomepageContent();
+  return {
+    title: homepage?.blogsSeo?.metaTitle || "Insights & Updates | SUP",
+    description: homepage?.blogsSeo?.metaDescription || "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+    openGraph: {
+      title: homepage?.blogsSeo?.metaTitle || "Insights & Updates | SUP",
+      description: homepage?.blogsSeo?.metaDescription || "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+    },
+    twitter: {
+      title: homepage?.blogsSeo?.metaTitle || "Insights & Updates | SUP",
+      description: homepage?.blogsSeo?.metaDescription || "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+    }
+  };
+}
 
 export default async function Page() {
   const [homepage, testimonials, marqueeLogos, services, allBlogs] = await Promise.all([

@@ -63,7 +63,7 @@ const AboutContentSchema = new Schema({
         body: { type: String, default: "" },
     },
     seo: {
-        metaTitle: { type: String, default: "About Us | SUP Webdrave" },
+        metaTitle: { type: String, default: "About Us | SUP" },
         metaDescription: { type: String, default: "" },
     },
 }, { timestamps: true });

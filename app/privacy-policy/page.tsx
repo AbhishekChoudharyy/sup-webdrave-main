@@ -4,7 +4,7 @@ import { getHomepageContent, getContactContent } from "@/lib/content";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SUP Webdrave",
+  title: "Privacy Policy | SUP",
   description: "Read about how Social Up Marketing collects, uses, stores, and safeguards your personal information and brand data.",
   robots: {
     index: true,

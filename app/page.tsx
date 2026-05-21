@@ -76,7 +76,7 @@ export default async function Home() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "SUP Webdrave",
+    "name": "SUP",
     "url": "https://socialupmarketing.in",
     "logo": "https://socialupmarketing.in/SUP_logo_black.png",
     "sameAs": [
@@ -88,7 +88,7 @@ export default async function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "SUP Webdrave",
+    "name": "SUP",
     "url": "https://socialupmarketing.in",
     "potentialAction": {
       "@type": "SearchAction",

@@ -100,7 +100,7 @@ export default async function Page({
     },  
     "publisher": {
       "@type": "Organization",
-      "name": "SUP Webdrave",
+      "name": "SUP",
       "logo": {
         "@type": "ImageObject",
         "url": "https://socialupmarketing.in/SUP_logo_black.png"

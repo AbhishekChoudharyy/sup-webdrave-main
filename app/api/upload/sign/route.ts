@@ -10,7 +10,7 @@ cloudinary.config({
 export async function POST(req: NextRequest) {
     try {
         const timestamp = Math.round(new Date().getTime() / 1000);
-        const folder = "sup-webdrave";
+        const folder = "sup";
 
         // Generate signature for direct client-side upload
         const signature = cloudinary.utils.api_sign_request(

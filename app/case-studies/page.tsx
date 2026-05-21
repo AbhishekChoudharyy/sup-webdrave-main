@@ -8,6 +8,24 @@ import Testimonials from "@/components/Testimonials";
 import StackCards from '@/components/Animation/StackCards'
 import { getHomepageContent, getMarqueeLogos, getTestimonials, getCaseStudies } from '@/lib/content'
 
+import { Metadata } from 'next'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const homepage = await getHomepageContent();
+  return {
+    title: homepage?.caseStudiesSeo?.metaTitle || "Success Stories & Case Studies | SUP",
+    description: homepage?.caseStudiesSeo?.metaDescription || "Read how we partner with brands to scale their social presence and deliver high-performance UGC.",
+    openGraph: {
+      title: homepage?.caseStudiesSeo?.metaTitle || "Success Stories & Case Studies | SUP",
+      description: homepage?.caseStudiesSeo?.metaDescription || "Read how we partner with brands to scale their social presence and deliver high-performance UGC.",
+    },
+    twitter: {
+      title: homepage?.caseStudiesSeo?.metaTitle || "Success Stories & Case Studies | SUP",
+      description: homepage?.caseStudiesSeo?.metaDescription || "Read how we partner with brands to scale their social presence and deliver high-performance UGC.",
+    }
+  };
+}
+
 async function page() {
     const [homepage, testimonials, marqueeLogos, allCases] = await Promise.all([
       getHomepageContent(),

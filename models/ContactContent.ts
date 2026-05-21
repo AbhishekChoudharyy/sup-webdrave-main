@@ -19,7 +19,7 @@ const ContactContentSchema = new Schema({
         address: { type: String, default: "" },
     },
     seo: {
-        metaTitle: { type: String, default: "Contact Us | SUP Webdrave" },
+        metaTitle: { type: String, default: "Contact Us | SUP" },
         metaDescription: { type: String, default: "" },
     },
 }, { timestamps: true });

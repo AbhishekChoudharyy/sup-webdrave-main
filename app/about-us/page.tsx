@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const content = await getAboutContent();
   return {
     title: content?.seo?.metaTitle || "About Us",
-    description: content?.seo?.metaDescription || "Learn about the team behind SUP Webdrave.",
+    description: content?.seo?.metaDescription || "Learn about the team behind SUP.",
     openGraph: {
       title: content?.seo?.metaTitle,
       description: content?.seo?.metaDescription,

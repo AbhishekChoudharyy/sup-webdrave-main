@@ -4,7 +4,7 @@ import { getHomepageContent, getContactContent } from "@/lib/content";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | SUP Webdrave",
+  title: "Terms and Conditions | SUP",
   description: "Review the terms, rules, and conditions for utilizing the platforms and services provided by Social Up Marketing.",
   robots: {
     index: true,

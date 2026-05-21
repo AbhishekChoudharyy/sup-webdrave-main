@@ -122,11 +122,11 @@ export default function AdminLoginPage() {
         <div className="mt-10 flex flex-col items-center gap-4">
           <div className="flex items-center gap-6">
             <div className="h-px w-8 bg-gray-200" />
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">Powered by Web Drave</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">Powered by SUP</p>
             <div className="h-px w-8 bg-gray-200" />
           </div>
           <p className="text-[10px] font-medium text-gray-400">
-           © 2026 Webdrave Digital Agency
+           © 2026 SUP
           </p>
         </div>
       </div>

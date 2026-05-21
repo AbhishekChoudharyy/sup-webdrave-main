@@ -81,7 +81,7 @@ async function main() {
                 headingLine2: "Clients",
             },
             seo: {
-                metaTitle: "SUP Webdrave | Social Media Marketing Agency",
+                metaTitle: "SUP | Social Media Marketing Agency",
                 metaDescription: "We help brands grow through authentic UGC and social media strategies.",
             },
         });
@@ -176,7 +176,7 @@ async function main() {
             brandsPartneredSubtext: "Trusted by fast-growing and established brands",
             ugcDeliveredLabel: "UGC Delivered",
             ugcDeliveredSubtext: "Scroll-stopping videos crafted to convert and perform",
-            seo: { metaTitle: "Contact Us | SUP Webdrave", metaDescription: "Get in touch with our team." },
+            seo: { metaTitle: "Contact Us | SUP", metaDescription: "Get in touch with our team." },
         });
         console.log("✅ Contact content seeded");
     } else {
@@ -229,7 +229,7 @@ async function main() {
                 ],
             },
             vision: { headingLine1: "Our", headingAccentWord: "Vision", body: "" },
-            seo: { metaTitle: "About Us | SUP Webdrave", metaDescription: "Learn about the team behind SUP Webdrave." },
+            seo: { metaTitle: "About Us | SUP", metaDescription: "Learn about the team behind SUP." },
         });
         console.log("✅ About content seeded");
     } else {

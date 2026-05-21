@@ -65,8 +65,16 @@ const DEFAULT_HOMEPAGE = {
         headingLine2: "Clients",
     },
     seo: {
-        metaTitle: "SUP Webdrave | Social Media Marketing Agency",
+        metaTitle: "SUP | Social Media Marketing Agency",
         metaDescription: "We help brands grow through authentic UGC and social media strategies.",
+    },
+    blogsSeo: {
+        metaTitle: "Insights & Updates | SUP",
+        metaDescription: "Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.",
+    },
+    caseStudiesSeo: {
+        metaTitle: "Success Stories & Case Studies | SUP",
+        metaDescription: "Read how we partner with brands to scale their social presence and deliver high-performance UGC.",
     },
     footer: {
         instagram: "https://instagram.com",
@@ -125,7 +133,7 @@ const DEFAULT_ABOUT = {
         ],
     },
     vision: { headingLine1: "Our", headingAccentWord: "Vision", body: "" },
-    seo: { metaTitle: "About Us | SUP Webdrave", metaDescription: "Learn about the team behind SUP Webdrave." },
+    seo: { metaTitle: "About Us | SUP", metaDescription: "Learn about the team behind SUP." },
 };
 
 const DEFAULT_CONTACT = {
@@ -142,7 +150,7 @@ const DEFAULT_CONTACT = {
     ugcDeliveredSubtext: "Scroll-stopping videos crafted to convert and perform",
     contactInfo: { email: "", phone: "", address: "" },
     mapEmbedUrl: "",
-    seo: { metaTitle: "Contact Us | SUP Webdrave", metaDescription: "Get in touch with our team." },
+    seo: { metaTitle: "Contact Us | SUP", metaDescription: "Get in touch with our team." },
 };
 
 const DEFAULT_SERVICES = [
@@ -286,7 +294,7 @@ const DEFAULT_BLOGS = [
         section1Heading: "The Shift to Community-Led Growth",
         section1Text: "Brands are no longer just talking to audiences; they are building communities. By leveraging the voices of their existing customers, companies can create a self-sustaining cycle of trust and brand loyalty that traditional advertising simply cannot match.",
         quoteText: "Authenticity is the soul of modern content strategy. It's not about being perfect; it's about being real.",
-        quoteAuthor: "SUP Webdrave",
+        quoteAuthor: "SUP",
         section2Heading: "Metrics That Actually Matter",
         section2Text: "Forget vanity metrics like likes and followers. Engagement and conversion are driven by deep brand connection. We analyze how high-quality UGC translates directly into customer acquisition costs and long-term lifetime value.",
         conclusionHeading: "Stay Ahead of the Curve",

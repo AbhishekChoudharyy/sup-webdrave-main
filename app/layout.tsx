@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     title: "SUP | Social Media Marketing Agency",
     description: "We help brands grow through authentic UGC and social media strategies.",
     url: "https://socialupmarketing.in",
-    siteName: "SUP Webdrave",
+    siteName: "SUP",
     images: [
       {
         url: "/SUP_logo.png", 
         width: 1200,
         height: 630,
-        alt: "SUP Webdrave Logo",
+        alt: "SUP Logo",
       },
     ],
     locale: "en_US",

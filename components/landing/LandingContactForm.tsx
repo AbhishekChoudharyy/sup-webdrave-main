@@ -245,7 +245,7 @@ export default function LandingContactForm({
                   We&apos;ve Got Your Message!
                 </h3>
                 <p className="font-Gilroy text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
-                  Thank you for reaching out to SUP Webdrave. Our growth team will connect with you within 24 hours.
+                  Thank you for reaching out to SUP. Our growth team will connect with you within 24 hours.
                 </p>
               </div>
 
