@@ -31,6 +31,7 @@ export async function POST(req: NextRequest) {
             if (tag === "services") {
                 revalidatePath("/");
                 revalidatePath("/services/[service]");
+                revalidatePath("/api/public/services");
             }
             if (tag === "blogs") {
                 revalidatePath("/blogs");
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
             revalidatePath("/about-us");
             revalidatePath("/case-studies");
             revalidatePath("/contact-us");
+            revalidatePath("/api/public/services");
         }
 
         return Response.json({ revalidated: true });

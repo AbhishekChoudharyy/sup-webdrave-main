@@ -1,11 +1,9 @@
 import { NextRequest } from "next/server";
-import { connectDB } from "@/lib/mongodb";
-import { Service } from "@/models/Service";
+import { getServices } from "@/lib/content";
 
 export async function GET(req: NextRequest) {
-    await connectDB();
-    const items = await Service.find({ status: "published" }).sort({ order: 1 }).lean();
+    const items = await getServices();
     return Response.json(items, {
-        headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=60" },
+        headers: { "Cache-Control": "public, s-maxage=31536000, stale-while-revalidate=60" },
     });
 }

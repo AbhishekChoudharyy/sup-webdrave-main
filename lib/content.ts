@@ -14,7 +14,7 @@ import HowWeWork from "@/models/HowWeWork";
 import { Showcase } from "@/models/Showcase";
 import { LandingPage } from "@/models/LandingPage";
 
-const CACHE_TIME = 60; // 1 minute caching
+const CACHE_TIME: false | number = false; // Disable time-based revalidation, use on-demand revalidation (revalidateTag)
 
 const DEFAULT_HOMEPAGE = {
     hero: {
