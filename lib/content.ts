@@ -385,8 +385,8 @@ export const getServices = unstable_cache(
     { tags: ["services"], revalidate: CACHE_TIME }
 );
 
-export const getServiceBySlug = (slug: string) => unstable_cache(
-    async () => {
+export const getServiceBySlug = unstable_cache(
+    async (slug: string) => {
         await connectDB();
 
         const doc = await Service.findOne({ slug, status: "published" }).lean();
@@ -397,12 +397,12 @@ export const getServiceBySlug = (slug: string) => unstable_cache(
         }
         return serialize(doc);
     },
-    ["content_service_slug", slug],
+    ["content_service_slug"],
     { tags: ["services"], revalidate: CACHE_TIME }
-)();
+);
 
-export const getCaseStudies = (onlyFeatured = false) => unstable_cache(
-    async () => {
+export const getCaseStudies = unstable_cache(
+    async (onlyFeatured = false) => {
         await connectDB();
         const query: any = { status: "published" };
         if (onlyFeatured) query.showOnHomepage = true;
@@ -415,12 +415,12 @@ export const getCaseStudies = (onlyFeatured = false) => unstable_cache(
         }
         return serialize(docs);
     },
-    ["content_case_studies", onlyFeatured ? "featured" : "all"],
+    ["content_case_studies"],
     { tags: ["case-studies"], revalidate: CACHE_TIME }
-)();
+);
 
-export const getCaseStudyBySlug = (slug: string) => unstable_cache(
-    async () => {
+export const getCaseStudyBySlug = unstable_cache(
+    async (slug: string) => {
         await connectDB();
         const doc = await CaseStudy.findOne({ slug, status: "published" }).lean();
         if (!doc) {
@@ -430,9 +430,9 @@ export const getCaseStudyBySlug = (slug: string) => unstable_cache(
         }
         return serialize(doc);
     },
-    ["content_casestudy_slug", slug],
+    ["content_casestudy_slug"],
     { tags: ["case-studies"], revalidate: CACHE_TIME }
-)();
+);
 
 export const getTestimonials = unstable_cache(
     async () => {
@@ -448,8 +448,8 @@ export const getTestimonials = unstable_cache(
     { tags: ["testimonials"], revalidate: CACHE_TIME }
 );
 
-export const getFAQs = (pageFilter?: string) => unstable_cache(
-    async () => {
+export const getFAQs = unstable_cache(
+    async (pageFilter?: string) => {
         await connectDB();
         const query = pageFilter ? { pages: pageFilter } : {};
         const docs = await FAQ.find(query).sort({ order: 1 }).lean();
@@ -460,9 +460,9 @@ export const getFAQs = (pageFilter?: string) => unstable_cache(
         }
         return serialize(docs);
     },
-    ["content_faqs", pageFilter || "all"],
+    ["content_faqs"],
     { tags: ["faqs"], revalidate: CACHE_TIME }
-)();
+);
 
 export const getMarqueeLogos = unstable_cache(
     async () => {
@@ -506,8 +506,8 @@ export const getBlogs = unstable_cache(
     { tags: ["blogs"], revalidate: CACHE_TIME }
 );
 
-export const getBlogBySlug = (slug: string) => unstable_cache(
-    async () => {
+export const getBlogBySlug = unstable_cache(
+    async (slug: string) => {
         await connectDB();
         const doc = await Blog.findOne({ slug, status: "published" }).lean();
         if (!doc) {
@@ -518,9 +518,9 @@ export const getBlogBySlug = (slug: string) => unstable_cache(
         }
         return serialize(doc);
     },
-    ["content_blog_slug", slug],
+    ["content_blog_slug"],
     { tags: ["blogs"], revalidate: CACHE_TIME }
-)();
+);
 
 export const getHowWeWork = unstable_cache(
     async () => {
@@ -550,8 +550,8 @@ export const getShowcase = unstable_cache(
     { tags: ["showcase"], revalidate: CACHE_TIME }
 );
 
-export const getLandingPage = (slug: string) => unstable_cache(
-    async () => {
+export const getLandingPage = unstable_cache(
+    async (slug: string) => {
         await connectDB();
         const doc = await LandingPage.findOne({ slug }).lean();
         if (!doc) {
@@ -560,6 +560,6 @@ export const getLandingPage = (slug: string) => unstable_cache(
         }
         return serialize(doc);
     },
-    ["content_landing_page", slug],
+    ["content_landing_page"],
     { tags: ["landing-pages"], revalidate: CACHE_TIME }
-)();
+);
