@@ -94,36 +94,36 @@ export default async function Page({
 
       <BackgroundLines>
         <Hero
-          brandtype={caseStudy.title}
-          brandName={caseStudy.brandName}
-          serviceName={caseStudy.serviceName}
-          description={caseStudy.description}
-          images={caseStudy.images}
-          card1={caseStudy.card1}
-          card1Number={caseStudy.card1Number}
-          card2={caseStudy.card2}
-          card2Number={caseStudy.card2Number}
-          card3={caseStudy.card3}
-          card3Number={caseStudy.card3Number}
-          card4={caseStudy.card4}
-          card4Number={caseStudy.card4Number}
+          brandtype={caseStudy.title || ""}
+          brandName={caseStudy.brandName || ""}
+          serviceName={caseStudy.serviceName || ""}
+          description={caseStudy.description || ""}
+          images={caseStudy.images || []}
+          card1={caseStudy.card1 || ""}
+          card1Number={caseStudy.card1Number || ""}
+          card2={caseStudy.card2 || ""}
+          card2Number={caseStudy.card2Number || ""}
+          card3={caseStudy.card3 || ""}
+          card3Number={caseStudy.card3Number || ""}
+          card4={caseStudy.card4 || ""}
+          card4Number={caseStudy.card4Number || ""}
         />
       </BackgroundLines>
 
       <InfiniteLogos logosList={marqueeLogos} />
 
-      <AboutBrand aboutBrand={caseStudy.aboutBrand} />
+      <AboutBrand aboutBrand={caseStudy.aboutBrand || ""} />
 
-      <CampaignObjective campaignObjective={caseStudy.campaignObjective} />
+      <CampaignObjective campaignObjective={caseStudy.campaignObjective || ""} />
 
-      <WhatWeDid whatWeDid={caseStudy.whatWeDid} images={caseStudy.images} />
+      <WhatWeDid whatWeDid={caseStudy.whatWeDid || ""} images={caseStudy.images || []} />
 
       <Results
-        results={caseStudy.results}
-        resultscard1={caseStudy.resultscard1}
-        resultscard1Number={caseStudy.resultscard1Number}
-        resultscard2={caseStudy.resultscard2}
-        resultscard2Number={caseStudy.resultscard2Number}
+        results={caseStudy.results || ""}
+        resultscard1={caseStudy.resultscard1 || ""}
+        resultscard1Number={caseStudy.resultscard1Number || ""}
+        resultscard2={caseStudy.resultscard2 || ""}
+        resultscard2Number={caseStudy.resultscard2Number || ""}
       />
 
       <CaseStudies data={{ sectionLabel: "More Case Studies", sectionNumber: "05" }} caseStudies={allCases} />

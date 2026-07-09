@@ -349,7 +349,7 @@ const DescriptionWithClamp = ({ description }: { description: string }) => {
         style={{
           overflow: "hidden",
           display: "-webkit-box",
-          WebkitLineClamp: window.innerWidth >= 1024 ? 5 : 8,
+          WebkitLineClamp: typeof window !== "undefined" && window.innerWidth >= 1024 ? 5 : 8,
           WebkitBoxOrient: "vertical",
         }}
       >
