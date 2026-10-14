@@ -151,16 +151,16 @@ export default function AdminDashboard() {
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-100/50 flex items-center justify-center border border-indigo-50 relative group-hover:rotate-2 transition-transform duration-500 text-white font-bold text-xl font-ClashDisplay">
-              SUP
+            <div className="w-16 h-16 rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-100/50 flex items-center justify-center border border-indigo-50 relative group-hover:rotate-2 transition-transform duration-500 text-white font-bold text-2xl font-ClashDisplay">
+              WD
             </div>
             <div className="max-w-xl">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-1.5">
-                <span className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em]">Product of SUP</span>
+                <span className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.2em]">Product of Web Drave</span>
                 <div className="w-1 h-1 rounded-full bg-indigo-200" />
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest italic">Digital Excellence</span>
               </div>
-              <h3 className="text-2xl font-bold text-black font-Gilroy mb-2">Developed by SUP</h3>
+              <h3 className="text-2xl font-bold text-black font-Gilroy mb-2">Developed by WebDrave</h3>
               <p className="text-gray-500 text-sm font-medium leading-relaxed">
                 Modern websites are built with the latest technologies and best practices. 
                 We specialize in high-performance digital solutions that scale.
