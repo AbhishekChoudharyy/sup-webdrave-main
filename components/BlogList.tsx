@@ -96,7 +96,8 @@ const BlogList = ({ blogs }: { blogs: any[] }) => {
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start w-full">
         {/* LEFT: Heading and description */}
         <div className="flex flex-col gap-4 lg:w-[40%] w-full mb-8 lg:mb-0">
-          <h3 className="font-Gilroy font-bold text-[1.75rem] xs:text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-tight text-foreground">
+          <span className="text-xs font-bold font-Gilroy uppercase tracking-widest text-primary">Social Up Marketing Blogs</span>
+          <h1 className="font-Gilroy font-bold text-[1.75rem] xs:text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-tight text-foreground">
             Thoughts That{" "}
             <TextWithCross
               text="Shape"
@@ -104,9 +105,9 @@ const BlogList = ({ blogs }: { blogs: any[] }) => {
               left={-2}
               className="font-normal"
             />{' '}The <span className="text-background px-2 bg-primary">Future</span>
-          </h3>
+          </h1>
           <p className="text-muted-foreground max-w-xl mt-4 text-sm sm:text-base font-medium text-left">
-            Dive into our latest strategies, industry trends, and creative insights to help your brand grow authentically.
+            Dive into our latest Social Up Marketing strategies, UGC playbooks, industry trends, and creative insights to help your brand grow authentically.
           </p>
         </div>
 
