@@ -73,12 +73,27 @@ export default async function Page() {
     ]
   };
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Social Up Marketing Blog Articles",
+    "description": "Latest marketing articles, UGC playbooks, and brand strategy guides from Social Up Marketing.",
+    "numberOfItems": (allBlogs || []).length,
+    "itemListElement": (allBlogs || []).map((blog: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": blog.title,
+      "url": `${baseUrl}/blogs/${blog.slug}`
+    }))
+  };
+
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Social Up Marketing Blogs & Insights",
     "description": "Explore authentic UGC marketing strategies, social media trends, and creator playbooks from Social Up Marketing (SUP).",
     "url": `${baseUrl}/blogs`,
+    "mainEntity": itemListSchema,
     "publisher": {
       "@type": "Organization",
       "name": "Social Up Marketing",
@@ -90,6 +105,7 @@ export default async function Page() {
     <div className='w-full overflow-x-hidden'>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={collectionSchema} />
+      <JsonLd data={itemListSchema} />
       <Navbar activePage='blogs' />
 
       <BackgroundLines>

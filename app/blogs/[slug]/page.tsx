@@ -22,7 +22,12 @@ export async function generateMetadata({
   if (!blog) return { title: "Blog Not Found" };
 
   const url = `https://www.socialupmarketing.in/blogs/${blog.slug}`;
-  const title = blog.seo?.metaTitle || `${blog.title} - SUP Insights`;
+  let title = blog.seo?.metaTitle;
+  if (!title) {
+    title = `${blog.title} | Social Up Marketing Blog`;
+  } else if (!title.toLowerCase().includes("social up")) {
+    title = `${title} | Social Up Marketing`;
+  }
   const description = blog.seo?.metaDescription || blog.excerpt;
 
   return {
@@ -86,7 +91,7 @@ export default async function Page({
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Insights",
+        "name": "Social Up Marketing Blogs",
         "item": `${baseUrl}/blogs`
       },
       {
@@ -102,6 +107,12 @@ export default async function Page({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${baseUrl}/blogs/${blog.slug}`,
+    "isPartOf": {
+      "@type": "Blog",
+      "@id": `${baseUrl}/blogs`,
+      "name": "Social Up Marketing Blogs",
+      "url": `${baseUrl}/blogs`
+    },
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `${baseUrl}/blogs/${blog.slug}`
