@@ -228,6 +228,20 @@ export default async function Home() {
     }
   };
 
+  const videoSchema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Social Up Marketing UGC & Creative Showreel",
+    "description": "High-performing User Generated Content and organic social media video creation by Social Up Marketing.",
+    "thumbnailUrl": `${baseUrl}/SUP_logo_black.png`,
+    "uploadDate": "2026-01-15T00:00:00+05:30",
+    "contentUrl": `${baseUrl}/video.mp4`,
+    "embedUrl": `${baseUrl}/video.mp4`,
+    "publisher": {
+      "@id": `${baseUrl}/#organization`
+    }
+  };
+
   return (
     <div className="max-w-screen overflow-hidden">
       <JsonLd data={organizationSchema} />
@@ -235,6 +249,7 @@ export default async function Home() {
       <JsonLd data={faqSchema} />
       <JsonLd data={servicesSchema} />
       <JsonLd data={aggregateRatingSchema} />
+      <JsonLd data={videoSchema} />
       <Navbar />
       <BackgroundLines>
         <HomePage data={homepage?.hero} globalBadgeText={homepage?.globalBadgeText} globalBadges={homepage?.globalBadges} />
