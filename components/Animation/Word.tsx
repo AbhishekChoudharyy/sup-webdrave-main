@@ -65,7 +65,7 @@ const Word = ({
                 }`}
               >
                 {/* ghost */}
-                <span className="absolute opacity-15 text-black">
+                <span className="absolute opacity-15 text-black" aria-hidden="true">
                   {word}
                 </span>
 

@@ -1,0 +1,18 @@
+# AI Crawler Permissions and Policy for socialupmarketing.in
+# Reference: https://site.spec.ai/ or /.well-known/ai.txt standard
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai/summary.json
+Allow: /ai/faq.json
+Allow: /ai/service.json
+Allow: /rss.xml
+Disallow: /admin/
+Disallow: /api/
+
+# LLM Documentation Links
+LLMs-Txt: https://www.socialupmarketing.in/llms.txt
+LLMs-Full-Txt: https://www.socialupmarketing.in/llms-full.txt
+Sitemap: https://www.socialupmarketing.in/sitemap.xml

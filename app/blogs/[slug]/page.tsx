@@ -1,16 +1,16 @@
-import React from 'react';
+import BackgroundLines from "@/components/small/BackgroundLines";
 import { getBlogBySlug, getMarqueeLogos, getBlogs, getHomepageContent } from '@/lib/content';
-import { notFound } from 'next/navigation';
-import { Metadata } from 'next';
-import Navbar from '@/components/navbar';
-import BackgroundLines from '@/components/small/BackgroundLines';
-import InfiniteLogos from '@/components/small/InfiniteLogos';
-import { ContactUs } from '@/components/ContactUs';
-import { Footer } from '@/components/Footer';
+import { notFound } from "next/navigation";
+import BlogHero from "@/components/BlogDetail/BlogHero";
+import BlogContent from "@/components/BlogDetail/BlogContent";
+import BlogList from "@/components/BlogList";
+import InfiniteLogos from "@/components/small/InfiniteLogos";
+import Navbar from "@/components/navbar";
+import { Footer } from "@/components/Footer";
 import JsonLd from "@/components/SEO/JsonLd";
-import BlogHero from '@/components/BlogDetail/BlogHero';
-import BlogContent from '@/components/BlogDetail/BlogContent';
-import BlogList from '@/components/BlogList';
+import PreferredSource from "@/components/SEO/PreferredSource";
+import { Metadata } from 'next';
+import { ContactUs } from "@/components/ContactUs";
 
 export async function generateMetadata({
   params,
@@ -21,17 +21,25 @@ export async function generateMetadata({
   const blog = await getBlogBySlug(slug);
   if (!blog) return { title: "Blog Not Found" };
 
+  const url = `https://www.socialupmarketing.in/blogs/${blog.slug}`;
+  const title = blog.seo?.metaTitle || `${blog.title} - SUP Insights`;
+  const description = blog.seo?.metaDescription || blog.excerpt;
+
   return {
-    title: blog.seo?.metaTitle || `${blog.title} - Insight`,
-    description: blog.seo?.metaDescription || blog.excerpt,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: blog.seo?.metaTitle || `${blog.title} - Insight`,
-      description: blog.seo?.metaDescription || blog.excerpt,
+      title,
+      description,
+      url,
       images: blog.coverImage ? [{ url: blog.coverImage }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
-      title: blog.seo?.metaTitle || `${blog.title} - Insight`,
-      description: blog.seo?.metaDescription || blog.excerpt,
+      title,
+      description,
       images: blog.coverImage ? [blog.coverImage] : ["/SUP_logo.png"],
     },
     icons: {
@@ -59,10 +67,11 @@ export default async function Page({
     notFound();
   }
 
-  // Related insights (exclude current, limit to 3)
-  const relatedInsights = allBlogs
-     .filter((b: any) => b.slug !== slug)
-     .slice(0, 3);
+  const relatedInsights = (allBlogs || [])
+    .filter((b: any) => b.slug !== slug)
+    .slice(0, 3);
+
+  const baseUrl = "https://www.socialupmarketing.in";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -72,19 +81,19 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://socialupmarketing.in"
+        "item": baseUrl
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Insights",
-        "item": "https://socialupmarketing.in/blogs"
+        "item": `${baseUrl}/blogs`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": blog.title,
-        "item": `https://socialupmarketing.in/blogs/${blog.slug}`
+        "item": `${baseUrl}/blogs/${blog.slug}`
       }
     ]
   };
@@ -92,23 +101,26 @@ export default async function Page({
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${baseUrl}/blogs/${blog.slug}`,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://socialupmarketing.in/blogs/${blog.slug}`
+      "@id": `${baseUrl}/blogs/${blog.slug}`
     },
     "headline": blog.title,
     "description": blog.excerpt,
     "image": blog.coverImage,  
     "author": {
       "@type": "Person",
-      "name": blog.author || "SUP Team"
+      "name": blog.author || "SUP Editorial Team",
+      "url": `${baseUrl}/about-us`
     },  
     "publisher": {
       "@type": "Organization",
-      "name": "SUP",
+      "name": "Social Up Marketing",
+      "url": baseUrl,
       "logo": {
         "@type": "ImageObject",
-        "url": "https://socialupmarketing.in/SUP_logo_black.png"
+        "url": `${baseUrl}/SUP_logo_black.png`
       }
     },
     "datePublished": blog.publishDate || blog.createdAt,
@@ -154,6 +166,10 @@ export default async function Page({
           conclusionHeading={blog.conclusionHeading}
           conclusionText={blog.conclusionText}
         />
+
+        <div className="max-w-[800px] mx-auto px-4 md:px-8">
+          <PreferredSource />
+        </div>
       </main>
 
       {/* Suggested Reading */}

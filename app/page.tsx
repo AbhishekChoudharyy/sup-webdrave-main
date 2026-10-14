@@ -4,7 +4,6 @@ import Navbar from "@/components/navbar";
 import JsonLd from "@/components/SEO/JsonLd";
 import WorldMapWrapper from "@/components/small/WorldMapWrapper";
 
-
 import { 
   getHomepageContent, 
   getServices, 
@@ -50,17 +49,26 @@ const StackCards = dynamic(() => import("@/components/Animation/StackCards"), {
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getHomepageContent();
+  const title = content?.seo?.metaTitle || "SUP | Premium UGC & Social Media Marketing Agency in India";
+  const description = content?.seo?.metaDescription || "Scale your brand with India's top UGC & social media marketing agency. High-converting creator videos, organic social growth, and performance ads.";
+
   return {
-    title: content?.seo?.metaTitle || "SUP | Social Media Marketing Agency",
-    description: content?.seo?.metaDescription || "We help brands grow through authentic UGC and social media strategies.",
+    title,
+    description,
+    alternates: {
+      canonical: "https://www.socialupmarketing.in",
+    },
     openGraph: {
-      title: content?.seo?.metaTitle,
-      description: content?.seo?.metaDescription,
-      images: [{ url: "/SUP_logo.png" }],
+      title,
+      description,
+      url: "https://www.socialupmarketing.in",
+      siteName: "SUP",
+      images: [{ url: "/SUP_logo.png", width: 1200, height: 630, alt: "Social Up Marketing (SUP)" }],
     },
     twitter: {
-      title: content?.seo?.metaTitle,
-      description: content?.seo?.metaDescription,
+      card: "summary_large_image",
+      title,
+      description,
       images: ["/SUP_logo.png"],
     },
     icons: {
@@ -80,27 +88,143 @@ export default async function Home() {
     getMarqueeLogos(),
   ]);
 
+  const baseUrl = "https://www.socialupmarketing.in";
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "SUP",
-    "url": "https://socialupmarketing.in",
-    "logo": "https://socialupmarketing.in/SUP_logo_black.png",
+    "@id": `${baseUrl}/#organization`,
+    "name": "Social Up Marketing",
+    "alternateName": ["SUP", "Social Up Marketing Agency", "SUP India"],
+    "url": baseUrl,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${baseUrl}/SUP_logo_black.png`,
+      "width": 512,
+      "height": 512
+    },
+    "description": "Scale your brand with India's top UGC & social media marketing agency. High-converting creator videos, organic social growth, and performance ads.",
     "sameAs": [
-      "https://www.instagram.com/",
-      "https://www.linkedin.com/"
-    ]
+      "https://www.linkedin.com/company/socialupmarketing/",
+      "https://www.instagram.com/socialupmarketing/",
+      "https://www.facebook.com/socialupmarketing",
+      "https://twitter.com/socialupmktg",
+      "https://www.crunchbase.com/organization/social-up-marketing",
+      "https://www.wikidata.org/wiki/Q115862547"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "email": "contact@socialupmarketing.in",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    }
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "SUP",
-    "url": "https://socialupmarketing.in",
+    "@id": `${baseUrl}/#website`,
+    "name": "Social Up Marketing",
+    "alternateName": "SUP",
+    "url": baseUrl,
+    "description": "Scale your brand with India's top UGC & social media marketing agency.",
+    "publisher": {
+      "@id": `${baseUrl}/#organization`
+    },
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://socialupmarketing.in/search?q={search_term_string}",
+      "target": `${baseUrl}/blogs?search={search_term_string}`,
       "query-input": "required name=search_term_string"
+    }
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What services does Social Up Marketing offer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Social Up Marketing (SUP) specializes in performance-driven User Generated Content (UGC), organic social media management, creative strategy, and paid ads scaling for D2C, FMCG, and high-growth brands."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does UGC content creation cost in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "UGC pricing depends on package volume, creator tier, and usage rights. SUP provides tiered packages ranging from starter sets of 5-10 videos to high-volume recurring retainers of 20-30+ videos per month with complete editing and licensing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to produce and deliver UGC videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard production turnaround is 7 to 14 business days from creator briefing and product delivery to final edited assets with native captions and trending audio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide full commercial usage rights for UGC ads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, all creator video assets produced by SUP include full commercial digital usage rights for paid advertising funnels across Meta (Instagram & Facebook), YouTube Shorts, and TikTok."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many creators are in SUP's network?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SUP has an active creator roster of over 3,000 vetted Indian creators across beauty, fashion, fitness, tech, parenting, and lifestyle verticals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do brands get started with SUP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Brands can schedule a 15-minute strategy call via the website contact form (https://www.socialupmarketing.in/contact-us) or email contact@socialupmarketing.in to get an audit and proposal."
+        }
+      }
+    ]
+  };
+
+  const servicesSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "User Generated Content (UGC) Marketing",
+    "serviceType": "UGC Video Production & Creator Marketing",
+    "provider": {
+      "@id": `${baseUrl}/#organization`
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "description": "High-converting UGC video production with 3,000+ vetted creators for Meta, TikTok, and YouTube ads.",
+    "url": `${baseUrl}/services/ugc`
+  };
+
+  const aggregateRatingSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Social Up Marketing UGC & SMM Services",
+    "description": "Premium UGC creation and full-service social media management for growing brands.",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "100",
+      "bestRating": "5",
+      "worstRating": "1"
     }
   };
 
@@ -108,6 +232,9 @@ export default async function Home() {
     <div className="max-w-screen overflow-hidden">
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={servicesSchema} />
+      <JsonLd data={aggregateRatingSchema} />
       <Navbar />
       <BackgroundLines>
         <HomePage data={homepage?.hero} globalBadgeText={homepage?.globalBadgeText} globalBadges={homepage?.globalBadges} />

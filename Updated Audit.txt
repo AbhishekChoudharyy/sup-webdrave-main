@@ -1,0 +1,321 @@
+Saved to: `C:\Users\devch\Desktop\Claude\New folder (2)\socialupmarketing-AEO-GEO-Leads-Plan.txt`
+
+Copy-paste text below (plain text, no backlinks/B2B sections):
+
+```
+SOCIALUPMARKETING.IN - AEO + GEO + OPTIMIZATION + LEADS PLAN (WEB DEV ONLY)
+============================================================================
+Site: https://www.socialupmarketing.in/
+Type: Social media / UGC agency, Next.js on Vercel
+Date: 2026-09-15
+Sources used:
+  1. geo-optimizer-skill audit - Score 53/100 FOUNDATION
+  2. Live homepage crawl (hero, services, 30+ case studies, blogs, contact)
+  3. PageSpeed Insights link provided (field data origin aggregate Aug 9-Sep 5 2026)
+Scope: AEO + GEO + on-site optimization. EXCLUDED per request: backlinks, B2B directories indexing.
+Format: plain text, copy-paste ready.
+
+------------------------------------------------------------------------------
+EXECUTIVE SUMMARY - READ THIS FIRST
+------------------------------------------------------------------------------
+1. GEO 53/100. You pass robots + meta + content depth, but score 0 on llms.txt and 0 on AI discovery endpoints. ChatGPT 50, Perplexity 55, Google AI 83.
+2. PageSpeed Core Web Vitals: FAILED on both. Desktop: LCP 4.4s (poor), CLS 0.72 (poor), INP 131ms (good). Mobile: LCP 5.5s (poor), INP 902ms (poor), CLS 0.01 (good). Fix images/video first.
+3. Biggest lead leak: no persistent lead engine. One Contact Us page, no sticky CTA, no quote/audit widget, no pricing, no comparison tables, no FAQ answers that AI can cite.
+4. AEO gap: no FAQPage, no Q&A blocks (RAG readiness 45/100, 0 sections in 100-150 word range), H1 typo, brand keyword 3.6%, 107 images only 80% alt, 4 videos with no schema/transcript.
+5. Preferred Source badge: 2-line embed, does NOT auto-list you. You must publish fresh English content regularly to stay eligible, then ask readers to click it.
+Do P0 items below first. They lift speed + AI citation + leads together.
+
+------------------------------------------------------------------------------
+PART 1 - AEO (ANSWER ENGINE OPTIMIZATION) OVERVIEW
+------------------------------------------------------------------------------
+AEO goal: get cited in direct answers (Google AI Overviews, AI Mode, ChatGPT, Perplexity).
+
+1.1 What is good today
+- 4000+ words, 17 headings, hierarchy OK, SSR-safe (content in raw HTML, no JS dependency).
+- 8 stats, 5 external links, forms 7/7 labeled (100/100).
+- Context efficiency 73/100, filler 1%, fits ChatGPT/Claude token window.
+
+1.2 AEO gaps (dev-actionable, no backlinks)
+a) No FAQPage schema. No /ai/faq.json. faq_depth 0. You cannot win Q&A answers like best UGC agency India, UGC cost India, SMM pricing.
+b) RAG chunking bad: 11 sections, avg 8.4 words, 0 in 100-150 word sweet spot, no definition opening, 155% heading boundaries. AI splitters cut you up.
+c) No definition-first blocks. Page never says in one sentence: Social Up Marketing (SUP) is a UGC and social media agency in India that...
+d) H1 broken for answers: Dont just Get ViewedgetLOVED!! (missing space, no keyword, no location). AI will not quote it.
+e) Keyword skew brand 3.6%. Thin intent coverage: no dedicated answer pages for services/ugc cost, services/smm pricing, ugc vs influencer, how long UGC takes.
+f) No Speakable, HowTo, Service schema. Service capabilities not machine-readable (/ai/service.json 404).
+g) No dates: no datePublished, dateModified, lastmod. Perplexity downranks you for freshness.
+h) Author signal missing. No author attribution, no Reviews/Testimonials schema. For an agency, this kills AEO trust.
+i) Images 86/107 alt (80%), 0 captions. Videos 4/4 with no VideoObject, no captions/transcript. AI cannot cite visual proof.
+j) Hidden text 20 elements (likely mobile menu Home/Services/Case Studies). Flagged suspicious/medium. Fix markup so it is standard responsive nav, not cloaking.
+k) Content decay medium: footer copyright 2026 with no updated stamps looks stale to AI.
+
+AEO target state: every service + case study has 1 definition sentence, 4-6 Q&A pairs (40-60 words each), FAQPage JSON-LD, dates, author, transcript.
+
+------------------------------------------------------------------------------
+PART 2 - GEO (GENERATIVE ENGINE OPTIMIZATION) OVERVIEW
+------------------------------------------------------------------------------
+Prior tool score: 53/100 FOUNDATION. Breakdown: robots 15/18, llms 0/18, schema 8/16, meta 14/14, content 12/12, signals 3/6, ai_discovery 0/6, brand 4/10, penalty -3.
+
+2.1 Pass: keep
+- robots.txt allows all 27 AI bots (GPTBot, OAI-SearchBot, ChatGPT-User, anthropic-ai, ClaudeBot, Claude-SearchBot, claude-web, PerplexityBot, Google-Extended, Bingbot, etc). Vercel serves same 802,978 bytes to bots, no challenge.
+- Meta perfect. Title 58 chars, desc 70 chars, canonical, OG all present.
+- Content depth perfect on word count.
+
+2.2 Fail: fix in dev
+- /llms.txt 404, /llms-full.txt 404. Biggest single loss (0/18).
+- /.well-known/ai.txt 404, /ai/summary.json 404, /ai/faq.json 404, /ai/service.json 404 (0/6).
+- Schema only Organization + WebSite. Missing: FAQPage, Service (x4), Review/AggregateRating, VideoObject (x4), BreadcrumbList, Article for /blogs, PostalAddress + contactPoint + geo.
+- Schema desc != meta desc. No dateModified. KG pillars 1/4 (only LinkedIn).
+- Canonical mismatch: tool saw https://socialupmarketing.in (non-www) as canonical, audit ran on www. Pick one (recommend www) and 301 the other everywhere.
+- Trust C 15/25 medium. Missing CSP, X-Frame-Options, contact info, reviews, References section, author.
+- Platform: ChatGPT 50 (needs llms.txt + FAQ), Perplexity 55 (needs llms.txt + freshness), Google AI 83 (needs more schema + alt).
+- Instruction readiness 68/100: 43 labeled / 11 unlabeled buttons (fix 11), no aria-live/error roles.
+- Multimodal basic: 21 images missing alt, 4 videos no schema/captions.
+
+GEO rule: if AI cannot fetch it as text + schema in 2 hops, you do not get cited. llms.txt + ai JSON + FAQPage + dates solve 80 percent.
+
+------------------------------------------------------------------------------
+PART 3 - OTHER OPTIMIZATION (PERFORMANCE + SEO TECH + UX)
+------------------------------------------------------------------------------
+3.1 PageSpeed field data (from your link, origin aggregate, 28-day)
+Desktop (Aug 9-Sep 5 2026):
+  LCP 4.4s POOR (good <=2.5s, 41% good / 30% poor, p75 4.4s)
+  INP 131ms GOOD (84% good)
+  CLS 0.72 POOR (good <=0.1, only 66% good, 28% poor)
+  FCP 2.4s (58% good), TTFB 0.7s (76% good)
+  Verdict: FAILED (CLS + LCP)
+Mobile:
+  LCP 5.5s POOR (42% good / 34% poor)
+  INP 902ms POOR (only 44% good, 35% poor)
+  CLS 0.01 GOOD
+  FCP 2.0s, TTFB 0.9s
+  Verdict: FAILED (LCP + INP)
+
+What this means for leads: 4.4-5.5s LCP = hero viewed late. 0.72 desktop CLS = layout jumps when CTA appears. 902ms mobile INP = tap Contact feels frozen. All three cut form starts.
+
+Likely causes seen on homepage:
+- 802KB HTML + 107 images via /_next/image + Cloudinary + external logos with no explicit width/height on some slots = CLS.
+- 4 videos auto-loading without poster/lazy = LCP killer.
+- Heavy client JS for animations (We Bet myths duplication WeWe cancan betbet = hydration/text-split bug, also hurts AEO).
+- Facebook pixel + Cloudinary + Google Fonts render-blocking.
+- No preload for LCP hero, no fetchpriority, fonts without display=swap.
+
+3.2 SEO tech (dev-only, no backlinks)
+- Canonical www vs non-www mismatch. Fix to single + keep HSTS.
+- Missing sitemap lastmod check. Add /sitemap.xml with lastmod + /robots.txt Sitemap line + explicit Allow per AI bot.
+- No RSS (/feed, /blog/rss.xml) + no link rel=alternate.
+- No hreflang (add en-IN if India primary, else en).
+- Missing security headers: Content-Security-Policy, X-Frame-Options (or frame-ancestors), Referrer-Policy, Permissions-Policy.
+- 11 unlabeled buttons, no aria-live/error roles.
+- Duplicate text bug: Myth section repeats every word twice. Fix or AI + users distrust content.
+- Counters show 0+ / 0B+ / 0K+ in static HTML (JS fills later). Render real numbers server-side (100+ brands, 1B+ views, 800+ UGC, 3000+ creators, 18% ER).
+- Alt: 21/107 missing, brand logos all alt=Brand logo (useless). Captions 0.
+- Blogs exist (/blogs) but no Article schema, no author pages, no updated dates.
+
+------------------------------------------------------------------------------
+PART 4 - POINT-TO-POINT WEB DEV PLAN TO INCREASE INBOUND LEADS
+------------------------------------------------------------------------------
+How to read: [ID] WHAT - WHY leads - WHERE - HOW - DONE WHEN.
+Order: P0 Week 1-2 (leads + speed), P1 Week 3-4 (AI citation), P2 Month 2 (scale).
+Excluded: backlinks, B2B directories. All below is code/content on your repo/Vercel.
+
+P0 - SHIP FIRST (highest leads per hour)
+------------------------------------------------------------------------------
+[DEV-01] Fix canonical + redirects.
+WHY: splits ranking + AI citation between www/non-www.
+WHERE: next.config.js, Vercel redirects, all canonical tags, sitemap.
+HOW: Pick https://www.socialupmarketing.in/. 301 non-www to www. Self-referencing absolute canonical on every route. Update Search Console + sitemap base.
+DONE: curl -I https://socialupmarketing.in/ = 301 to www. All pages canonical = www URL.
+
+[DEV-02] Fix LCP hero (target LCP under 2.5s desktop).
+WHERE: app/page.tsx hero, next/image, Cloudinary.
+HOW: 1) Preload LCP image with fetchpriority=high. 2) priority on hero only, lazy on rest. 3) Explicit width/height + sizes on all images. 4) Cloudinary f_auto,q_auto,w_1200 hero, w_640 cards. 5) Poster for all 4 videos, preload=none, play on click. 6) Inline critical CSS for hero, defer rest.
+DONE: PSI lab LCP under 2.5s desktop, under 3s mobile 4G.
+
+[DEV-03] Fix desktop CLS 0.72 to under 0.1.
+WHERE: hero, logo marquee, counters, fonts.
+HOW: 1) width/height on every img/video. 2) Reserve min-height for marquee + stats. 3) font-display:swap + size-adjust fallback. 4) Never inject CTA banner above content after load; reserve slot. 5) Skeleton for case-study grid.
+DONE: PSI CLS under 0.1 desktop, no visible jump on throttle.
+
+[DEV-04] Fix mobile INP 902ms to under 200ms.
+WHERE: JS bundles, contact form, nav.
+HOW: 1) Code-split animation lib, dynamic import below fold. 2) Debounce scroll handlers, use IntersectionObserver. 3) Optimistic form submit + aria-live, no full-page blocking. 4) Defer Facebook + animation polyfills to after interaction.
+DONE: INP under 200ms field, tap Contact under 100ms feedback.
+
+[DEV-05] Sticky lead bar + persistent CTA.
+WHY: 30+ case studies but only one Contact Us link. Most mobile users never reach form.
+WHERE: layout.tsx global.
+HOW: Sticky bottom (mobile) / header CTA (desktop): Get Quote + WhatsApp + Free Audit. Show after 40 percent scroll or 25s. Hide on /contact-us. UTM + event tracking.
+DONE: CTA visible on all pages except contact, 1 tap to lead.
+
+[DEV-06] Contact form that converts (not just 7 inputs).
+WHERE: /contact-us + global modal.
+HOW: Fields: Name, WhatsApp, Email, Service dropdown (UGC/SMM/Performance/Branding), Monthly Budget ranges, Message optional. Inline validation + error roles + aria-live success. On submit: show WhatsApp deep link + Calendly embed + reply time (within 4 business hours). Save to CRM/Sheet via API route. Honeypot + Turnstile. Track form_start, form_submit, form_success in GA4/GTM/Meta.
+DONE: submit under 2s, success shows next step, events fire, spam under 5 percent.
+
+[DEV-07] WhatsApp + Calendly path.
+WHERE: contact modal, sticky bar, case studies end.
+HOW: Prefilled WA text with page URL + service. Calendly inline for 15-min audit call. Show strategist photo + name.
+DONE: 2 paths live, tracked separately.
+
+[DEV-08] Social proof above fold.
+WHERE: hero sub + stats strip.
+HOW: Server-render real numbers (100+ brands, 1B+ views, 800+ videos, 3000+ creators, 18% ER). Star rating + client logos with real alt (FixDerma, Carbamide Forte, Jimmys, Too Yumm, Giva, Beardo...). No 0+ placeholders.
+DONE: numbers visible without JS, logos have unique alt.
+
+[DEV-09] Fix text duplication bug (WeWe cancan betbet).
+WHERE: myths animation component.
+HOW: Render plain sentence server-side, animate via CSS transform only. Raw HTML must have single words.
+DONE: View-source shows single words.
+
+[DEV-10] Security + trust headers.
+WHERE: next.config.js headers + Vercel.
+HOW: Add CSP (allow Cloudinary, facebook, google), frame-ancestors SELF, Referrer-Policy strict-origin, Permissions-Policy minimal. Keep HTTPS + HSTS.
+DONE: securityheaders.com B+ or higher, no console block.
+
+P1 - AI CITATION + ANSWER PAGES (AEO/GEO dev)
+------------------------------------------------------------------------------
+[DEV-11] Create /llms.txt + /llms-full.txt.
+WHERE: public/llms.txt, static route.
+HOW: H1 site name, 2-line description, sections: Services (4 links), Case Studies (top 8), Pricing/FAQ, Contact. Under 50 links. Generate from sitemap (geo llms --base-url ...). Link from robots.txt + footer.
+DONE: curl /llms.txt = 200 markdown, has H1 + links.
+
+[DEV-12] Create AI endpoints.
+WHERE: public/.well-known/ai.txt, app/ai/summary.json, faq.json, service.json.
+HOW: summary.json (name, description, services, contact). faq.json 8-12 real FAQs. service.json capabilities + deliverables + timelines. ai.txt allow list + links to llms.txt.
+DONE: all 4 return 200 valid JSON, linked in docs.
+
+[DEV-13] FAQPage + Q&A blocks (fixes RAG 45/100).
+WHERE: /, /services/*, /case-studies/*, new /pricing, /faqs.
+HOW: Per page 4-6 Q&As, each 40-60 words, definition first. Example Q: How much does UGC cost in India? How long for 20 UGC videos? Render as details/summary + FAQPage JSON-LD matching visible text exactly. Each answer ends with CTA link.
+DONE: Rich Results Test passes FAQPage, visible text = JSON-LD.
+
+[DEV-14] Full JSON-LD stack.
+WHERE: app/layout + per-page head.
+HOW: Organization (SUP + Social Up Marketing, url www, logo, sameAs LinkedIn/Instagram/Facebook/Crunchbase/Wikidata, contactPoint, address India), WebSite (SearchAction), Service x4 with areaServed IN, Review/AggregateRating (only real reviews), VideoObject x4 (name, desc, thumbnailUrl, uploadDate, transcript URL), BreadcrumbList, Article for blogs (author + dates).
+DONE: Schema validator 0 errors, desc matches meta.
+
+[DEV-15] Rewrite H1 + definition sentence.
+WHERE: / hero.
+HOW: H1 e.g. UGC and Social Media Marketing Agency in India That Gets Brands Loved. First paragraph 1-sentence definition: Social Up Marketing (SUP) is a ... delivering ... for D2C, fintech, FMCG... Keep edgy subhead as H2.
+DONE: H1 has keyword + location, 1 definition sentence in first 100 words.
+
+[DEV-16] Reduce brand stuffing + add intent pages.
+WHERE: copy + new routes.
+HOW: brand density under 2 percent with synonyms. Create: /services/ugc/, /services/social-media-management/, /services/performance-marketing/, /services/personal-branding/, /pricing/, /ugc-cost-india/, /faqs/. Each unique title/desc/H1, 800+ words, Q&A, CTA.
+DONE: no keyword over 2.5 percent, each URL indexed with self canonical.
+
+[DEV-17] Dates + authors + RSS + sitemap.
+WHERE: all pages + blogs.
+HOW: Published + Updated dates visible, datePublished/dateModified schema, sitemap lastmod daily for blogs. Add /rss.xml + link rel=alternate. Author box (name, role, LinkedIn) on blogs/case studies.
+DONE: RSS 200, sitemap has lastmod, dates visible.
+
+[DEV-18] Images/video for AI.
+WHERE: media pipeline.
+HOW: Unique descriptive alt for all 107 (fix 21), captions under proof images, transcript details under each video + VideoObject transcript field, track kind=captions where possible.
+DONE: 100 percent alt, 4/4 VideoObject + transcript.
+
+[DEV-19] Fix 11 unlabeled buttons + form a11y.
+WHERE: nav, cards, modals.
+HOW: aria-label on icon buttons, visible focus, aria-live polite on form status + role=alert on errors.
+DONE: Lighthouse a11y 95+, all buttons named.
+
+[DEV-20] Explicit robots + sitemap.
+WHERE: public/robots.txt.
+HOW: Allow per AI bot explicitly (not just wildcard), Sitemap line, reference llms.txt in comment.
+DONE: geo audit robots 18/18.
+
+P2 - SCALE LEADS (Month 2)
+------------------------------------------------------------------------------
+[DEV-21] Free audit widget (lead magnet).
+WHERE: /free-audit + homepage block.
+HOW: Input Instagram handle + WhatsApp. Output instant checklist (bio, cadence, UGC gaps) + email PDF. Gate full PDF behind WhatsApp OTP. Track audit_start/complete.
+DONE: widget live, over 8 percent start rate.
+
+[DEV-22] Pricing + comparison (even ranges lift leads).
+WHERE: /pricing.
+HOW: Starter/Growth/Scale ranges in INR, inclusions, timelines, add-ons. Comparison table SUP vs freelancer vs in-house. CTA per tier.
+DONE: pricing indexed, CTA per tier tracked.
+
+[DEV-23] Case study filters + ROI blocks.
+WHERE: /case-studies.
+HOW: Filter by industry (D2C, fintech, FMCG, fashion, real estate) + service (UGC/SMM). Each card: metric, timeline, deliverables, quote CTA. End-of-case CTA: Get results like X.
+DONE: filters work without reload, each case has metric + CTA.
+
+[DEV-24] Exit + scroll intent (non-intrusive).
+WHERE: global, once per session.
+HOW: Exit on desktop, 70 percent scroll on mobile: offer free 15-min teardown. Close remembers 30 days. No autoplay sound.
+DONE: popup tracked, under 3 percent impression-to-lead acceptable.
+
+[DEV-25] Tracking that proves ROI.
+WHERE: GTM + GA4 + Meta CAPI.
+HOW: Events: cta_click, wa_click, form_start/submit/success, call_booked, audit_complete, case_click. Server-side Meta for iOS loss. UTM persist in cookie + hidden form fields.
+DONE: GA4 DebugView shows full funnel, Meta Test Events match.
+
+[DEV-26] Speed guardrails in CI.
+WHERE: GitHub Actions + Vercel.
+HOW: Fail PR if Lighthouse LCP over 2.5s or CLS over 0.1 or JS +200KB. Run geo audit --threshold 70 on deploy.
+DONE: CI blocks regressions.
+
+------------------------------------------------------------------------------
+PART 5 - PREFERRED SOURCE BADGE (GOOGLE SEARCH)
+------------------------------------------------------------------------------
+What it is: lets readers save your site as Preferred Source. Then your links get a preferred badge in Top Stories, AI Overviews, AI Mode. People are about 2x more likely to click preferred sources. 600k+ sources picked so far. Any fresh-content English site is eligible. It does NOT auto-add you; reader must click.
+
+Eligibility for socialupmarketing.in:
+- Must publish fresh content regularly (your /blogs must update, else you disappear from picker). English OK.
+- Must be indexed in Google Search. Check picker: google.com > search news topic > Top Stories star > search your domain. If missing, publish 2-4 original posts/month + Article schema + News sitemap first.
+- No Publisher Center application. Algorithmic based on quality/originality/consistency.
+
+Option A - Standard JS button (recommended, 2 lines):
+1. In head (layout.tsx) add once:
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+2. Where you want button (blog header, case study end, footer, About):
+<div google-add-preferred-source-btn data-theme="light"></div>
+Use data-theme="dark" on dark backgrounds. Use data-lang="en" to force English, else auto-localized.
+
+Option B - Deeplink (no JS, for email/social/newsletter):
+https://www.google.com/preferences/source?q=https://www.socialupmarketing.in/
+Link text: Add SUP as Preferred Source on Google
+Note: deeplink opens general preferences page where user must still select you. JS button is 1-tap (opens pre-filled confirm, returns to article). Use JS on site, deeplink off-site.
+
+Next.js implementation (app router):
+- app/layout.tsx head: script async src https://news.google.com/swg/js/v1/publisher.js
+- components/PreferredSource.tsx: div with attribute google-add-preferred-source-btn. Place in BlogHeader, CaseStudyFooter, SiteFooter.
+- Style wrapper so button does not shift layout (reserve 40px height, fixes CLS).
+- Track clicks: delegated listener on [google-add-preferred-source-btn] pushes dataLayer event preferred_source_click (start only, not completion).
+
+Where to place for leads:
+1. /blogs/* top + bottom: Love our breakdowns? Add SUP as Preferred Source.
+2. /case-studies/* end: Get more playbooks like this.
+3. Homepage footer + About Us.
+4. Newsletter + LinkedIn/Instagram bio link uses deeplink version.
+
+Test:
+1. Deploy, open article, confirm button renders light/dark correctly.
+2. Click: Google confirm page shows your domain pre-filled, Add, returns to article.
+3. Search picker for your domain to confirm discoverable.
+4. If not discoverable: ship DEV-14 Article schema + DEV-17 dates/RSS + 4 fresh posts, then recheck in 2-4 weeks.
+
+Copy for site (paste as-is):
+Add SUP as a Preferred Source on Google to get our UGC and social playbooks first in Top Stories and AI Overviews.
+
+Docs: https://developers.google.com/search/docs/appearance/preferred-sources and https://blog.google/products-and-platforms/products/search/personalize-search-discover-news/
+
+------------------------------------------------------------------------------
+APPENDIX - ACCEPTANCE CHECKLIST + KPIs
+------------------------------------------------------------------------------
+Before/after per deploy:
+- geo audit --url https://www.socialupmarketing.in/ --save-history (target 70+, then 85+)
+- PSI field: LCP under 2.5s, CLS under 0.1, INP under 200ms both form factors
+- Lighthouse: Performance 90+, Accessibility 95+, SEO 100
+- Rich Results: FAQPage, VideoObject, Organization, Article all valid
+- /llms.txt, /ai JSON, /rss.xml, /sitemap.xml all 200
+- GA4 funnel: form_start to submit to success + WA + booked visible
+
+Lead KPIs to watch weekly:
+- Form starts, WA clicks, calls booked, audit completions, CPL by source, case-to-contact rate, blog-to-contact rate.
+- AI citation: referrals from ChatGPT/Perplexity/Copilot + brand mentions in AI answers + Preferred Source click starts.
+
+
+```
+

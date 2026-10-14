@@ -15,16 +15,24 @@ import { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAboutContent();
+  const title = content?.seo?.metaTitle || "About Us | Social Up Marketing";
+  const description = content?.seo?.metaDescription || "Learn about Social Up Marketing (SUP), India's leading UGC & social media marketing agency.";
+  const url = "https://www.socialupmarketing.in/about-us";
+
   return {
-    title: content?.seo?.metaTitle || "About Us",
-    description: content?.seo?.metaDescription || "Learn about the team behind SUP.",
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: content?.seo?.metaTitle,
-      description: content?.seo?.metaDescription,
+      title,
+      description,
+      url,
     },
     twitter: {
-      title: content?.seo?.metaTitle,
-      description: content?.seo?.metaDescription,
+      title,
+      description,
     }
   };
 }
@@ -37,6 +45,8 @@ export default async function Page() {
     getHomepageContent(),
   ]);
 
+  const baseUrl = "https://www.socialupmarketing.in";
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -45,13 +55,13 @@ export default async function Page() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://socialupmarketing.in"
+        "item": baseUrl
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About Us",
-        "item": "https://socialupmarketing.in/about-us"
+        "item": `${baseUrl}/about-us`
       }
     ]
   };

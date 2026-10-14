@@ -27,7 +27,7 @@ export default function InfiniteLogos({ logosList }: { logosList?: any[] }) {
             {(logo.src || logo) ? (
               <Image
                 src={logo.src || logo}
-                alt={logo.alt || "Brand logo"}
+                alt={logo.alt || (typeof logo === "string" ? `${logo.split("/").pop()?.replace(/\.[^/.]+$/, "") || "Partner"} partner brand logo` : "Partner brand logo")}
                 width={64}
                 height={32}
                 className="w-full h-full object-contain"

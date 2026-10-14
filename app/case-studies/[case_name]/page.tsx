@@ -24,17 +24,25 @@ export async function generateMetadata({
   const caseStudy = await getCaseStudyBySlug(case_name);
   if (!caseStudy) return { title: "Case Study Not Found" };
 
+  const url = `https://www.socialupmarketing.in/case-studies/${caseStudy.slug}`;
+  const title = caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`;
+  const description = caseStudy.seo?.metaDescription || caseStudy.description;
+
   return {
-    title: caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`,
-    description: caseStudy.seo?.metaDescription || caseStudy.description,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`,
-      description: caseStudy.seo?.metaDescription || caseStudy.description,
+      title,
+      description,
+      url,
       images: caseStudy.imageSrc ? [{ url: caseStudy.imageSrc }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
-      title: caseStudy.seo?.metaTitle || `${caseStudy.brandName} - Case Study`,
-      description: caseStudy.seo?.metaDescription || caseStudy.description,
+      title,
+      description,
       images: caseStudy.imageSrc ? [caseStudy.imageSrc] : ["/SUP_logo.png"],
     },
     icons: {
@@ -62,6 +70,8 @@ export default async function Page({
     notFound();
   }
 
+  const baseUrl = "https://www.socialupmarketing.in";
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -70,26 +80,40 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://socialupmarketing.in"
+        "item": baseUrl
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Case Studies",
-        "item": "https://socialupmarketing.in#case-studies"
+        "item": `${baseUrl}#case-studies`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": caseStudy.brandName,
-        "item": `https://socialupmarketing.in/case-studies/${caseStudy.slug}`
+        "item": `${baseUrl}/case-studies/${caseStudy.slug}`
       }
     ]
+  };
+
+  const creativeWorkSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": `${caseStudy.brandName} - Social Growth & UGC Case Study`,
+    "description": caseStudy.description || caseStudy.aboutBrand,
+    "creator": {
+      "@type": "Organization",
+      "name": "Social Up Marketing",
+      "url": baseUrl
+    },
+    "url": `${baseUrl}/case-studies/${caseStudy.slug}`
   };
 
   return (
     <div className="max-w-screen overflow-hidden">
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={creativeWorkSchema} />
       <Navbar activePage="case-studies" />
 
       <BackgroundLines>

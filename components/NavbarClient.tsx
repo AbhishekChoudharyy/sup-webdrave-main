@@ -78,8 +78,8 @@ export default function NavbarClient({
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
         >
-          <Link href="/" onClick={() => setMobileOpen(false)} className="text-3xl font-ClashDisplay font-semibold">
-            <Image src="/SUP_logo.png" alt="logo" width={50} height={50} className="invert" />
+          <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Social Up Marketing Home" className="text-3xl font-ClashDisplay font-semibold">
+            <Image src="/SUP_logo.png" alt="Social Up Marketing Logo" width={50} height={50} className="invert" />
           </Link>
         </motion.div>
 
@@ -173,6 +173,8 @@ export default function NavbarClient({
         <motion.button
           className="lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 }}
@@ -211,6 +213,8 @@ export default function NavbarClient({
                     <div>
                       <button
                         onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                        aria-label="Toggle services menu"
+                        aria-expanded={mobileServicesOpen}
                         className={`flex w-full items-center justify-between text-lg transition-colors ${activePage === link.key ? "text-primary font-bold" : "text-foreground"}`}
                       >
                         {link.label}

@@ -31,18 +31,21 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "SUP | Social Media Marketing Agency",
+    default: "SUP | Premium UGC & Social Media Marketing Agency in India",
     template: "%s | SUP"
   },
-  description: "We help brands grow through authentic UGC and social media strategies.",
-  metadataBase: new URL("https://socialupmarketing.in"), // User should update this if the domain is different
+  description: "Scale your brand with India's top UGC & social media marketing agency. High-converting creator videos, organic social growth, and performance ads.",
+  metadataBase: new URL("https://www.socialupmarketing.in"),
   alternates: {
-    canonical: "/",
+    canonical: "https://www.socialupmarketing.in",
+    types: {
+      "application/rss+xml": "https://www.socialupmarketing.in/rss.xml",
+    },
   },
   openGraph: {
-    title: "SUP | Social Media Marketing Agency",
-    description: "We help brands grow through authentic UGC and social media strategies.",
-    url: "https://socialupmarketing.in",
+    title: "SUP | Premium UGC & Social Media Marketing Agency in India",
+    description: "Scale your brand with India's top UGC & social media marketing agency. High-converting creator videos, organic social growth, and performance ads.",
+    url: "https://www.socialupmarketing.in",
     siteName: "SUP",
     images: [
       {
@@ -52,13 +55,13 @@ export const metadata: Metadata = {
         alt: "SUP Logo",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SUP | Social Media Marketing Agency",
-    description: "We help brands grow through authentic UGC and social media strategies.",
+    title: "SUP | Premium UGC & Social Media Marketing Agency in India",
+    description: "Scale your brand with India's top UGC & social media marketing agency. High-converting creator videos, organic social growth, and performance ads.",
     images: ["/SUP_logo.png"],
   },
   robots: {
@@ -97,9 +100,19 @@ export default function RootLayout({
 
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="SUP Insights & Updates RSS Feed" href="/rss.xml" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* Google Preferred Source script */}
+        <Script
+          id="google-preferred-source-script"
+          src="https://news.google.com/swg/js/v1/publisher.js"
+          strategy="lazyOnload"
+        />
+
         {/* Google Tag Manager (noscript) */}
         {showGTM && (
           <noscript>

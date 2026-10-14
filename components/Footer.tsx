@@ -60,11 +60,11 @@ export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, i
               </p>
 
               <div className="mt-3 flex flex-wrap gap-3">
-                {socials.instagram && <Link href={socials.instagram} target="_blank"><Social>{InstagramIcon}</Social></Link>}
-                {socials.linkedin && <Link href={socials.linkedin} target="_blank"><Social>{<LinkedinIcon color="white" className="w-5" />}</Social></Link>}
-                {socials.facebook && <Link href={socials.facebook} target="_blank"><Social>{FacebookIcon}</Social></Link>}
-                {socials.twitter && <Link href={socials.twitter} target="_blank"><Social>{XIcon}</Social></Link>}
-                {socials.youtube && <Link href={socials.youtube} target="_blank"><Social>{YoutubeIcon}</Social></Link>}
+                {socials.instagram && <Link href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="SUP Instagram"><Social>{InstagramIcon}</Social></Link>}
+                {socials.linkedin && <Link href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="SUP LinkedIn"><Social>{<LinkedinIcon color="white" className="w-5" />}</Social></Link>}
+                {socials.facebook && <Link href={socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="SUP Facebook"><Social>{FacebookIcon}</Social></Link>}
+                {socials.twitter && <Link href={socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="SUP X Twitter"><Social>{XIcon}</Social></Link>}
+                {socials.youtube && <Link href={socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="SUP YouTube"><Social>{YoutubeIcon}</Social></Link>}
               </div>
             </div>
           </div>
@@ -143,7 +143,7 @@ export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, i
 
         {/* BOTTOM BAR */}
         <div className="pb-6 flex font-Gilroy flex-col sm:flex-row gap-3 sm:gap-0 sm:justify-between text-xs text-black/50">
-          <p>© 2026 SUP. All Rights Reserved</p>
+          <p>© {new Date().getFullYear()} SUP. All Rights Reserved</p>
           <p
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="cursor-pointer hover:text-black transition-colors"
@@ -154,6 +154,10 @@ export function Footer({ data, globalBadgeText, footerData, hideBlogs = false, i
             <Link href="/privacy-policy" className="hover:text-black transition-colors">Privacy Policy</Link>
             <span>|</span>
             <Link href="/terms-and-conditions" className="hover:text-black transition-colors">Terms & Conditions</Link>
+            <span>|</span>
+            <Link href="/llms.txt" className="hover:text-black transition-colors">llms.txt</Link>
+            <span>|</span>
+            <Link href="/rss.xml" className="hover:text-black transition-colors">RSS Feed</Link>
           </p>
         </div>
       </div>

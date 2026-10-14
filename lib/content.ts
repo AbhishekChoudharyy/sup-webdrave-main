@@ -331,13 +331,18 @@ const DEFAULT_BLOGS = [
 
 export const getHomepageContent = unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await HomepageContent.findOne().lean();
-        if (!doc) {
-            console.warn("⚠️ [CMS] Homepage content missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_HOMEPAGE;
+        try {
+            const doc = await HomepageContent.findOne().lean();
+            if (!doc) {
+                console.warn("⚠️ [CMS] Homepage content missing in MongoDB. Returning defaults.");
+                return DEFAULT_HOMEPAGE;
+            }
+            return serialize(doc);
+        } catch {
             return DEFAULT_HOMEPAGE;
         }
-        return serialize(doc);
     },
     ["content_homepage"],
     { tags: ["homepage"], revalidate: CACHE_TIME }
@@ -345,13 +350,18 @@ export const getHomepageContent = unstable_cache(
 
 export const getAboutContent = unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await AboutContent.findOne().lean();
-        if (!doc) {
-            console.warn("⚠️ [CMS] About content missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_ABOUT;
+        try {
+            const doc = await AboutContent.findOne().lean();
+            if (!doc) {
+                console.warn("⚠️ [CMS] About content missing in MongoDB. Returning defaults.");
+                return DEFAULT_ABOUT;
+            }
+            return serialize(doc);
+        } catch {
             return DEFAULT_ABOUT;
         }
-        return serialize(doc);
     },
     ["content_about"],
     { tags: ["about"], revalidate: CACHE_TIME }
@@ -359,13 +369,18 @@ export const getAboutContent = unstable_cache(
 
 export const getContactContent = unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await ContactContent.findOne().lean();
-        if (!doc) {
-            console.warn("⚠️ [CMS] Contact content missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_CONTACT;
+        try {
+            const doc = await ContactContent.findOne().lean();
+            if (!doc) {
+                console.warn("⚠️ [CMS] Contact content missing in MongoDB. Returning defaults.");
+                return DEFAULT_CONTACT;
+            }
+            return serialize(doc);
+        } catch {
             return DEFAULT_CONTACT;
         }
-        return serialize(doc);
     },
     ["content_contact"],
     { tags: ["contact"], revalidate: CACHE_TIME }
@@ -373,13 +388,18 @@ export const getContactContent = unstable_cache(
 
 export const getServices = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await Service.find({ status: "published" }).sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Services missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_SERVICES;
+        try {
+            const docs = await Service.find({ status: "published" }).sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Services missing in MongoDB. Returning defaults.");
+                return DEFAULT_SERVICES;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_SERVICES;
         }
-        return serialize(docs);
     },
     ["content_services"],
     { tags: ["services"], revalidate: CACHE_TIME }
@@ -387,15 +407,23 @@ export const getServices = unstable_cache(
 
 export const getServiceBySlug = (slug: string) => unstable_cache(
     async () => {
-        await connectDB();
-
-        const doc = await Service.findOne({ slug, status: "published" }).lean();
-        if (!doc) {
-            console.warn(`⚠️ [CMS] Service '${slug}' missing in MongoDB.`);
+        const conn = await connectDB();
+        if (!conn) {
             const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
             return fallback ? serialize(fallback) : null;
         }
-        return serialize(doc);
+        try {
+            const doc = await Service.findOne({ slug, status: "published" }).lean();
+            if (!doc) {
+                console.warn(`⚠️ [CMS] Service '${slug}' missing in MongoDB.`);
+                const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
+                return fallback ? serialize(fallback) : null;
+            }
+            return serialize(doc);
+        } catch {
+            const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
+            return fallback ? serialize(fallback) : null;
+        }
     },
     ["content_service_slug", slug],
     { tags: ["services"], revalidate: CACHE_TIME }
@@ -403,17 +431,25 @@ export const getServiceBySlug = (slug: string) => unstable_cache(
 
 export const getCaseStudies = (onlyFeatured = false) => unstable_cache(
     async () => {
-        await connectDB();
-        const query: any = { status: "published" };
-        if (onlyFeatured) query.showOnHomepage = true;
-        const docs = await CaseStudy.find(query).sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Case Studies missing in MongoDB. Returning defaults.");
-            // Filter defaults too if onlyFeatured is true
+        const conn = await connectDB();
+        if (!conn) {
             if (onlyFeatured) return serialize(DEFAULT_CASE_STUDIES.filter((c: any) => c.showOnHomepage !== false));
             return serialize(DEFAULT_CASE_STUDIES);
         }
-        return serialize(docs);
+        try {
+            const query: any = { status: "published" };
+            if (onlyFeatured) query.showOnHomepage = true;
+            const docs = await CaseStudy.find(query).sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Case Studies missing in MongoDB. Returning defaults.");
+                if (onlyFeatured) return serialize(DEFAULT_CASE_STUDIES.filter((c: any) => c.showOnHomepage !== false));
+                return serialize(DEFAULT_CASE_STUDIES);
+            }
+            return serialize(docs);
+        } catch {
+            if (onlyFeatured) return serialize(DEFAULT_CASE_STUDIES.filter((c: any) => c.showOnHomepage !== false));
+            return serialize(DEFAULT_CASE_STUDIES);
+        }
     },
     ["content_case_studies", onlyFeatured.toString()],
     { tags: ["case-studies"], revalidate: CACHE_TIME }
@@ -421,14 +457,23 @@ export const getCaseStudies = (onlyFeatured = false) => unstable_cache(
 
 export const getCaseStudyBySlug = (slug: string) => unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await CaseStudy.findOne({ slug, status: "published" }).lean();
-        if (!doc) {
-            console.warn(`⚠️ [CMS] Case Study '${slug}' missing in MongoDB.`);
+        const conn = await connectDB();
+        if (!conn) {
             const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
             return fallback ? serialize(fallback) : null;
         }
-        return serialize(doc);
+        try {
+            const doc = await CaseStudy.findOne({ slug, status: "published" }).lean();
+            if (!doc) {
+                console.warn(`⚠️ [CMS] Case Study '${slug}' missing in MongoDB.`);
+                const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
+                return fallback ? serialize(fallback) : null;
+            }
+            return serialize(doc);
+        } catch {
+            const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
+            return fallback ? serialize(fallback) : null;
+        }
     },
     ["content_casestudy_slug", slug],
     { tags: ["case-studies"], revalidate: CACHE_TIME }
@@ -436,13 +481,18 @@ export const getCaseStudyBySlug = (slug: string) => unstable_cache(
 
 export const getTestimonials = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await Testimonial.find().sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Testimonials missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_TESTIMONIALS;
+        try {
+            const docs = await Testimonial.find().sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Testimonials missing in MongoDB. Returning defaults.");
+                return DEFAULT_TESTIMONIALS;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_TESTIMONIALS;
         }
-        return serialize(docs);
     },
     ["content_testimonials"],
     { tags: ["testimonials"], revalidate: CACHE_TIME }
@@ -450,15 +500,24 @@ export const getTestimonials = unstable_cache(
 
 export const getFAQs = (pageFilter?: string) => unstable_cache(
     async () => {
-        await connectDB();
-        const query = pageFilter ? { pages: pageFilter } : {};
-        const docs = await FAQ.find(query).sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn(`⚠️ [CMS] FAQs missing in MongoDB for page '${pageFilter || "all"}'. Returning defaults.`);
+        const conn = await connectDB();
+        if (!conn) {
             if (pageFilter) return serialize(DEFAULT_FAQS.filter(f => f.pages.includes(pageFilter)));
             return DEFAULT_FAQS;
         }
-        return serialize(docs);
+        try {
+            const query = pageFilter ? { pages: pageFilter } : {};
+            const docs = await FAQ.find(query).sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn(`⚠️ [CMS] FAQs missing in MongoDB for page '${pageFilter || "all"}'. Returning defaults.`);
+                if (pageFilter) return serialize(DEFAULT_FAQS.filter(f => f.pages.includes(pageFilter)));
+                return DEFAULT_FAQS;
+            }
+            return serialize(docs);
+        } catch {
+            if (pageFilter) return serialize(DEFAULT_FAQS.filter(f => f.pages.includes(pageFilter)));
+            return DEFAULT_FAQS;
+        }
     },
     ["content_faqs", pageFilter || "all"],
     { tags: ["faqs"], revalidate: CACHE_TIME }
@@ -466,13 +525,18 @@ export const getFAQs = (pageFilter?: string) => unstable_cache(
 
 export const getMarqueeLogos = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await MarqueeLogo.find().sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Marquee Logos missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_MARQUEE;
+        try {
+            const docs = await MarqueeLogo.find().sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Marquee Logos missing in MongoDB. Returning defaults.");
+                return DEFAULT_MARQUEE;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_MARQUEE;
         }
-        return serialize(docs);
     },
     ["content_marquee"],
     { tags: ["marquee"], revalidate: CACHE_TIME }
@@ -480,13 +544,18 @@ export const getMarqueeLogos = unstable_cache(
 
 export const getTeamMembers = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await TeamMember.find().sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Team Members missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_TEAM;
+        try {
+            const docs = await TeamMember.find().sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Team Members missing in MongoDB. Returning defaults.");
+                return DEFAULT_TEAM;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_TEAM;
         }
-        return serialize(docs);
     },
     ["content_team"],
     { tags: ["team"], revalidate: CACHE_TIME }
@@ -494,13 +563,18 @@ export const getTeamMembers = unstable_cache(
 
 export const getBlogs = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await Blog.find({ status: "published" }).sort({ createdAt: -1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Blogs missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_BLOGS;
+        try {
+            const docs = await Blog.find({ status: "published" }).sort({ createdAt: -1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Blogs missing in MongoDB. Returning defaults.");
+                return DEFAULT_BLOGS;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_BLOGS;
         }
-        return serialize(docs);
     },
     ["content_blogs"],
     { tags: ["blogs"], revalidate: CACHE_TIME }
@@ -508,15 +582,24 @@ export const getBlogs = unstable_cache(
 
 export const getBlogBySlug = (slug: string) => unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await Blog.findOne({ slug, status: "published" }).lean();
-        if (!doc) {
-            console.warn(`⚠️ [CMS] Blog '${slug}' missing in MongoDB. Checking defaults.`);
+        const conn = await connectDB();
+        if (!conn) {
             const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
-            if (defaultBlog) return defaultBlog;
-            return null;
+            return defaultBlog ? defaultBlog : null;
         }
-        return serialize(doc);
+        try {
+            const doc = await Blog.findOne({ slug, status: "published" }).lean();
+            if (!doc) {
+                console.warn(`⚠️ [CMS] Blog '${slug}' missing in MongoDB. Checking defaults.`);
+                const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
+                if (defaultBlog) return defaultBlog;
+                return null;
+            }
+            return serialize(doc);
+        } catch {
+            const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
+            return defaultBlog ? defaultBlog : null;
+        }
     },
     ["content_blog_slug", slug],
     { tags: ["blogs"], revalidate: CACHE_TIME }
@@ -524,13 +607,18 @@ export const getBlogBySlug = (slug: string) => unstable_cache(
 
 export const getHowWeWork = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await HowWeWork.find({ status: "published" }).sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] How We Work steps missing in MongoDB.");
+        const conn = await connectDB();
+        if (!conn) return [];
+        try {
+            const docs = await HowWeWork.find({ status: "published" }).sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] How We Work steps missing in MongoDB.");
+                return [];
+            }
+            return serialize(docs);
+        } catch {
             return [];
         }
-        return serialize(docs);
     },
     ["content_how_we_work"],
     { tags: ["how-we-work"], revalidate: CACHE_TIME }
@@ -538,13 +626,18 @@ export const getHowWeWork = unstable_cache(
 
 export const getShowcase = unstable_cache(
     async () => {
-        await connectDB();
-        const docs = await Showcase.find({ status: "published" }).sort({ order: 1 }).lean();
-        if (!docs || docs.length === 0) {
-            console.warn("⚠️ [CMS] Showcase items missing in MongoDB. Returning defaults.");
+        const conn = await connectDB();
+        if (!conn) return DEFAULT_SHOWCASE;
+        try {
+            const docs = await Showcase.find({ status: "published" }).sort({ order: 1 }).lean();
+            if (!docs || docs.length === 0) {
+                console.warn("⚠️ [CMS] Showcase items missing in MongoDB. Returning defaults.");
+                return DEFAULT_SHOWCASE;
+            }
+            return serialize(docs);
+        } catch {
             return DEFAULT_SHOWCASE;
         }
-        return serialize(docs);
     },
     ["content_showcase"],
     { tags: ["showcase"], revalidate: CACHE_TIME }
@@ -552,13 +645,18 @@ export const getShowcase = unstable_cache(
 
 export const getLandingPage = (slug: string) => unstable_cache(
     async () => {
-        await connectDB();
-        const doc = await LandingPage.findOne({ slug }).lean();
-        if (!doc) {
-            console.warn(`⚠️ [CMS] Landing page '${slug}' missing in MongoDB.`);
+        const conn = await connectDB();
+        if (!conn) return null;
+        try {
+            const doc = await LandingPage.findOne({ slug }).lean();
+            if (!doc) {
+                console.warn(`⚠️ [CMS] Landing page '${slug}' missing in MongoDB.`);
+                return null;
+            }
+            return serialize(doc);
+        } catch {
             return null;
         }
-        return serialize(doc);
     },
     ["content_landing_page", slug],
     { tags: ["landing-pages"], revalidate: CACHE_TIME }

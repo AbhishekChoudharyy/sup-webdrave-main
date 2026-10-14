@@ -1,0 +1,173 @@
+GEO AUDIT REPORT - https://www.socialupmarketing.in/
+============================================================
+Tool: geo-optimizer-skill (https://auriti-labs.github.io/geo-optimizer-skill/)
+Command: pip install geo-optimizer-skill
+         geo audit --url https://www.socialupmarketing.in/ --format text --verbose
+Date (UTC): 2026-09-07
+HTTP: 200 OK | Page size: 802,978 bytes | Duration: ~3.3-5.4s
+Framework: Next.js on Vercel | SSR-safe (4007 words in raw HTML, no JS dependency)
+
+FINAL SCORE: 53 / 100
+BAND: FOUNDATION (0-35 critical | 36-67 foundation | 68-85 good | 86-100 excellent)
+Meaning: Core elements missing, implement priority fixes.
+
+SCORE BREAKDOWN (from geo-optimizer-skill JSON output)
+------------------------------------------------------------
+robots (robots.txt)      : 15 / 18
+llms (llms.txt)          :  0 / 18  <-- biggest gap
+schema (JSON-LD)         :  8 / 16
+meta (SEO/OG tags)       : 14 / 14  PASS - perfect
+content (quality)        : 12 / 12  PASS - perfect
+signals (technical)      :  3 / 6
+ai_discovery (endpoints) :  0 / 6   <-- biggest gap
+brand_entity             :  4 / 10
+negative_penalty         : -3
+TOTAL                    : 53 / 100
+
+1. ROBOTS.TXT - AI Bot Access: PASS (15/18)
+------------------------------------------------------------
+[PASS] robots.txt found at /robots.txt
+[PASS] All 27 citation bots allowed, 0 blocked, 0 missing:
+  GPTBot, OAI-SearchBot, ChatGPT-User, anthropic-ai, ClaudeBot,
+  Claude-SearchBot, claude-web, PerplexityBot, Perplexity-User,
+  Google-Extended, Google-CloudVertexBot, Bingbot, Applebot-Extended,
+  cohere-ai, DuckAssistBot, Bytespider, meta-externalagent,
+  Meta-ExternalFetcher, facebookexternalhit, Amazonbot, AI2Bot,
+  AI2Bot-Dolma, xAI-Bot, Applebot, PetalBot, YouBot, CCBot
+[PASS] CDN check: Vercel, GPTBot/ClaudeBot/PerplexityBot all 200, same 802,978 bytes, no challenge
+Note: citation_bots_explicit = false - bots allowed via wildcard, not explicit per-bot lines. Consider explicit Allow lines.
+
+2. LLMS.TXT - AI Index File: FAIL (0/18)
+------------------------------------------------------------
+[FAIL] /llms.txt not found (404)
+[FAIL] /llms-full.txt not found
+[FAIL] has_h1=false, has_description=false, has_sections=false, has_links=false, word_count=0
+Fix:
+  geo llms --base-url https://www.socialupmarketing.in
+  This generates /llms.txt from sitemap. Upload to site root.
+  Note from tool: llms.txt is an organizational signal, not a proven ranking factor, but helps AI structure content.
+
+3. SCHEMA JSON-LD - Structured Data: PARTIAL (8/16)
+------------------------------------------------------------
+[PASS] Organization schema found
+[PASS] WebSite schema found
+[FAIL] FAQPage schema missing
+[FAIL] WebApp false, no FAQ
+Fix:
+  geo schema --url https://www.socialupmarketing.in
+  Add FAQPage with real site FAQs, add address/telephone/contactPoint to Organization, align schema description with meta description (currently mismatch).
+
+4. META TAGS - SEO & Open Graph: PASS (14/14)
+------------------------------------------------------------
+[PASS] Title (58 chars): SUP | Premium UGC & Social Media Marketing Agency in India
+[PASS] Description (70 chars): Scale your brand with India's Top UGC & Social Media Marketing agency.
+[PASS] Canonical: https://socialupmarketing.in  <-- NOTE: non-www vs www mismatch. Audit ran on www.socialupmarketing.in. Standardize to one.
+[PASS] og:title, og:description, og:image present
+[PASS] No x-robots noindex, no noai block
+
+5. CONTENT QUALITY - GEO Best Practices: PASS (12/12)
+------------------------------------------------------------
+[PASS] H1: "Don't just  Get ViewedgetLOVED!!" (spacing typo - should be "Don't Just Get Viewed, Get LOVED!")
+[PASS] 17 headings, hierarchy OK, lists/tables present, front-loading present
+[PASS] ~4018 words (raw 4007), 8 numbers/statistics, 5 external links
+[WARN] Keyword stuffing: 'brand' at 3.6% density - diversify vocabulary (use company, business, label, client)
+[WARN] RAG chunk readiness 45/100: 11 sections, 0 in 100-150 word range, avg 8.4 words/section, no definition opening, heading boundary 155%, 51 anchor sentences. Means: content is chunked too small for AI retrieval. Add 100-150 word Q&A blocks starting with definitions.
+
+6. TECHNICAL SIGNALS: PARTIAL (3/6)
+------------------------------------------------------------
+[PASS] lang="en"
+[FAIL] No RSS/Atom feed, no <link rel="alternate" type="application/rss+xml">
+[FAIL] No freshness signal: no dateModified / lastmod / freshness_date
+Fix: Add blog RSS, add datePublished/dateModified schema, show Updated dates.
+
+7. AI DISCOVERY ENDPOINTS: FAIL (0/6)
+------------------------------------------------------------
+[FAIL] /.well-known/ai.txt 404
+[FAIL] /ai/summary.json 404
+[FAIL] /ai/faq.json 404 (faq_count 0)
+[FAIL] /ai/service.json 404
+Fix:
+  geo fix --url https://www.socialupmarketing.in --apply
+  Then manually create:
+  /.well-known/ai.txt - AI crawler permissions
+  /ai/summary.json - { site name, description }
+  /ai/faq.json - structured FAQ for AI search
+  /ai/service.json - service capabilities
+
+8. BRAND & ENTITY SIGNALS: WEAK (4/10)
+------------------------------------------------------------
+[PASS] Brand consistent (SUP), About link present, LinkedIn present
+[FAIL] Only 1/4 Knowledge Graph pillars: linkedin.com found, missing Wikipedia, Wikidata, Crunchbase. sameAs currently 2 (instagram, linkedin, facebook per trust stack).
+[FAIL] No contact info in schema (no address/telephone/contactPoint), no geo schema, no hreflang
+[FAIL] Schema desc != meta desc, no dateModified, no recent articles, faq_depth 0
+[FAIL] No Wikipedia/Wikidata
+Fix: Add Organization sameAs: LinkedIn + Instagram + Facebook + Crunchbase + Wikidata (create if needed), add full NAP + contactPoint, add hreflang if India-only (en-IN).
+
+9. CDN / JS CHECKS
+------------------------------------------------------------
+[PASS] All AI crawlers can access (no block)
+[PASS] Next.js SSR-safe, 4007 words without JS, no empty root, no noscript issue
+[PASS] Context window: 4007 words / ~5209 tokens, front-loaded 50%, filler 1%, efficiency 73/100, fits ChatGPT/Claude, truncation risk medium
+[PASS] Instruction readiness 68/100 ready: 43 labeled / 11 unlabeled buttons (clarity 79/100), 7/7 forms labeled+typed (100/100), 61 nav links, stateful URLs true. Missing: aria-live, error roles.
+
+10. PROMPT INJECTION / NEGATIVE SIGNALS: NEEDS FIX (-3 penalty, medium)
+------------------------------------------------------------
+[WARN] Hidden text: 20 elements with display:none/visibility:hidden (samples: Home, Services, Case Studies) - likely mobile menu, but AI may read as cloaking.Audit flags severity suspicious/medium.
+  Fix: Ensure hidden nav is standard responsive markup, avoid stuffing keywords in hidden divs.
+[WARN] Keyword stuffing 'brand' 3.6%
+[WARN] No author signal, boilerplate 0.02 (good), CTA density OK (1 CTA), no popups, no thin content, 0 broken links, no mixed signals.
+[WARN] Content decay medium, evergreen 92/100: one temporal string "and get the latest updates (c) 2026 SUP..." estimated stale 365 days. Fix with relative time + dateModified.
+
+11. TRUST STACK: Grade C (15/25) medium
+------------------------------------------------------------
+Technical 3/5: has HTTPS, HSTS. Missing CSP header, X-Frame-Options.
+Identity 3/5: has brand consistent, About, Organization. Missing contact in schema, author attribution.
+Social 3/5: has sameAs (2), KG 1/4, social profiles. Missing reviews/testimonials (add Review schema - critical for agency).
+Academic 3/5: has 8 numbers, 2 external non-social links, 21 stats patterns. Missing authoritative links (DOI/PubMed/Scholar not relevant - instead link industry reports), no References/Sources section.
+Consistency 3/5: brand consistent, no mixed signals. Missing schema/meta desc match, dateModified.
+
+12. MULTIMODAL: basic
+------------------------------------------------------------
+Images: 107 total, 86 with alt (80% coverage), 0 captions. Fix remaining 21 alt + add captions.
+Video: 4 found, no VideoObject schema, no captions/transcript.
+  Fix: Add VideoObject (name, description, thumbnailUrl, uploadDate) + <track kind="captions"> or transcript. AI indexes transcript, not pixels.
+Audio: none (OK).
+
+13. PLATFORM CITATION PROFILE
+------------------------------------------------------------
+ChatGPT 50/100: GPTBot allowed, structured, citability 93/100, Organization present. Needs llms.txt + FAQ schema.
+Perplexity 55/100: PerplexityBot allowed, citability 93/100, depth, external links. Needs llms.txt + freshness.
+Google AI 83/100: Google-Extended allowed, meta complete, OG present, SSR-safe, sameAs. Needs more schema types, freshness, image alt.
+
+PRIORITY NEXT STEPS (in tool order - do top 5 first for +30 points)
+------------------------------------------------------------
+1. Fix hidden text (20 els) - audit for display:none keyword blocks
+2. Create /llms.txt: geo llms --base-url https://www.socialupmarketing.in
+3. Add FAQPage schema with real FAQs (also feeds /ai/faq.json + RAG chunks)
+4. Add sameAs KG pillars: Wikipedia/Wikidata/Crunchbase (currently 1/4)
+5. Add address/telephone/contactPoint + geo to Organization schema
+6. Reduce 'brand' density 3.6% - rewrite with synonyms
+7. Create /.well-known/ai.txt
+8. Create /ai/summary.json
+9. Create /ai/faq.json
+10. Create /ai/service.json
+11. Add RSS/Atom + <link rel="alternate">
+12. Consider WebMCP toolname/tooldescription for Chrome AI agents (has SearchAction potential, 2 labeled forms, no openapi)
+13. Add VideoObject schema to 4 videos
+14. Add video captions/transcripts
+
+QUICK WIN COMMANDS
+------------------------------------------------------------
+pip install geo-optimizer-skill
+geo audit --url https://www.socialupmarketing.in --format html --output audit.html
+geo llms --base-url https://www.socialupmarketing.in
+geo schema --url https://www.socialupmarketing.in
+geo fix --url https://www.socialupmarketing.in --apply
+Live tracking: https://geoready.dev
+
+Files generated in this folder:
+- geo-audit.json (raw machine JSON, 15KB)
+- geo-audit-raw.txt (raw tool text output with emoji)
+- socialupmarketing-GEO-audit.txt (this file, clean ASCII for sharing)
+
+Source docs: https://auriti-labs.github.io/geo-optimizer-skill/ , https://github.com/Auriti-Labs/geo-optimizer-skill

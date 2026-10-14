@@ -1,10 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-    throw new Error("Please define the MONGODB_URI environment variable");
-}
+const MONGODB_URI = process.env.MONGODB_URI || "";
 
 interface MongooseCache {
     conn: typeof mongoose | null;
@@ -19,13 +15,21 @@ declare global {
 const cache: MongooseCache = global.mongooseCache ?? { conn: null, promise: null };
 global.mongooseCache = cache;
 
-export async function connectDB(): Promise<typeof mongoose> {
-    if (cache.conn) return cache.conn;
-
-    if (!cache.promise) {
-        cache.promise = mongoose.connect(MONGODB_URI, { bufferCommands: false });
+export async function connectDB(): Promise<typeof mongoose | null> {
+    if (!MONGODB_URI) {
+        return null;
     }
 
-    cache.conn = await cache.promise;
-    return cache.conn;
+    if (cache.conn) return cache.conn;
+
+    try {
+        if (!cache.promise) {
+            cache.promise = mongoose.connect(MONGODB_URI, { bufferCommands: false });
+        }
+        cache.conn = await cache.promise;
+        return cache.conn;
+    } catch {
+        cache.promise = null;
+        return null;
+    }
 }

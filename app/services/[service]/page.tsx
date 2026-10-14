@@ -54,17 +54,25 @@ export async function generateMetadata({
   const serviceData = await getServiceBySlug(service);
   if (!serviceData) return { title: "Service Not Found" };
 
+  const url = `https://www.socialupmarketing.in/services/${serviceData.slug}`;
+  const title = serviceData.seo?.metaTitle || serviceData.name;
+  const description = serviceData.seo?.metaDescription || serviceData.description;
+
   return {
-    title: serviceData.seo?.metaTitle || serviceData.name,
-    description: serviceData.seo?.metaDescription || serviceData.description,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: serviceData.seo?.metaTitle || serviceData.name,
-      description: serviceData.seo?.metaDescription || serviceData.description,
+      title,
+      description,
+      url,
       images: serviceData.imageSrc ? [{ url: serviceData.imageSrc }] : [{ url: "/SUP_logo.png" }],
     },
     twitter: {
-      title: serviceData.seo?.metaTitle || serviceData.name,
-      description: serviceData.seo?.metaDescription || serviceData.description,
+      title,
+      description,
       images: serviceData.imageSrc ? [serviceData.imageSrc] : ["/SUP_logo.png"],
     },
     icons: {
@@ -90,6 +98,8 @@ export default async function Page({
   ]);
   if (!serviceData) notFound();
   
+  const baseUrl = "https://www.socialupmarketing.in";
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -98,21 +108,38 @@ export default async function Page({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://socialupmarketing.in"
+        "item": baseUrl
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://socialupmarketing.in#services" // Services is a section on home
+        "item": `${baseUrl}#services`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": serviceData.name,
-        "item": `https://socialupmarketing.in/services/${serviceData.slug}`
+        "item": `${baseUrl}/services/${serviceData.slug}`
       }
     ]
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": serviceData.name,
+    "description": serviceData.description,
+    "provider": {
+      "@type": "Organization",
+      "name": "Social Up Marketing",
+      "url": baseUrl
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "url": `${baseUrl}/services/${serviceData.slug}`
   };
 
   const filteredCaseStudies = caseStudies.filter((cs: any) => 
@@ -122,6 +149,7 @@ export default async function Page({
   return (
     <div className="max-w-screen overflow-hidden">
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
       <Navbar activePage="services" />
       <BackgroundLines>
         {/* Hero Section - Dynamic */}
@@ -140,14 +168,12 @@ export default async function Page({
 )}
 
       <ServiceTextSection serviceData={serviceData} />
-<ZigZagTimeline
-        steps={serviceData.howWeWork && serviceData.howWeWork.length > 0 ? serviceData.howWeWork : (howWeWorkSteps.length > 0 ? howWeWorkSteps : processSteps)}
-        sectionTitle="Our Process"
-        sectionSubtitle="How we transform brands through a proven, step-by-step approach"
-        sectionLabel="Process"
-      />
-      <CategoryCases sectionNumber="03" caseStudies={filteredCaseStudies}/>
-      <StackCards data={homepage} sectionNumber="04" />
+
+      <ZigZagTimeline steps={howWeWorkSteps?.length ? howWeWorkSteps : processSteps} />
+
+      <CategoryCases caseStudies={filteredCaseStudies} />
+
+      <StackCards data={homepage} />
     </div>
   );
 }
