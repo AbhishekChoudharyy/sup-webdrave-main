@@ -566,7 +566,10 @@ export const getBlogs = unstable_cache(
         const conn = await connectDB();
         if (!conn) return DEFAULT_BLOGS;
         try {
-            const docs = await Blog.find({ status: "published" }).sort({ createdAt: -1 }).lean();
+            const docs = await Blog.find({ status: "published" })
+                .select("slug title category author readTime publishDate excerpt coverImage coverImageAlt createdAt updatedAt status")
+                .sort({ createdAt: -1 })
+                .lean();
             if (!docs || docs.length === 0) {
                 console.warn("⚠️ [CMS] Blogs missing in MongoDB. Returning defaults.");
                 return DEFAULT_BLOGS;
