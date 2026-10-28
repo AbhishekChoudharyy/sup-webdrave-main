@@ -20,6 +20,9 @@ export async function POST(req: NextRequest) {
         await requireAdmin(req);
         await connectDB();
         const body = await req.json();
+        if (body.slug) {
+            body.slug = body.slug.toLowerCase().trim().replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+        }
         const item = await Blog.create({ ...body });
         revalidateTag("blogs", "default");
         return Response.json(item, { status: 201 });

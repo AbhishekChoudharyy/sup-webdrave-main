@@ -213,7 +213,7 @@ function FooterServicesList() {
           ))
         ) : (
           <>
-            <li><a href="/services/smm" className="hover:text-primary-2 transition">Social Media Management</a></li>
+            <li><a href="/services/social-media-marketing" className="hover:text-primary-2 transition">Social Media Management</a></li>
             <li><a href="/services/ugc" className="hover:text-primary-2 transition">User-Generated Content</a></li>
           </>
         )}

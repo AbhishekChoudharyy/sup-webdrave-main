@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getBlogs } from "@/lib/content";
+import { getBlogs, PURGED_BLOG_SLUGS } from "@/lib/content";
 
 function escapeXml(unsafe: string): string {
   return (unsafe || "")
@@ -8,6 +8,16 @@ function escapeXml(unsafe: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
+}
+
+function normalizeAuthor(rawAuthor?: string): string {
+  const trimmed = (rawAuthor || "SUP Editorial Team").trim();
+  if (!trimmed) return "SUP Editorial Team";
+  // Convert words to Title Case to fix lowercase/mixed casing issues like "Ananya tyagi"
+  return trimmed
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
 }
 
 export async function GET() {
@@ -20,13 +30,32 @@ export async function GET() {
     console.error("Failed to load blogs for RSS feed:", err);
   }
 
+  const seenSlugs = new Set<string>();
+
   const itemsXml = (blogs || [])
+    .filter((blog) => {
+      const rawSlug = (blog.slug || "").toLowerCase().trim();
+      const cleanSlug = rawSlug.replace(/^-+|-+$/g, "");
+      if (!cleanSlug || PURGED_BLOG_SLUGS.has(cleanSlug) || PURGED_BLOG_SLUGS.has(rawSlug)) return false;
+      if (seenSlugs.has(cleanSlug)) return false;
+      seenSlugs.add(cleanSlug);
+      return true;
+    })
     .map((blog) => {
+      const cleanSlug = (blog.slug || "").replace(/^-+|-+$/g, "");
+      const link = `${baseUrl}/blogs/${cleanSlug}`;
       const pubDate = new Date(blog.publishDate || blog.createdAt || Date.now()).toUTCString();
-      const link = `${baseUrl}/blogs/${blog.slug}`;
       const title = escapeXml(blog.title || "SUP Insights");
-      const description = escapeXml(blog.excerpt || blog.description || "");
-      const author = escapeXml(blog.author || "SUP Editorial Team");
+
+      // Populate description with article meta description or first 160 chars of body
+      const rawBody = (blog.seo?.metaDescription || blog.excerpt || blog.introText || blog.section1Text || "").trim();
+      const cleanBody = rawBody.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+      const summaryText = cleanBody.length > 0 
+        ? (cleanBody.length > 160 ? cleanBody.slice(0, 157).trim() + "..." : cleanBody)
+        : `${blog.title || "SUP Insights"} - Insights, playbooks, and strategies from Social Up Marketing.`;
+      const description = escapeXml(summaryText);
+
+      const author = escapeXml(normalizeAuthor(blog.author));
 
       return `
     <item>

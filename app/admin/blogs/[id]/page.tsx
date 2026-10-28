@@ -161,7 +161,13 @@ export default function BlogEditor() {
             </div>
             <div>
               <label className={L}>System Path (Slug)</label>
-              <input className={I} placeholder="e.g. creator-marketing-trends" value={doc.slug} onChange={(e) => setDoc((p: any) => ({ ...p, slug: e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") }))} />
+              <input 
+                className={I} 
+                placeholder="e.g. creator-marketing-trends" 
+                value={doc.slug} 
+                onChange={(e) => setDoc((p: any) => ({ ...p, slug: e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") }))} 
+                onBlur={() => setDoc((p: any) => ({ ...p, slug: (p.slug || "").replace(/^-+|-+$/g, "") }))}
+              />
             </div>
             <div>
               <label className={L}>Publication Status</label>

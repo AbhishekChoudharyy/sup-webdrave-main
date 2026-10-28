@@ -52,9 +52,9 @@ export async function GET() {
       consultationUrl: "https://www.socialupmarketing.in/contact-us"
     },
     socialProfiles: {
-      instagram: "https://www.instagram.com/",
-      linkedin: "https://www.linkedin.com/",
-      facebook: "https://www.facebook.com/"
+      instagram: "https://www.instagram.com/socialupmarketing/",
+      linkedin: "https://www.linkedin.com/company/socialupmarketing/",
+      facebook: "https://www.facebook.com/socialupmarketing/"
     },
     aiDiscoveryEndpoints: {
       llms: "https://www.socialupmarketing.in/llms.txt",

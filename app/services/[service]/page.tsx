@@ -142,9 +142,12 @@ export default async function Page({
     "url": `${baseUrl}/services/${serviceData.slug}`
   };
 
-  const filteredCaseStudies = caseStudies.filter((cs: any) => 
-    cs.serviceName?.toLowerCase() === service.toLowerCase()
-  );
+  const filteredCaseStudies = caseStudies.filter((cs: any) => {
+    const csSvc = (cs.serviceName || "").toLowerCase();
+    const reqSvc = service.toLowerCase();
+    return csSvc === reqSvc || 
+      ((reqSvc === "social-media-marketing" || reqSvc === "smm") && (csSvc === "smm" || csSvc === "social-media-marketing"));
+  });
 
   return (
     <div className="max-w-screen overflow-hidden">

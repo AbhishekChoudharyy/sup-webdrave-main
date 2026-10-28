@@ -155,7 +155,9 @@ const DEFAULT_CONTACT = {
 
 const DEFAULT_SERVICES = [
     { _id: "default-1", slug: "ugc", name: "UGC", count: "01", shortDescription: "User Generated Content", order: 0, status: "published", link: "/services/ugc", iconOrImage: "", fullContent: null, items: ["Creator sourcing & management", "Script & brief writing", "Content review & approval", "Usage rights management", "Performance tracking"] },
-    { _id: "default-2", slug: "smm", name: "SMM", count: "02", shortDescription: "Social Media Marketing", order: 1, status: "published", link: "/services/smm", iconOrImage: "", fullContent: null, items: ["Platform strategy", "Content calendar", "Community management", "Paid social integration", "Analytics & reporting"] },
+    { _id: "default-2", slug: "social-media-marketing", name: "Social Media Marketing", count: "02", shortDescription: "Social Media Marketing", order: 1, status: "published", link: "/services/social-media-marketing", iconOrImage: "", fullContent: null, items: ["Platform strategy", "Content calendar", "Community management", "Paid social integration", "Analytics & reporting"] },
+    { _id: "default-3", slug: "performance-marketing", name: "Performance Marketing", count: "03", shortDescription: "Paid Social & Search Ads", order: 2, status: "published", link: "/services/performance-marketing", iconOrImage: "", fullContent: null, items: ["Creative testing framework", "Meta & Google Ads architecture", "Audience segmentation", "Continuous ROAS & CPA optimization"] },
+    { _id: "default-4", slug: "personal-branding", name: "Personal Branding", count: "04", shortDescription: "Executive & Founder Branding", order: 3, status: "published", link: "/services/personal-branding", iconOrImage: "", fullContent: null, items: ["Founder positioning strategy", "Ghostwriting for LinkedIn & X", "Keynote excerpts & clips", "Authority network building"] },
 ];
 
 const DEFAULT_CASE_STUDIES = [
@@ -396,7 +398,15 @@ export const getServices = unstable_cache(
                 console.warn("⚠️ [CMS] Services missing in MongoDB. Returning defaults.");
                 return DEFAULT_SERVICES;
             }
-            return serialize(docs);
+            const normalized = docs.map((doc: any) => {
+                const s = { ...doc };
+                if (s.slug === "smm") {
+                    s.slug = "social-media-marketing";
+                    s.link = "/services/social-media-marketing";
+                }
+                return s;
+            });
+            return serialize(normalized);
         } catch {
             return DEFAULT_SERVICES;
         }
@@ -407,21 +417,30 @@ export const getServices = unstable_cache(
 
 export const getServiceBySlug = (slug: string) => unstable_cache(
     async () => {
+        const canonicalSlug = slug === "smm" ? "social-media-marketing" : slug;
         const conn = await connectDB();
         if (!conn) {
-            const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
+            const fallback = DEFAULT_SERVICES.find(s => s.slug === canonicalSlug || s.slug === slug);
             return fallback ? serialize(fallback) : null;
         }
         try {
-            const doc = await Service.findOne({ slug, status: "published" }).lean();
+            const doc = await Service.findOne({ 
+                slug: { $in: [canonicalSlug, slug] }, 
+                status: "published" 
+            }).lean();
             if (!doc) {
                 console.warn(`⚠️ [CMS] Service '${slug}' missing in MongoDB.`);
-                const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
+                const fallback = DEFAULT_SERVICES.find(s => s.slug === canonicalSlug || s.slug === slug);
                 return fallback ? serialize(fallback) : null;
             }
-            return serialize(doc);
+            const res = serialize(doc);
+            if (res.slug === "smm") {
+                res.slug = "social-media-marketing";
+                res.link = "/services/social-media-marketing";
+            }
+            return res;
         } catch {
-            const fallback = DEFAULT_SERVICES.find(s => s.slug === slug);
+            const fallback = DEFAULT_SERVICES.find(s => s.slug === canonicalSlug || s.slug === slug);
             return fallback ? serialize(fallback) : null;
         }
     },
@@ -457,21 +476,35 @@ export const getCaseStudies = (onlyFeatured = false) => unstable_cache(
 
 export const getCaseStudyBySlug = (slug: string) => unstable_cache(
     async () => {
+        const clean = slug.replace(/^-+|-+$/g, "");
+        const possibleSlugs = Array.from(new Set([
+            slug,
+            clean,
+            `-${clean}`,
+            `-${clean}-`,
+            `${clean}-`,
+            ...(clean === "jimmys-beverages" || slug === "jimmys-beverages" ? ["jimmybeverage", "jimmys-beverages"] : [])
+        ]));
         const conn = await connectDB();
         if (!conn) {
-            const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
+            const fallback = DEFAULT_CASE_STUDIES.find(c => possibleSlugs.includes(c.slug));
             return fallback ? serialize(fallback) : null;
         }
         try {
-            const doc = await CaseStudy.findOne({ slug, status: "published" }).lean();
+            const doc = await CaseStudy.findOne({ slug: { $in: possibleSlugs }, status: "published" }).lean();
             if (!doc) {
                 console.warn(`⚠️ [CMS] Case Study '${slug}' missing in MongoDB.`);
-                const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
+                const fallback = DEFAULT_CASE_STUDIES.find(c => possibleSlugs.includes(c.slug));
                 return fallback ? serialize(fallback) : null;
             }
-            return serialize(doc);
+            const res = serialize(doc);
+            res.slug = (res.slug || "").replace(/^-+|-+$/g, "");
+            if (res.slug === "jimmybeverage") {
+                res.slug = "jimmys-beverages";
+            }
+            return res;
         } catch {
-            const fallback = DEFAULT_CASE_STUDIES.find(c => c.slug === slug);
+            const fallback = DEFAULT_CASE_STUDIES.find(c => possibleSlugs.includes(c.slug));
             return fallback ? serialize(fallback) : null;
         }
     },
@@ -561,20 +594,39 @@ export const getTeamMembers = unstable_cache(
     { tags: ["team"], revalidate: CACHE_TIME }
 );
 
+export const PURGED_BLOG_SLUGS = new Set([
+    "marketing",
+    "marketing-",
+    "marketing-insights",
+    "marketing-insights-",
+    "marketing-founder-insights",
+    "founder-marketing-insight",
+    "founder-marketing-insights",
+    "insights-marketing-trends",
+    "marketing-insights-trends",
+    "marketing-trends",
+    "ads-marketing"
+]);
+
 export const getBlogs = unstable_cache(
     async () => {
         const conn = await connectDB();
         if (!conn) return DEFAULT_BLOGS;
         try {
             const docs = await Blog.find({ status: "published" })
-                .select("slug title category author readTime publishDate excerpt coverImage coverImageAlt createdAt updatedAt status")
+                .select("slug title category author readTime publishDate excerpt coverImage coverImageAlt createdAt updatedAt status seo introText section1Text")
                 .sort({ createdAt: -1 })
                 .lean();
             if (!docs || docs.length === 0) {
                 console.warn("⚠️ [CMS] Blogs missing in MongoDB. Returning defaults.");
                 return DEFAULT_BLOGS;
             }
-            return serialize(docs);
+            const filteredDocs = (docs || []).filter((b: any) => {
+                const s = (b.slug || "").toLowerCase().trim();
+                const cleanS = s.replace(/^-+|-+$/g, "");
+                return !PURGED_BLOG_SLUGS.has(s) && !PURGED_BLOG_SLUGS.has(cleanS);
+            });
+            return serialize(filteredDocs);
         } catch {
             return DEFAULT_BLOGS;
         }
@@ -585,22 +637,35 @@ export const getBlogs = unstable_cache(
 
 export const getBlogBySlug = (slug: string) => unstable_cache(
     async () => {
+        const clean = slug.replace(/^-+|-+$/g, "");
+        if (PURGED_BLOG_SLUGS.has(slug) || PURGED_BLOG_SLUGS.has(clean)) {
+            return null;
+        }
+        const possibleSlugs = Array.from(new Set([
+            slug,
+            clean,
+            `-${clean}`,
+            `-${clean}-`,
+            `${clean}-`
+        ]));
         const conn = await connectDB();
         if (!conn) {
-            const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
+            const defaultBlog = DEFAULT_BLOGS.find(b => possibleSlugs.includes(b.slug));
             return defaultBlog ? defaultBlog : null;
         }
         try {
-            const doc = await Blog.findOne({ slug, status: "published" }).lean();
+            const doc = await Blog.findOne({ slug: { $in: possibleSlugs }, status: "published" }).lean();
             if (!doc) {
                 console.warn(`⚠️ [CMS] Blog '${slug}' missing in MongoDB. Checking defaults.`);
-                const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
+                const defaultBlog = DEFAULT_BLOGS.find(b => possibleSlugs.includes(b.slug));
                 if (defaultBlog) return defaultBlog;
                 return null;
             }
-            return serialize(doc);
+            const res = serialize(doc);
+            res.slug = (res.slug || "").replace(/^-+|-+$/g, "");
+            return res;
         } catch {
-            const defaultBlog = DEFAULT_BLOGS.find(b => b.slug === slug);
+            const defaultBlog = DEFAULT_BLOGS.find(b => possibleSlugs.includes(b.slug));
             return defaultBlog ? defaultBlog : null;
         }
     },

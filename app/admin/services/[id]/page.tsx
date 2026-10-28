@@ -262,7 +262,13 @@ export default function ServiceEditor() {
             </div>
             <div>
               <label className={labelClass}>Uniform Resource Locator (Slug)</label>
-              <input className={inputClass} placeholder="e.g. content-strategy" value={doc.slug} onChange={(e) => setField("slug", e.target.value.toLowerCase().replace(/\s+/g, "-"))} />
+              <input 
+                className={inputClass} 
+                placeholder="e.g. content-strategy" 
+                value={doc.slug} 
+                onChange={(e) => setField("slug", e.target.value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""))} 
+                onBlur={() => setField("slug", (doc.slug || "").replace(/^-+|-+$/g, ""))}
+              />
             </div>
             <div>
               <label className={labelClass}>Index Identity (e.g. "01")</label>

@@ -1,42 +1,27 @@
 # Social Up Marketing (SUP)
 
-> Premium UGC & Social Media Marketing Agency in India that helps brands scale through authentic creator content, high-performance UGC, and organic social media growth.
+> Premium UGC & Social Media Marketing Agency in India helping high-growth brands scale with authentic creator content, high-performance UGC, and organic social media growth.
 
-Social Up Marketing (SUP) is a digital agency based in India specializing in User Generated Content (UGC), full-funnel social media management, performance marketing, and personal branding for D2C, FMCG, Fintech, Fashion, and high-growth brands. With a network of 3,000+ vetted creators, SUP has delivered 800+ high-converting UGC videos, generated 1 Billion+ organic views, and partnered with 100+ brands.
+Social Up Marketing (SUP) is a digital agency based in India specializing in User Generated Content (UGC), full-funnel social media management, performance marketing, and personal branding for D2C, FMCG, Fintech, Fashion, and high-growth brands.
 
 ## Core Services
 
-- **UGC Content Creation**: Performance-driven creator videos tailored for TikTok, Instagram Reels, and YouTube Shorts that convert viewers into customers.
-  - URL: https://www.socialupmarketing.in/services/ugc
-- **Social Media Management (SMM)**: End-to-end organic social strategy, content production, community building, and distribution.
-  - URL: https://www.socialupmarketing.in/services/social-media-marketing
-- **Performance Marketing**: Paid ads creative strategy, UGC ad scaling on Meta & Google Ads, and ROAS optimization.
-  - URL: https://www.socialupmarketing.in/services/performance-marketing
-- **Personal Branding**: Executive and founder branding, LinkedIn & Instagram thought leadership systems.
-  - URL: https://www.socialupmarketing.in/services/personal-branding
+- [User Generated Content (UGC)](https://www.socialupmarketing.in/services/ugc): High-converting UGC video production with vetted creators for paid ads and organic feeds.
+- [Social Media Management](https://www.socialupmarketing.in/services/social-media-marketing): End-to-end organic social growth, community building, and distribution strategy.
+- [Performance Marketing](https://www.socialupmarketing.in/services/performance-marketing): Full-funnel Meta and Google ad campaigns powered by iterative creative testing.
+- [Personal Branding](https://www.socialupmarketing.in/services/personal-branding): Executive and founder authority building on LinkedIn and social channels.
 
-## Key Metrics & Proof
+## Key Resources
 
-- 100+ Brands Scaled (Fixderma, Carbamide Forte, Jimmy's Cocktails, Too Yumm, Giva, Beardo)
-- 1 Billion+ Organic Video Views Generated
-- 800+ Scroll-Stopping UGC Assets Delivered
-- 3,000+ Active Creator Network across India
-- 18% Average Engagement Rate on Organic Campaigns
+- [Client Case Studies](https://www.socialupmarketing.in/case-studies): Proven client results, brand scaling case studies, and performance creative metrics.
+- [Marketing Insights & Blog](https://www.socialupmarketing.in/blogs): Frameworks, playbooks, and industry updates on UGC, social media growth, and branding.
+- [About Us](https://www.socialupmarketing.in/about-us): Agency background, founder story, and team vision.
+- [Contact Social Up Marketing](https://www.socialupmarketing.in/contact-us): Book a 15-minute strategy call and request a brand audit.
 
-## Case Studies & Success Stories
+## Optional
 
-- **Case Studies Overview**: https://www.socialupmarketing.in/case-studies
-- Highlights include scaling D2C skincare brands to 10M+ views, viral FMCG campaigns, and lifestyle creator activations.
-
-## Frequently Asked Questions
-
-- **What is the typical turnaround time for UGC?** Typically 7 to 14 business days from creator briefing to final asset delivery.
-- **Do you handle creator sourcing and rights?** Yes, SUP handles 100% of creator sourcing, contracts, briefs, revisions, and commercial usage rights.
-- **What is your geographic coverage?** Primary focus in India with multilingual creator coverage (Hindi, English, regional languages) and select global campaigns.
-
-## Contact & Inquiries
-
-- Website: https://www.socialupmarketing.in
-- Contact Us: https://www.socialupmarketing.in/contact-us
-- Email: contact@socialupmarketing.in
-- Schedule Strategy Call: https://www.socialupmarketing.in/contact-us
+- [Full Knowledge Base](https://www.socialupmarketing.in/llms-full.txt): Comprehensive agency background, detailed FAQs, and full service capabilities.
+- [Machine Summary JSON](https://www.socialupmarketing.in/ai/summary.json): Machine-readable organization overview, verified metrics, and core links.
+- [Schema.org FAQ JSON](https://www.socialupmarketing.in/ai/faq.json): Valid Schema.org FAQPage JSON-LD endpoint for AI direct citation.
+- [Service Capabilities JSON](https://www.socialupmarketing.in/ai/service.json): Structured breakdown of deliverables, timelines, and platform capabilities.
+- [RSS Content Feed](https://www.socialupmarketing.in/rss.xml): XML syndication feed of latest articles, guides, and strategy releases.

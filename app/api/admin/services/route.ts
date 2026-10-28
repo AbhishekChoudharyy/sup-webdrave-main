@@ -20,6 +20,10 @@ export async function POST(req: NextRequest) {
         await requireAdmin(req);
         await connectDB();
         const body = await req.json();
+        if (body.slug) {
+            body.slug = body.slug.toLowerCase().trim().replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+            body.link = `/services/${body.slug}`;
+        }
         const count = await Service.countDocuments();
         const service = await Service.create({ ...body, order: count });
         revalidateTag("services", "default");

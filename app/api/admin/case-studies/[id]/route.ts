@@ -23,6 +23,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         await connectDB();
         const { id } = await params;
         const body = await req.json();
+        if (body.slug) {
+            body.slug = body.slug.toLowerCase().trim().replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+        }
         const item = await CaseStudy.findByIdAndUpdate(id, body, { new: true });
         if (!item) return Response.json({ error: "Not found" }, { status: 404 });
         revalidateTag("case-studies", "default");

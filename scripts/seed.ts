@@ -95,7 +95,9 @@ async function main() {
     if (svcCount === 0) {
         const services = [
             { slug: "ugc", name: "UGC", count: "01", shortDescription: "User Generated Content", order: 0, status: "published", link: "/services/ugc", items: ["Creator sourcing & management", "Script & brief writing", "Content review & approval", "Usage rights management", "Performance tracking"] },
-            { slug: "smm", name: "SMM", count: "02", shortDescription: "Social Media Marketing", order: 1, status: "published", link: "/services/smm", items: ["Platform strategy", "Content calendar", "Community management", "Paid social integration", "Analytics & reporting"] },
+            { slug: "social-media-marketing", name: "Social Media Marketing", count: "02", shortDescription: "Social Media Marketing", order: 1, status: "published", link: "/services/social-media-marketing", items: ["Platform strategy", "Content calendar", "Community management", "Paid social integration", "Analytics & reporting"] },
+            { slug: "performance-marketing", name: "Performance Marketing", count: "03", shortDescription: "Paid Social & Search Ads", order: 2, status: "published", link: "/services/performance-marketing", items: ["Creative testing framework", "Meta & Google Ads architecture", "Audience segmentation", "Continuous ROAS & CPA optimization"] },
+            { slug: "personal-branding", name: "Personal Branding", count: "04", shortDescription: "Executive & Founder Branding", order: 3, status: "published", link: "/services/personal-branding", items: ["Founder positioning strategy", "Ghostwriting for LinkedIn & X", "Keynote excerpts & clips", "Authority network building"] },
         ];
         await Service.insertMany(services);
         console.log("✅ Services seeded");
